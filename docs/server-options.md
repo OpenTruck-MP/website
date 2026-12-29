@@ -41,6 +41,10 @@ Which roles can place, move and remove props and use saved layouts. Default `own
 With `required`, the default, players have to prove their player key before they're in, so banning a key works. `optional`
 also lets in clients without a key.
 
+### `--allowlist on|off`
+
+With `on`, only players on your [allowlist](/docs/admin#allowlist) get in. Default `off`. It needs `--auth required`.
+
 ### `--hz <n>`
 How often each player's game sends its position, 1 to 60 times a second. Default 20. Higher is smoother and uses more
 bandwidth.
@@ -98,7 +102,7 @@ The password for the admin page. Without it, the server makes one and puts it in
 Where plugins are. Default is `plugins` next to the server.
 
 ### `--layouts <folder>`
-Where the server keeps saved props, bans, roles and jobs. Default is `layouts` next to the server.
+Where the server keeps saved props, bans, mutes, roles, jobs and the allowlist. Default is `layouts` next to the server.
 
 ### `--verbose`
 More lines in the log.

@@ -31,14 +31,28 @@ The server reads the file and empties it.
 | `unban <number>` | Lifts a ban |
 | `say <text>` | A server message in everyone's chat |
 | `mute <id> [minutes]` | No chat for 10 minutes, or as long as you say. `0` is until you unmute |
-| `unmute <id>` | Lets them chat again |
-| `mutes` | Who's muted. Mutes are forgotten when the server restarts |
+| `unmute <id>` | Lets them chat again. For someone who's offline, use the key or address `mutes` shows |
+| `mutes` | Who's muted. Mutes stay after a restart |
 
 The time is a number with `m`, `h`, `d` or `w`, like `ban 3 7d ramming`, or `perm`. Without one a ban is permanent, except
 `ban ip`, which ends after 7 days because addresses get shared and handed to other people. The player sees the reason and
 when the ban ends. A player without a key (only with `--auth optional`) is banned by address.
 
 Someone who deletes their player key gets a new one, so a determined player can get around a ban.
+
+### Allowlist
+
+Start the server with `--allowlist on` and only the players you add can join.
+
+| Command | What it does |
+|---|---|
+| `allow <key> [name]` | Lets that player in. The name is only a note for you |
+| `allow <id>` | Adds someone who's on right now |
+| `disallow <id or key>` | Takes them off the list, and off the server if they're on |
+| `allow` | Shows the list |
+
+A player who isn't on it is told their key when they try to join, so they can send it to you. The list is
+`_allowlist.txt`, one `<key> <name>` per line, and you can edit it while the server runs.
 
 ### World
 
@@ -102,7 +116,10 @@ These are in the `layouts` folder next to the server:
 | `_roles.txt` | Roles and who has them |
 | `_roles_synced.txt` | Optional. Same format, for a role list another program writes. It's read again when it changes |
 | `_bans.txt` | Bans |
+| `_mutes.txt` | Mutes |
+| `_allowlist.txt` | Who can join with `--allowlist on`. It's read again when it changes |
 | `_jobs.txt` | Jobs you posted with `job post` |
 | `_autosave.props` | Props that come back after a restart |
 
-Back up that folder and you have your whole server, apart from the plugins. Edit the files only while the server is off.
+Back up that folder and you have your whole server, apart from the plugins. Edit the files only while the server is off, except the two
+that are read again.
