@@ -31,11 +31,11 @@ Places a model. Returns its id, or `nil` and a reason.
 
 | Field | What it is |
 |---|---|
-| `model` | Path to the model, starting with `/model/` and ending in `.pmd`. Required |
+| `model` | Path to the model, ending in `.pmd`. They're all in the [model list](/docs/models), with pictures. Required |
 | `x`, `y`, `z` | Position. Required |
 | `ground` | `true` puts it on the ground. `y` is then the height above it. Needs a player within 1000 m |
 | `heading`, `pitch`, `roll` | Degrees. Heading 0 faces north and turns counter-clockwise |
-| `solid` | `true` makes trucks hit it. AI cars still drive through |
+| `solid` | `true` makes trucks hit it. Only [some models](/docs/models?solid=1) can do that. AI cars still drive through |
 | `light` | For models with lights: `"on"`, `"off"`, or `"headlights"` and `"beacons"` to follow the truck it's attached to |
 | `attach` | [Ride on a vehicle](#on-a-truck) |
 | `save` | `true` keeps it after a restart |

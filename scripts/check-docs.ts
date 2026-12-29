@@ -51,11 +51,11 @@ for (const [slug, md] of source) {
 for (const name of api) if (!named.has(name)) problems.push(`not documented: ${name}`);
 
 const ids = new Map(docs.pages.map((p) => [p.path, new Set(p.headings.map((h) => h.id))]));
-const OTHER = new Set(["/docs", "/docs/all", "/progress", "/downloads"]);
+const OTHER = new Set(["/docs", "/docs/all", "/docs/models", "/progress", "/downloads"]);
 for (const p of docs.pages)
   for (const m of p.html.matchAll(/href="([^"]+)"/g)) {
     if (/^https?:/.test(m[1])) continue;
-    const [path, id] = m[1].split("#");
+    const [path, id] = m[1].replace(/\?[^#]*/, "").split("#");
     const target = path || p.path;
     if (!ids.has(target) && !OTHER.has(target)) problems.push(`${p.slug}: dead link ${m[1]}`);
     else if (id && !ids.get(target)?.has(id)) problems.push(`${p.slug}: no heading for ${m[1]}`);

@@ -1,5 +1,5 @@
 <p class="docs-home"><a href="/docs">Docs home</a></p>
 {{#each groups}}
 <h2>{{title}}{{#if planned}} <span class="star">*</span>{{/if}}</h2>
-<ul>{{#each pages}}<li><a href="{{path}}"{{#if (eq slug ../../current)}} aria-current="page"{{/if}}>{{nav}}</a></li>{{/each}}{{#if (eq title "API")}}<li><a href="/docs/all"{{#if (eq ../current "all")}} aria-current="page"{{/if}}>Everything on one page</a></li>{{/if}}</ul>
+<ul>{{#each pages}}<li><a href="{{path}}"{{#if (eq slug ../../current)}} aria-current="page"{{/if}}>{{nav}}</a></li>{{/each}}{{#if (eq title "API")}}<li><a href="/docs/models"{{#if (eq ../current "models")}} aria-current="page"{{/if}}>Models</a></li><li><a href="/docs/all"{{#if (eq ../current "all")}} aria-current="page"{{/if}}>Everything on one page</a></li>{{/if}}</ul>
 {{/each}}

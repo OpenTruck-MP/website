@@ -1,13 +1,13 @@
-<header class="top wrap{{#if meta.wide}} wide{{/if}}">
-  <a class="brand" href="/"><img src="/static/img/favicon-32.png" width="26" height="26" alt="">opentruck</a>
+<header class="top{{#if (eq meta.path "/")}} top-home{{/if}} wrap{{#if meta.wide}} wide{{/if}}">
+  <a class="brand" href="/"><img src="/static/img/opentruck-logo-256.png" width="76" height="76" alt=""><span>opentruck{{#if (eq meta.path "/")}}<small>Multiplayer for American Truck Simulator</small>{{/if}}</span></a>
   <nav aria-label="Main">
     <a href="/why"{{#if nav_why}} aria-current="page"{{/if}}>Why</a>
     <a href="/docs"{{#if nav_docs}} aria-current="page"{{/if}}>Docs</a>
-    {{#if site.clientUrl}}<a href="/downloads"{{#if nav_downloads}} aria-current="page"{{/if}}>Downloads</a>{{/if}}
     <a href="/blog"{{#if nav_blog}} aria-current="page"{{/if}}>Dev log</a>
     <a href="/progress"{{#if nav_progress}} aria-current="page"{{/if}}>Progress</a>
     <a href="/competitors"{{#if nav_competitors}} aria-current="page"{{/if}}>Competitors</a>
     <a href="/team"{{#if nav_team}} aria-current="page"{{/if}}>Team</a>
     <a href="/about"{{#if nav_about}} aria-current="page"{{/if}}>About</a>
+    {{#if site.clientUrl}}<a class="nav-dl" href="/downloads"{{#if nav_downloads}} aria-current="page"{{/if}}>Downloads</a>{{/if}}
   </nav>
 </header>

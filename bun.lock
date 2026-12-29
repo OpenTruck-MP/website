@@ -5,7 +5,7 @@
     "": {
       "name": "opentruck-site",
       "dependencies": {
-        "@fontsource-variable/overpass": "^5.3.0",
+        "@fontsource-variable/libre-franklin": "^6.0.1",
         "@fontsource-variable/overpass-mono": "^5.3.0",
         "express": "^5.3.0",
         "express-handlebars": "^9.0.2",
@@ -20,7 +20,7 @@
     },
   },
   "packages": {
-    "@fontsource-variable/overpass": ["@fontsource-variable/overpass@5.3.0", "", {}, "sha512-HviVvVvKCwhXjxM61GjnCW2cKoeEWFkoBANaArzIHliC+7mV4lmKKIBAa0O7E5ISHnkV3sihgOHXxzpnsbP3Xg=="],
+    "@fontsource-variable/libre-franklin": ["@fontsource-variable/libre-franklin@6.0.1", "", {}, "sha512-kLVYifnqBSf6GPcdcM8v1CA1JLsaqHoQAaar7bwiL/kYpeYC4kZ7RV4Q3Y/fp2zOR3NGRpd+69AjT7razRR9Xg=="],
 
     "@fontsource-variable/overpass-mono": ["@fontsource-variable/overpass-mono@5.3.0", "", {}, "sha512-qtESPvSFvq7/v7lQIUUsIyDlFZEWapNF1eM9lkQUugO6pmgen0euJOIAMJLyjtGTtOHCbE7XOe2ym0Nh9ccR0w=="],
 

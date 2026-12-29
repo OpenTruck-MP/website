@@ -32,6 +32,10 @@ bun run typecheck
 
 `check-docs` compares the docs with the real plugin API and looks for dead links. It also type-checks the samples if you ran `tools\fetch_luau_analyze.ps1` in the plugins repo (Windows only). If your folders are somewhere else, set `PLUGINS_DIR`, `SHARED_DIR` and `LUAU_ANALYZE`.
 
+## The model list
+
+`/docs/models` reads `data/models.tsv`, one line per model. The pictures aren't in the repo because there are about 700 MB of them. Without them the page works, but every model says "No picture". Set `MODEL_ICONS_DIR` if yours are somewhere else than `model-icons/`.
+
 ## Write a post
 
 Add `posts/<slug>.md` with a `title`, `description`, `date` and `tags` at the top, like the ones already there. `draft: true` hides it. The file name is the address, so don't rename a post once it's up.
@@ -45,4 +49,4 @@ Add `posts/<slug>.md` with a `title`, `description`, `date` and `tags` at the to
 
 ## License
 
-GPL v3, see [LICENSE](LICENSE). The fonts are Overpass and Overpass Mono (OFL).
+GPL v3, see [LICENSE](LICENSE). The fonts are Libre Franklin and Overpass Mono (OFL).

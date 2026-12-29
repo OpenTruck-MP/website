@@ -1,0 +1,54 @@
+<div class="docs docs-wide">
+  <nav class="docs-nav" aria-label="Docs">{{> docsnav}}</nav>
+  <details class="docs-menu"><summary>API: Models</summary><nav aria-label="Docs menu">{{> docsnav}}</nav></details>
+  <article class="docs-body prose">
+    {{#if group}}<p class="models-up"><a href="/docs/models">All models</a></p>{{/if}}
+    <h1>{{heading}}</h1>
+    {{#if front}}
+    <p>All {{count}} models in the game's own map editor list. Give the path to
+      <a href="/docs/props#ot-props-spawn"><code>ot.props.spawn</code></a> to place one. Hover over a picture to spin it.</p>
+    {{/if}}
+    <form class="models-search" action="/docs/models" method="get" role="search">
+      <label for="q">Search all models</label>
+      <input id="q" name="q" type="search" value="{{query}}" maxlength="80" placeholder="plastic barrier" autocomplete="off">
+      <button>Search</button>
+      <label class="models-solid"><input type="checkbox" name="solid" value="1"{{#if solid}} checked{{/if}}> Only ones trucks can hit</label>
+    </form>
+    {{#if front}}
+    {{#each sections}}
+    <h2>{{title}}</h2>
+    <ul class="models-groups">{{#each groups}}<li><a href="{{path}}">{{title}}</a> <span>{{models.length}}</span></li>{{/each}}</ul>
+    {{/each}}
+    <h2>Good to know</h2>
+    <ul>
+      <li>A model from a map DLC only shows up for players who own it. The list says which ones those are.</li>
+      <li>Sizes are width x height x length in metres.</li>
+      <li><a href="/docs/models?solid=1">{{solidCount}} of them</a> can stop a truck, if you set <code>solid = true</code>. Trucks drive through the rest.</li>
+      <li>A few have no picture. Most of those are helpers for smoke or moving things, with nothing to see on their own.</li>
+      <li>The pictures show the first look and variant. If there are more, their names are listed for <code>look</code> and <code>variant</code>.</li>
+    </ul>
+    {{else}}
+    <p>{{#if list.total}}{{list.total}} {{#if (eq list.total 1)}}model{{else}}models{{/if}}{{#if (or prev next)}}, page {{list.page}} of {{list.pages}}{{/if}}.{{else}}Nothing found. Try fewer words, or part of one.{{/if}}</p>
+    <ul class="models">
+      {{#each list.models}}
+      <li>
+        <span class="model-icon">{{#if icon}}<img class="still" src="{{icon}}" width="96" height="96" alt="" loading="lazy"><img class="spin" src="{{spin}}" width="96" height="96" alt="" loading="lazy">{{else}}No picture{{/if}}</span>
+        <div>
+          <b>{{name}}</b>
+          <code>{{{pathHtml}}}</code>
+          <span class="note">{{size}}{{#if dlc}}{{#if size}}, {{/if}}needs the {{dlc}} DLC{{/if}}{{#if solid}}{{#if (or size dlc)}}, {{/if}}trucks can hit it{{/if}}</span>
+          {{#if looks}}<details class="note"><summary>{{looks.length}} looks</summary>{{#each looks}}<code>{{this}}</code> {{/each}}</details>{{/if}}
+          {{#if variants}}<details class="note"><summary>{{variants.length}} variants</summary>{{#each variants}}<code>{{this}}</code> {{/each}}</details>{{/if}}
+        </div>
+      </li>
+      {{/each}}
+    </ul>
+    {{#if (or prev next)}}
+    <nav class="docs-pager" aria-label="Pages">
+      {{#if prev}}<a href="{{prev}}" rel="prev">Back</a>{{/if}}
+      {{#if next}}<a class="next" href="{{next}}" rel="next">Next</a>{{/if}}
+    </nav>
+    {{/if}}
+    {{/if}}
+  </article>
+</div>

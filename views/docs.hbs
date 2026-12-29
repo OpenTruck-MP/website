@@ -8,7 +8,8 @@
   <h2 id="g{{@index}}">{{title}}{{#if planned}} <span class="star">*</span>{{/if}}</h2>
   <ul class="works docs-list">
     {{#each pages}}<li><a href="{{path}}">{{nav}}</a><span>{{description}}</span></li>{{/each}}
-    {{#if (eq title "API")}}<li><a href="/docs/all">Everything on one page</a><span>Every function and event, for Ctrl+F.</span></li>{{/if}}
+    {{#if (eq title "API")}}<li><a href="/docs/models">Models</a><span>The game's models with pictures, paths and sizes, for props.</span></li>
+    <li><a href="/docs/all">Everything on one page</a><span>Every function and event, for Ctrl+F.</span></li>{{/if}}
   </ul>
 </section>
 {{/each}}

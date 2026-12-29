@@ -9,6 +9,7 @@ import { config, SITE_DIR } from "./config.ts";
 import { helpers } from "./helpers.ts";
 import { Docs } from "./docs.ts";
 import { highlight } from "./highlight.ts";
+import { Models } from "./models.ts";
 import { Posts } from "./posts.ts";
 import { Seo } from "./seo.ts";
 import { Team } from "./team.ts";
@@ -17,6 +18,7 @@ import { columns, COMPETITORS_CHECKED, matrix, ours, projects } from "./competit
 
 const posts = await new Posts(config.postsDir, config.dev).load();
 const docs = await new Docs(join(SITE_DIR, "docs"), config.dev).load();
+const models = await new Models(join(SITE_DIR, "data", "models.tsv"), config.modelIconsDir).load();
 const team = await new Team(join(SITE_DIR, "team.json"), config.dev).load();
 const seo = new Seo(config);
 const app = express();
@@ -34,7 +36,7 @@ app.locals.site = { cssVersion, url: config.publicUrl, sourceUrl: config.sourceU
 app.use((req, res, next) => {
   // The pages ship no JavaScript at all; JSON-LD blocks are data, which CSP does not execute.
   res.set({
-    "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
@@ -54,9 +56,10 @@ app.use((req, res, next) => {
 });
 
 app.use("/static", express.static(join(SITE_DIR, "public"), { maxAge: config.dev ? 0 : "7d" }));
-// Overpass (based on Highway Gothic, the US road-sign face) straight from the fontsource packages, so the woff2 files
+app.use("/static/models", express.static(config.modelIconsDir, { maxAge: config.dev ? 0 : "7d" }));
+// The fonts straight from the fontsource packages, so the woff2 files
 // aren't copied into the repo; names stay stable across package updates.
-for (const fam of ["overpass", "overpass-mono"])
+for (const fam of ["libre-franklin", "overpass-mono"])
   app.use(`/static/fonts/${fam}`, express.static(join(SITE_DIR, "node_modules", "@fontsource-variable", fam, "files"), { maxAge: config.dev ? 0 : "30d", immutable: !config.dev }));
 app.get("/favicon.ico", (_req, res) => res.redirect(301, "/static/img/favicon-32.png"));
 app.get("/health", (_req, res) => res.type("text/plain").send("ok\n"));
@@ -125,6 +128,7 @@ app.get("/competitors", (_req, res) => {
     description: "TruckersMP, SCS Convoy, Open Road MP, HaulMP and HauloraMP next to opentruck: what each has, what each has done, and who runs the servers.",
     path: "/competitors",
     nav: "competitors",
+    wide: true,
     ld: seo.page("Competitors", "/competitors", "WebPage", { dateModified: COMPETITORS_CHECKED }),
   }, { columns, matrix, ours, projects, checked: COMPETITORS_CHECKED });
 });
@@ -158,6 +162,36 @@ app.get("/docs/all", async (_req, res) => {
     wide: true,
     ld: seo.doc("Everything in the API", "/docs/all"),
   }, { groups, lists: docs.functions(), current: "all" });
+});
+
+// /docs/models: the groups, or what ?q= finds. /docs/models/<group>: its models. Both in pages of 100 (?page=).
+app.get("/docs/models{/:group}", async (req, res, next) => {
+  const { groups } = await docs.all();
+  const group = req.params.group ? models.group(req.params.group) : undefined;
+  if (req.params.group && !group) return next();
+  const query = !group && typeof req.query.q === "string" ? req.query.q.trim().slice(0, 80) : "";
+  const solid = !group && req.query.solid === "1";
+  const front = !group && !query && !solid;
+  const list = Models.page(group ? group.models : front ? [] : models.find(query, solid), Number(req.query.page ?? 1));
+  if (!list) return next();
+  const path = group?.path ?? "/docs/models";
+  const link = (n: number) => `${path}?${new URLSearchParams({ ...(query ? { q: query } : {}), ...(solid ? { solid: "1" } : {}), page: String(n) })}`;
+  page(res, "models", {
+    title: group ? `${group.title}: ATS models - opentruck docs` : "American Truck Simulator model list - opentruck docs",
+    description: group
+      ? `${group.models.length} American Truck Simulator models with pictures, paths and sizes: ${group.title.toLowerCase()}.`
+      : `Paths, sizes and pictures of ${models.count} models in American Truck Simulator, for props on an opentruck server.`,
+    path,
+    nav: "docs",
+    wide: true,
+    noindex: !group && !front,
+    ld: seo.doc(group?.title ?? "Models", path),
+  }, {
+    groups, current: "models", front, group, query, solid, list, sections: models.sections,
+    count: models.count.toLocaleString("en-US"), solidCount: models.solidCount,
+    heading: group?.title ?? (query ? `Models with "${query}"` : solid ? "Models trucks can hit" : "Models"),
+    prev: list.page > 1 ? link(list.page - 1) : "", next: list.page < list.pages ? link(list.page + 1) : "",
+  });
 });
 
 app.get("/docs/:slug", async (req, res, next) => {
@@ -215,7 +249,7 @@ app.get("/blog/:slug", async (req, res, next) => {
   }, { ...found, author: post.author ?? config.author.name });
 });
 
-app.get("/sitemap.xml", async (_req, res) => res.type("application/xml").send(seo.sitemap(await posts.list(), posts.lastModified(), (await docs.all()).pages)));
+app.get("/sitemap.xml", async (_req, res) => res.type("application/xml").send(seo.sitemap(await posts.list(), posts.lastModified(), (await docs.all()).pages, models.groups.map((g) => g.path))));
 app.get("/robots.txt", (_req, res) => res.type("text/plain").send(seo.robots()));
 app.get("/llms.txt", async (_req, res) => res.type("text/plain; charset=utf-8").send(seo.llms(await posts.list(), (await docs.all()).pages)));
 
