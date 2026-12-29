@@ -66,10 +66,58 @@ can't mix the two. Players, functions and other objects can't be saved, so save 
 | Tables in tables | 16 deep |
 | One plugin | 64 MB |
 
+## SQL
+
+Saved values are enough for most plugins. When you need lists you can search or sort, like fines or a leaderboard, you can
+use SQL. It's SQLite, in the same file.
+
+```luau
+local ot = require("@opentruck")
+
+ot.db.exec("CREATE TABLE IF NOT EXISTS fines(player TEXT, name TEXT, amount INTEGER)")
+
+ot.onCommand("fine", function(p, args)
+    local amount = tonumber(args)
+    if not amount then
+        p:send("Use /fine <amount>")
+        return
+    end
+    ot.db.exec("INSERT INTO fines VALUES(?, ?, ?)", p.key, p.name, amount)
+    p:send("Fined.")
+end, "<amount> - fine yourself")
+
+ot.onCommand("fines", function(p)
+    local top = ot.db.query("SELECT name, sum(amount) AS total FROM fines GROUP BY player ORDER BY total DESC LIMIT 5")
+    for _, row in top do
+        p:send(`{row.name}: {row.total}`)
+    end
+end, "- who paid the most")
+```
+
+Put values in as `?` and give them after the SQL. Never paste them into the text, because a player can pick a name that is
+SQL.
+
+### `ot.db.query(sql, ...)`
+Runs one statement and returns a list of rows. A row is a table with the column names as keys. `NULL` is a missing field,
+and `true` and `false` come back as 1 and 0.
+
+### `ot.db.exec(sql, ...)`
+Runs one statement and returns how many rows it changed.
+
+### `ot.db.transaction(fn)`
+Runs `fn`. If it has an error, everything it changed is undone, saved values too. Use it when two changes belong
+together, or when you write a lot of rows, because it's much faster.
+
+Wrong SQL is an error in your plugin, unlike `ot.store.set`, which returns `false`. A query has to fit in the
+[time limit](/docs/plugin-files#limits) like the rest of your code. `ATTACH`, `PRAGMA`, `VACUUM`, temporary tables and
+`BEGIN` don't work. You can read the `kv` table, where the saved values are, but not change it.
+
 ## Where it is
 
 Each plugin has a file in `layouts/plugin_data`, named after the plugin's id. It's a normal SQLite database, so you can open it
 in any SQLite browser. To wipe a plugin's data, stop the server and delete its files there.
+
+Server owners can also [export it to a text file](/docs/admin#plugins), change it and import it again.
 
 Changes are written ten times a second. If the server crashes you lose a tenth of a second at most. If the whole PC loses power
 it can be a bit more.

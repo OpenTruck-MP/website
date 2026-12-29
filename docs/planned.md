@@ -55,11 +55,6 @@ end)
 ### Job events *
 `ot.onJobStart` *, `ot.onJobDeliver` * and `ot.onJobCancel` *. Company rankings and shared pay need these.
 
-## SQL for plugins *
-
-[Storage](/docs/storage) works now and is enough for most plugins. `ot.db` * lets you use SQL on the same file, for bigger
-things like fines and leaderboards.
-
 ## Money *
 
 A balance per player, kept by your server: `p.money` *, `p:addMoney` * and `p:setMoney` *. The money in a player's save

@@ -81,6 +81,11 @@ characters, which is why San Francisco is cut off.
 | `plugin list` | What's loaded, with memory and CPU use |
 | `plugin reload <id>` | Loads it again after you change it. `all` also finds new folders |
 | `plugin unload <id>` | Stops it |
+| `plugin export <id>` | Writes its [saved values](/docs/storage) to `plugin_data/<id>.json` in the layouts folder |
+| `plugin import <id>` | Reads that file back and restarts the plugin |
+
+An import replaces all of the plugin's saved values. The old ones go to `<id>.before_import.json` first, and if the
+file has a mistake nothing changes. Tables a plugin made with SQL aren't in the export.
 
 ## Roles
 
