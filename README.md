@@ -1,0 +1,48 @@
+# opentruck website
+
+The code for [opentruck.xyz](https://opentruck.xyz): the front page, the docs and the dev log. The downloads site is separate and isn't in here.
+
+It runs on Bun with Express and Handlebars. The pages have no JavaScript.
+
+## Run it
+
+```
+bun install
+bun run dev
+```
+
+Then open http://localhost:3680/. `dev` shows drafts and reads posts again on every request, `bun start` doesn't.
+
+## Settings
+
+Copy `.env.example` to `.env`. Everything in it is optional.
+
+Behind a reverse proxy on another machine, set `TRUST_PROXY` to its address. The default only trusts one on the same machine.
+
+## Fix the docs
+
+The pages are in `docs/`. If something isn't in the game yet, put ` *` after its name.
+
+To check them, clone [plugins](https://github.com/OpenTruck-MP/plugins) and [shared](https://github.com/OpenTruck-MP/shared) next to this repo, then:
+
+```
+bun run check-docs
+bun run typecheck
+```
+
+`check-docs` compares the docs with the real plugin API and looks for dead links. It also type-checks the samples if you ran `tools\fetch_luau_analyze.ps1` in the plugins repo (Windows only). If your folders are somewhere else, set `PLUGINS_DIR`, `SHARED_DIR` and `LUAU_ANALYZE`.
+
+## Write a post
+
+Add `posts/<slug>.md` with a `title`, `description`, `date` and `tags` at the top, like the ones already there. `draft: true` hides it. The file name is the address, so don't rename a post once it's up.
+
+## Where things are
+
+- `src/content.ts`: the progress list and the questions on the front page
+- `src/competitors.ts`: the comparison page
+- `team.json`: the team page (ask people before you add them)
+- `views/` and `public/`: the pages, the CSS and the images
+
+## License
+
+GPL v3, see [LICENSE](LICENSE). The fonts are Overpass and Overpass Mono (OFL).

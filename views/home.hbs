@@ -1,0 +1,66 @@
+<section class="intro">
+  <div>
+    <h1>ATS multiplayer on a server you run, with rules you write</h1>
+    <p class="lead">The game's convoy mode is set up for eight players (up to 128 if everyone edits their
+      config), and its rules are fixed. TruckersMP is huge, but you play on their servers by their rules. I want something in between, closer to what FiveM is for GTA: you host the
+      server, and plugins you write in Luau decide how it runs. The job board that hands each player contracts
+      starting near where they are is one of those plugins.</p>
+    <p>Other players show up in the truck they actually drive, trailer and cargo included. AI traffic is off by
+      default. Shared traffic, where everyone sees the same cars on the same road, is being tested.</p>
+    <p>It's GPL v3 and there are no accounts. {{#if site.sourceUrl}}The code is <a href="{{site.sourceUrl}}" target="_blank" rel="noopener">public</a>{{else}}The code goes public with the first public build{{/if}}, so if I ever drop the
+      project, someone else can keep it going.</p>
+    <p>{{#if site.clientUrl}}Get it from the <a href="/downloads">downloads page</a>.{{/if}}{{#if site.communityUrl}} Questions go to the
+      <a href="{{site.communityUrl}}" target="_blank" rel="noopener">Discord</a>.{{/if}}</p>
+  </div>
+  <img class="intro-logo" src="/static/img/opentruck-logo-256.png" srcset="/static/img/opentruck-logo-256.png 256w, /static/img/opentruck-logo-512.png 512w"
+    sizes="(max-width: 720px) 120px, 220px" width="220" height="220" fetchpriority="high"
+    alt="opentruck logo: an orange semi truck seen from the front">
+</section>
+
+<section class="block" aria-labelledby="traffic">
+  <h2 id="traffic">Shared traffic is in testing</h2>
+  <div class="prose">
+    <p>In single player your game makes up its own traffic. Put two players on one road and each of them is driving
+      through a different set of cars. That's why it's off by default on a server.</p>
+    <p>The version I'm testing shares them: the pickup in front of you is the same pickup the player behind you sees, in
+      the same lane, with the same brake lights. Split up, and the cars you leave behind get passed to whoever is
+      closer and keep driving. It has handed over 102 cars between scripted players without a fault. Two real PCs are
+      next.</p>
+    <p>Convoy mode already syncs its traffic. I want the same thing on a server you run.</p>
+  </div>
+</section>
+
+{{#if latest}}
+<section class="block" aria-labelledby="log">
+  <h2 id="log">From the dev log</h2>
+  <article class="latest">
+    <h3><a href="/blog/{{latest.slug}}">{{latest.title}}</a></h3>
+    <div class="prose">{{{latest.excerpt}}}</div>
+    <p><a href="/blog/{{latest.slug}}">Read the rest</a></p>
+  </article>
+  {{#if earlier.length}}
+  <ul class="log">
+    {{#each earlier}}{{> postrow}}{{/each}}
+  </ul>
+  <p><a href="/blog">All posts</a></p>
+  {{/if}}
+</section>
+{{/if}}
+
+<section class="block" aria-labelledby="works">
+  <h2 id="works">What works in the game right now</h2>
+  <p>I've watched {{counts.works}} things work in ATS. Another {{counts.testing}} are half done and {{counts.planned}}
+    exist only on paper. The most recent ones:</p>
+  <ul class="works">
+    {{#each worksNow}}<li>{{feature}}</li>{{/each}}
+  </ul>
+  <p><a href="/progress">The full list, including what doesn't work yet</a>, or <a href="/about#how">how it hooks
+    into the game</a>.</p>
+</section>
+
+<section class="block" aria-labelledby="faq">
+  <h2 id="faq">Questions</h2>
+  <dl class="faq">
+    {{#each faq}}<dt>{{q}}</dt><dd>{{a}}{{#if link}} <a href="{{link.url}}" target="_blank" rel="noopener">{{link.label}}</a>.{{/if}}</dd>{{/each}}
+  </dl>
+</section>

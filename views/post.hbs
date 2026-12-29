@@ -1,0 +1,14 @@
+<article class="post">
+  <p class="post-back"><a href="/blog">Dev log</a></p>
+  <h1>{{post.title}}</h1>
+  <p class="post-meta">
+    {{#if post.draft}}<span class="draft">draft</span> {{/if}}By <a href="/about#who">{{author}}</a>{{#if post.updated}}, updated since it was first posted{{/if}}
+  </p>
+  <div class="prose">
+    {{{post.html}}}
+  </div>
+</article>
+<nav class="pager" aria-label="More posts">
+  {{#if older}}<p>Older: <a href="/blog/{{older.slug}}">{{older.title}}</a></p>{{/if}}
+  {{#if newer}}<p>Newer: <a href="/blog/{{newer.slug}}">{{newer.title}}</a></p>{{/if}}
+</nav>

@@ -1,0 +1,13 @@
+<div class="table-scroll">
+  <table class="status">
+    <thead><tr><th scope="col">Feature</th><th scope="col">State</th></tr></thead>
+    <tbody>
+      {{#each rows}}
+      <tr>
+        <td>{{feature}}{{#if note}}<span class="note">{{note}}</span>{{/if}}</td>
+        <td class="state state-{{state}}">{{stateLabel state}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>

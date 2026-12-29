@@ -1,0 +1,56 @@
+<h1>Competitors</h1>
+<p class="lead">opentruck isn't the only way to drive ATS with other people. Here are the other projects, what they
+  have and what they've done, next to where opentruck is.</p>
+<p>Everything about other projects comes from their own sites or pages written about them (linked under each one),
+  as of {{longDate checked}}. "Not stated" means I couldn't find it written down, not that it's missing. If something here is
+  wrong or out of date, tell me{{#if site.communityUrl}} on the <a href="{{site.communityUrl}}" target="_blank" rel="noopener">Discord</a>{{/if}}
+  and I'll fix it.</p>
+
+<section class="block" aria-labelledby="ours">
+  <h2 id="ours">Where opentruck differs</h2>
+  <ul class="works">
+    {{#each ours}}<li>{{this}}</li>{{/each}}
+  </ul>
+  <p><a href="/why">Why you'd pick opentruck, and why you might not yet</a>.</p>
+</section>
+
+<section class="block-tight" aria-labelledby="side-by-side">
+  <h2 id="side-by-side">Side by side</h2>
+  <p class="legend"><span class="ic ic-yes">{{> icon-yes}}</span> yes <span class="ic ic-no">{{> icon-no}}</span> no
+    <span class="ic ic-maybe">{{> icon-maybe}}</span> partly, in progress or not stated</p>
+  <div class="table-scroll compare-wrap">
+    <table class="compare">
+      <thead><tr><th scope="col"><span class="skip">Question</span></th>{{#each columns}}<th scope="col">{{name}}{{#if down}} {{> downbadge}}{{/if}}</th>{{/each}}</tr></thead>
+      <tbody>
+        {{#each matrix}}
+        <tr>
+          <th scope="row">{{q}}</th>
+          {{#each cells}}<td>{{#if icon}}<span class="cell"><span class="ic ic-{{icon}}" role="img" aria-label="{{label}}">{{> (concat "icon-" icon)}}</span>{{#if (eq text "not stated")}}<span class="note">not stated</span>{{else}}<span>{{text}}</span>{{/if}}</span>{{else if (eq text "not stated")}}<span class="note">not stated</span>{{else}}{{text}}{{/if}}</td>{{/each}}
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{{#each projects}}
+<section class="block" aria-labelledby="{{id}}">
+  <h2 id="{{id}}">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener">{{name}}</a>{{else}}{{name}}{{/if}}{{#if down}} {{> downbadge}}{{/if}}</h2>
+  {{#if down}}<p class="down-note">{{down}}</p>{{/if}}
+  <p>{{summary}}</p>
+  <div class="two-col">
+    <div>
+      <h3>What it has</h3>
+      <ul class="works">{{#each has}}<li>{{this}}</li>{{/each}}</ul>
+    </div>
+    <div>
+      <h3>What it's done</h3>
+      <ul class="works">{{#each done}}<li>{{this}}</li>{{/each}}</ul>
+    </div>
+  </div>
+  <p class="note">Sources: {{#each sources}}{{#unless @first}}, {{/unless}}<a href="{{url}}" target="_blank" rel="noopener">{{label}}</a>{{/each}}</p>
+</section>
+{{/each}}
+
+<p class="aside">opentruck has no connection to any of these projects or to SCS Software. Names belong to their
+  owners. Projects that aren't listed are missing because I couldn't find enough about them, not on purpose.</p>

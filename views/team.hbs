@@ -1,0 +1,32 @@
+<h1>Team</h1>
+<p class="lead">The people who build and test opentruck.</p>
+
+{{#each groups}}
+<section class="block" aria-labelledby="team-{{@index}}">
+  <h2 id="team-{{@index}}">{{name}}</h2>
+  {{#if about}}<p>{{about}}</p>{{/if}}
+  {{#if members.length}}
+  <ul class="team">
+    {{#each members}}
+    <li>
+      {{#if avatar}}<img src="/static/img/team/{{avatar}}" width="64" height="64" alt="" loading="lazy">{{/if}}
+      <div>
+        <p class="team-name">{{name}}</p>
+        {{#if role}}<p>{{role}}</p>{{/if}}
+        {{#if discord}}<p class="team-links">Discord: {{discord}}</p>{{/if}}
+        {{#if links}}<p class="team-links">
+          {{#if links.github}}<a href="{{links.github}}" target="_blank" rel="noopener">GitHub</a>{{/if}}
+          {{#if links.website}}<a href="{{links.website}}" target="_blank" rel="noopener">Website</a>{{/if}}
+        </p>{{/if}}
+      </div>
+    </li>
+    {{/each}}
+  </ul>
+  {{/if}}
+</section>
+{{/each}}
+
+{{#if site.communityUrl}}
+<p class="aside">Want to test? Ask on the
+  <a href="{{site.communityUrl}}" target="_blank" rel="noopener">Discord</a>.</p>
+{{/if}}

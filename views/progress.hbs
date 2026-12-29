@@ -1,0 +1,15 @@
+<h1>Progress</h1>
+<p class="lead">What works in opentruck right now: {{counts.works}} features work, {{counts.testing}} are built but not proven, and {{counts.planned}} are only planned.</p>
+<p>"Works" means I watched it work in the game. Most tests run on two Windows PCs, both
+  on the same network and across the internet, plus scripted players that join the server and drive in circles. Anything that has only passed offline or
+  scripted tests is listed as in progress.</p>
+
+{{#each progress}}
+<section class="block-tight" aria-labelledby="{{id}}">
+  <h2 id="{{id}}">{{title}}</h2>
+  {{> statusrows}}
+</section>
+{{/each}}
+
+<p class="aside">Network tests use a proxy that adds delay, jitter and packet loss between the players and the server.
+  The results are in <a href="/blog/smooth-sync-on-bad-networks">a dev log post</a>.</p>

@@ -1,0 +1,25 @@
+{
+  "name": "opentruck-site",
+  "private": true,
+  "type": "module",
+  "description": "opentruck.xyz: the project's landing page and dev blog",
+  "scripts": {
+    "start": "bun src/server.ts",
+    "dev": "DEV=1 bun --watch src/server.ts",
+    "typecheck": "tsc",
+    "check-docs": "bun scripts/check-docs.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/overpass": "^5.3.0",
+    "@fontsource-variable/overpass-mono": "^5.3.0",
+    "express": "^5.3.0",
+    "express-handlebars": "^9.0.2",
+    "handlebars": "^4.7.8",
+    "marked": "^16.4.1"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.3",
+    "@types/express": "^5.0.6",
+    "typescript": "^7.0.2"
+  }
+}

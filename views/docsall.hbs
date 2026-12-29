@@ -1,0 +1,12 @@
+<div class="docs">
+  <nav class="docs-nav" aria-label="Docs">{{> docsnav}}</nav>
+  <details class="docs-menu"><summary>API: Everything</summary><nav aria-label="Docs menu">{{> docsnav}}</nav></details>
+  <article class="docs-body docs-all prose">
+    <h1>Everything in the API</h1>
+    <p>Use your browser's find (Ctrl+F) to jump to a name. <span class="star">*</span> is planned and not in the game yet.</p>
+    {{#each lists}}
+    <h2 id="{{page.slug}}"><a href="{{page.path}}">{{page.nav}}</a></h2>
+    <ul class="fnlist">{{#each items}}<li><a href="{{../page.path}}#{{id}}">{{{html}}}</a>{{#if planned}}<span class="star">*</span>{{/if}}</li>{{/each}}</ul>
+    {{/each}}
+  </article>
+</div>

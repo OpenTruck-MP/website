@@ -1,0 +1,10 @@
+<h1>Dev log</h1>
+<p class="lead">Notes from building opentruck, newest first. The ones where something broke stay up too.
+  There's an <a href="/blog/feed.xml">RSS feed</a>.</p>
+{{#if posts.length}}
+<ul class="log">
+  {{#each posts}}{{> postrow}}{{/each}}
+</ul>
+{{else}}
+<p>Nothing posted yet.</p>
+{{/if}}

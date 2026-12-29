@@ -1,0 +1,59 @@
+<h1>About opentruck</h1>
+<p class="lead">opentruck is a multiplayer mod for American Truck Simulator. The client and the server are GPL v3,
+  and anyone can run a server without asking anyone, me included.</p>
+
+<div class="prose">
+  <h2 id="how">How it works</h2>
+  <p>ATS loads plugins through its telemetry SDK, which exists for dashboards and motion rigs. opentruck's plugin,
+    <code>opentruck.dll</code>, does very little itself. It loads <code>opentruck_core.dll</code> and replaces it
+    whenever a new build shows up, within about half a second and without restarting the game. If the core crashes,
+    the plugin switches it off and the game keeps running.</p>
+<pre class="diagram" aria-label="Diagram: on each player's PC, amtrucks.exe loads opentruck.dll, which loads opentruck_core.dll. The core talks to opentruck_server.exe over UDP port 42870. The server keeps the clock, weather, jobs, props and chat, and runs Luau plugins.">
+ each player's PC                           whoever hosts
++--------------------------------+         +---------------------------+
+| amtrucks.exe                   |         | opentruck_server.exe      |
+|   plugins\opentruck.dll        |   UDP   |   clock, weather, jobs    |
+|     opentruck_core.dll  &lt;------+--42870--+--&gt; props, chat, roles     |
++--------------------------------+         |   Luau plugins            |
+                                           +---------------------------+</pre>
+  <p>Other players are drawn through the game's own convoy code. Each player's client sends the list of parts their
+    truck is built from (chassis, cab, paint, wheels, accessories, trailer), and everyone else builds the same
+    vehicle from it. Positions arrive about ten times a second and are smoothed in between.</p>
+  <p>The server is one program, for Windows or Linux, that listens on UDP port 42870. It relays players to each other and owns the
+    things everyone has to agree on: the time of day, the weather, server jobs, placed props and chat. Server owners
+    can script it in <a href="https://luau.org/" target="_blank" rel="noopener">Luau</a>. Each plugin gets its own sandbox, 50 ms of
+    CPU per call and 64 MB of memory, and a plugin that errors three times in a minute gets unloaded.</p>
+  <p>In the game, F2 opens an overlay drawn with <a href="https://github.com/ocornut/imgui" target="_blank" rel="noopener">Dear ImGui</a>,
+    with a server list, the players on the server, chat, settings and a button to send logs when something breaks.</p>
+
+  <h2 id="built-with">What it's written in</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Part</th><th scope="col">Built with</th></tr></thead>
+      <tbody>
+        <tr><td>Client and server</td><td>C++17, Visual Studio 2022, CMake (the server also builds on Linux)</td></tr>
+        <tr><td>Loading into the game</td><td>SCS telemetry SDK</td></tr>
+        <tr><td>Overlay</td><td>Dear ImGui on Direct3D 11</td></tr>
+        <tr><td>Plugins</td><td>Luau 0.740 with LuaBridge3</td></tr>
+        <tr><td>Player keys and signed updates</td><td>EdDSA signatures from Monocypher</td></tr>
+        <tr><td>This website</td><td>Bun, Express and Handlebars, rendered on the server with no JavaScript in the page</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="who">Who makes it</h2>
+  <p>opentruck is written by <strong>{{site.author.name}}</strong>{{#if site.author.url}}
+    (<a href="{{site.author.url}}" target="_blank" rel="noopener me">profile</a>){{/if}}, with a small group of testers
+    (see the <a href="/team">team page</a>). Every "works" on
+    the <a href="/progress">progress page</a> comes from a test in the game. When a post turns out to be wrong, it
+    gets a note about what changed.</p>
+  <p>{{#if site.sourceUrl}}The source is at <a href="{{site.sourceUrl}}" target="_blank" rel="noopener">{{site.sourceUrl}}</a>.{{else}}The
+    source will go public with the first public build.{{/if}}
+    {{#if site.communityUrl}}Questions and bug reports go to the <a href="{{site.communityUrl}}" target="_blank" rel="noopener">Discord</a>.{{/if}}
+    {{#if site.clientUrl}}The client and the server are on the <a href="/downloads">downloads page</a>.{{/if}}
+    New posts show up on the <a href="/blog">dev log</a> and in its <a href="/blog/feed.xml">RSS feed</a>.</p>
+
+  <h2 id="not-affiliated">Not TruckersMP, not SCS</h2>
+  <p>opentruck has no connection to SCS Software, who make American Truck Simulator, or to TruckersMP. It doesn't use
+    TruckersMP's servers, accounts or files. American Truck Simulator is a trademark of SCS Software.</p>
+</div>

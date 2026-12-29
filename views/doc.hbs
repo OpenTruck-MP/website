@@ -1,0 +1,21 @@
+<div class="docs">
+  <nav class="docs-nav" aria-label="Docs">{{> docsnav}}</nav>
+  <details class="docs-menu"><summary>{{doc.group}}: {{doc.nav}}</summary><nav aria-label="Docs menu">{{> docsnav}}</nav></details>
+  <article class="docs-body prose">
+    <h1>{{doc.title}}</h1>
+    {{{doc.html}}}
+    {{#if (or prev next)}}
+    <nav class="docs-pager" aria-label="Next and previous page">
+      {{#if prev}}<a href="{{prev.path}}" rel="prev">Back: {{prev.nav}}</a>{{/if}}
+      {{#if next}}<a class="next" href="{{next.path}}" rel="next">Next: {{next.nav}}</a>{{/if}}
+    </nav>
+    {{/if}}
+    {{#if site.communityUrl}}<p class="note">Something wrong or missing here? Say so on the <a href="{{site.communityUrl}}" target="_blank" rel="noopener">Discord</a>.</p>{{/if}}
+  </article>
+  {{#if doc.headings.length}}
+  <nav class="docs-toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul>{{#each doc.headings}}<li class="l{{level}}"><a href="#{{id}}">{{{html}}}</a>{{#if planned}}<span class="star">*</span>{{/if}}</li>{{/each}}</ul>
+  </nav>
+  {{/if}}
+</div>

@@ -1,0 +1,106 @@
+---
+title: Player
+nav: Player
+description: Everything a server plugin can read about a player and do to them.
+---
+
+You get a player from an event, from `ot.players()` or from `ot.player(id)`. It's safe to keep one in a variable. After
+they leave, `p.online` is `false`, and it never turns into somebody else who gets the same id.
+
+## Who they are
+
+| Field | What it is |
+|---|---|
+| `p.id` | Number for this session. It's used again after they leave |
+| `p.name` | The name they joined with |
+| `p.key` | Stays the same when they change their name, so use it to remember somebody. Can be empty if the server runs with `--auth optional` |
+| `p.role` | Their [role](/docs/admin#roles), empty if they have none |
+| `p.roleColor` | The role's colour, like `0xFFB000` |
+| `p.ip` | Their address |
+| `p.online` | Still here |
+
+## Their truck
+
+| Field | What it is |
+|---|---|
+| `p.x` `p.y` `p.z` | Position in game metres. `y` is height |
+| `p.hasPosition` | `false` until the first position arrives |
+| `p.speed` | Metres per second |
+| `p.throttle` `p.brake` `p.clutch` | Pedals, 0 to 1 |
+| `p.gear` | Above 0 is forward, below is reverse, 0 is neutral |
+| `p.rpm` | Engine speed. 0 if it isn't known |
+| `p.hasInputs` | `false` if their mod is too old to send pedals and gear |
+| `p.paused` | Their game is paused |
+| `p.ghost` | They're a ghost because [a plugin](/docs/world#ghosts) said so |
+| `p.traffic` | `"local"` if they have their own AI cars, `"off"` if not |
+| `p.truck` `p.trailer` `p.cargo` `p.damage` * | What they drive and haul |
+
+## Talk to them
+
+### `p:send(text)`
+A line only they see, up to 200 bytes.
+
+### `p:toast(text)` *
+A message on their screen. Today that takes a [client side](/docs/client-plugins).
+
+## Remove them
+
+### `p:kick(reason)`
+They see the reason and can come back after 60 seconds.
+
+### `p:ban(reason)`
+Bans their address, name and key.
+
+Kicks and bans have been tested on the server, but nobody has checked yet how the notice looks in the game.
+
+## On the map
+
+Players are blue dots on everyone's world map and minimap.
+
+### `p:setMapColor(rgb)`
+Another colour for their dot, like `0xFF3030`. `nil` goes back to blue. `p.mapColor` is the colour now.
+
+### `p:setMapHidden(hidden)`
+Hides their dot from everyone else. `p.mapHidden` tells you if it is.
+
+```luau
+local ot = require("@opentruck")
+
+ot.onCommand("escort", function(p)
+    p:setMapColor(0xFF3030)
+    ot.say(`{p.name} is the escort, look for the red dot.`)
+end, "- mark yourself as the escort")
+```
+
+Both go back to normal when your plugin unloads.
+
+## Traffic and ghosts
+
+### `p:setTraffic(mode)`
+`"local"` gives them their own AI cars and `"off"` takes them away. Call [`ot.traffic.takeOver()`](/docs/world#ot-traffic-takeover) first.
+
+### `p:setGhost(ghost)`
+Makes them drive-through, or solid again. Call [`ot.ghost.takeOver()`](/docs/world#ot-ghost-takeover) first.
+
+## Planned actions
+
+### `p:offerJob(job)` *
+A job only this player gets. [More](/docs/planned#jobs-for-one-player)
+
+### `p:addMoney(amount)` *
+Adds to their balance on your server. [More](/docs/planned#money)
+
+### `p:sendMail(mail)` *
+Mail they can read later, even if they're offline now. [More](/docs/planned#mail)
+
+### `p:setGps(x, z)` *
+Sets their GPS route.
+
+### `p:repair()` *
+Repairs their truck.
+
+### `p:teleport(x, z)` *
+Moves them somewhere else.
+
+### `p:can(permission)` *
+Whether their role allows something. [More](/docs/planned#p-can)

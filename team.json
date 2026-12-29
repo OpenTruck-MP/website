@@ -1,0 +1,21 @@
+{
+  "groups": [
+    {
+      "name": "Development",
+      "members": [
+        {
+          "name": "AirplaneGobrr (Charlie)",
+          "role": "Started opentruck. Client, server and this website."
+        }
+      ]
+    },
+    {
+      "name": "Testers",
+      "about": "They run every build in the game and send the logs back when something breaks.",
+      "members": [
+        { "name": "RavenTheBird" },
+        { "name": "SpaceBoiMC" }
+      ]
+    }
+  ]
+}

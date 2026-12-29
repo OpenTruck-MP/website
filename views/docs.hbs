@@ -1,0 +1,21 @@
+<h1>Docs</h1>
+<p class="lead">How to join an opentruck server, run your own, and script it in Luau.</p>
+<p>A <span class="star">*</span> means it's planned and not in the game yet. You can't use it, and it may change before you
+  can. Everything else exists today, and if something has only been tried with scripted players, the page says so.</p>
+
+{{#each groups}}
+<section class="block" aria-labelledby="g{{@index}}">
+  <h2 id="g{{@index}}">{{title}}{{#if planned}} <span class="star">*</span>{{/if}}</h2>
+  <ul class="works docs-list">
+    {{#each pages}}<li><a href="{{path}}">{{nav}}</a><span>{{description}}</span></li>{{/each}}
+    {{#if (eq title "API")}}<li><a href="/docs/all">Everything on one page</a><span>Every function and event, for Ctrl+F.</span></li>{{/if}}
+  </ul>
+</section>
+{{/each}}
+
+<section class="block" aria-labelledby="taste">
+  <h2 id="taste">What a plugin looks like</h2>
+  <p>This one adds a <code>/rain</code> command to your server.
+    <a href="/docs/first-plugin">Your first plugin</a> shows where the file goes and how to load it.</p>
+  <figure class="code"><pre tabindex="0"><code>{{{sample}}}</code></pre></figure>
+</section>

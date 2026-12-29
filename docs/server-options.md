@@ -1,0 +1,104 @@
+---
+title: Server options
+nav: Server options
+description: Every command line option of the opentruck server, with defaults.
+---
+
+Add these to the line in `start_server.cmd`, or after the program name:
+
+```sh
+opentruck_server.exe --bind 0.0.0.0 --name "Night haul" --max 16 --weather rain
+```
+
+## Network
+
+### `--bind <ip>`
+The address to listen on. The default is `127.0.0.1`, which only your own PC can reach. Use `0.0.0.0` for everyone.
+
+### `--port <n>`
+UDP port. Default `42870`.
+
+### `--name <text>`
+The name players see.
+
+### `--max <n>`
+Player limit, 1 to 255. Default 32.
+
+### `--game ats|ets2`
+Which game this server is for. Players of the other game are refused. Default `ats`. The ETS2 side hasn't been run in
+the game yet.
+
+### `--max-per-ip <n>`
+
+How many players can join from one address. Default 8. `0` turns the limit off.
+
+### `--prop-roles <roles>`
+
+Which roles can place, move and remove props and use saved layouts. Default `owner,admin`. `all` lets every player do it.
+
+### `--auth required|optional`
+
+With `required`, the default, players have to prove their player key before they're in, so banning a key works. `optional`
+also lets in clients without a key.
+
+### `--hz <n>`
+How often each player's game sends its position, 1 to 60 times a second. Default 20. Higher is smoother and uses more
+bandwidth.
+
+The server sends every player's position to everyone else, so its upload grows much faster than the player count:
+
+```bandwidth
+```
+
+These figures are calculated from the packet size, with everyone online and pulling a trailer. The recommended speed is the
+traffic plus half again, rounded up, so your connection has room for other things. Double `--hz` and you need double the
+upload. `--traffic shared`, plugins and files sent to players come on top.
+
+Players need very little. On a full server of 32 at the default rate, each one downloads about 0.9 Mbit/s and uploads
+less than 0.1.
+
+## Time and weather
+
+### `--time <HH:MM>`
+Time of day at the start. Without it, the server takes the clock of the first player who joins.
+
+### `--rate <n>`
+Game seconds per real second. 20 matches the game on open roads and 3 matches it in cities.
+
+### `--weather clear|rain`
+Weather at the start. Without it, the server rolls.
+
+### `--rain-chance <0..1>`
+How likely each later roll is to be rain. Default 0.3.
+
+## Traffic
+
+### `--traffic off|local|auto|shared`
+
+| Mode | What players get |
+|---|---|
+| `off` | No AI cars. This is the default |
+| `local` | Everyone gets their own cars, and other players can't see them |
+| `auto` | Your own cars while nobody is within 1500 m, none when someone is close |
+| `shared` | Everyone sees the same cars. Still being tested, so expect trouble |
+
+### `--handover on|off`
+With `--traffic shared`, whether a car moves to a nearby player when its owner drives away. Default `on`.
+
+## Admin and files
+
+### `--http <ip:port>|off`
+Where the [admin page](/docs/admin#the-admin-page) listens. Default `127.0.0.1:42880`, so only the server's own PC can
+open it.
+
+### `--admin-token <text>`
+The password for the admin page. Without it, the server makes one and puts it in `admin_token.txt`.
+
+### `--plugins <folder>|off`
+Where plugins are. Default is `plugins` next to the server.
+
+### `--layouts <folder>`
+Where the server keeps saved props, bans, roles and jobs. Default is `layouts` next to the server.
+
+### `--verbose`
+More lines in the log.

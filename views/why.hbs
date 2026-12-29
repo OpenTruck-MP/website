@@ -1,0 +1,66 @@
+<h1>Why opentruck?</h1>
+<p class="lead">Because it's your server. You host it, you write the rules, and you don't need anyone's approval. If you
+  just want to join a busy server tonight, use TruckersMP. If you have a VTC, a group of friends or an idea for a
+  server, this is being built for you.</p>
+
+<section class="block" aria-labelledby="your-server">
+  <h2 id="your-server">You run the server</h2>
+  <p>The server is one program for Windows or Linux. You pick the time of day and the weather, and
+    whether a paused truck turns into a ghost or stays in the road.</p>
+  <p>On TruckersMP you play on their servers by their rules. That works for a huge public server, but your group can't
+    change how it runs.</p>
+</section>
+
+<section class="block" aria-labelledby="your-rules">
+  <h2 id="your-rules">You can change how it plays</h2>
+  <p>SCS Convoy lets you host too, but all you get is a config file. An opentruck server runs plugins written in
+    <a href="https://luau.org/" target="_blank" rel="noopener">Luau</a>, the language Roblox games use. They can post
+    jobs, change the weather, place props and add chat commands.</p>
+  <p>The server comes with examples to copy from. One is a job board that picks contracts starting near the people who
+    are online. Another brings in a storm every hour. A server can also send small plugins to players, and nothing runs
+    on your PC until you've seen the list and accepted it. <a href="/blog/server-plugins-in-luau">How plugins work</a>.</p>
+</section>
+
+<section class="block" aria-labelledby="open">
+  <h2 id="open">It can outlive me</h2>
+  <p>When the people behind a closed mod stop, the mod stops too. opentruck's client and server are both GPL v3,
+    and {{#if site.sourceUrl}}<a href="{{site.sourceUrl}}" target="_blank" rel="noopener">the source is public</a>{{else}}the
+    source goes public with the first public build{{/if}}. If I quit, someone else can fix it after the next game
+    update, and your server doesn't depend on mine. There are no opentruck accounts to lose either.</p>
+</section>
+
+<section class="block" aria-labelledby="proof">
+  <h2 id="proof">You can check what I say</h2>
+  <p>The <a href="/progress">progress page</a> lists every feature, including the ones that don't work yet. Nothing gets
+    marked "works" until I've seen it work in the game. When something crashes, the <a href="/blog">dev log</a> says
+    so.</p>
+</section>
+
+<section class="block" aria-labelledby="not-yet">
+  <h2 id="not-yet">Why you might not want it yet</h2>
+  <ul class="works">
+    <li>It's early. Expect bugs, and expect some updates to break things.</li>
+    <li>The most it has had on one server is two real PCs. 30 or more players is the goal, and that isn't built yet.</li>
+    <li>AI traffic is off by default. Shared traffic, where everyone sees the same cars, is still being tested.</li>
+    <li>There's no voice chat or CB radio, and you can't hear other trucks' horns or engines.</li>
+    <li>Euro Truck Simulator 2 is ported, but I haven't run it in the game yet.</li>
+    <li>A game update breaks it until I add support for the new version.</li>
+  </ul>
+</section>
+
+<section class="block" aria-labelledby="which">
+  <h2 id="which">Which one should you use?</h2>
+  <dl class="faq">
+    <dt>You want lots of players on the road right now</dt>
+    <dd><a href="/competitors#truckersmp">TruckersMP</a>. Nothing else here is close to its size.</dd>
+    <dt>You want to drive with a few friends and install nothing</dt>
+    <dd><a href="/competitors#convoy">SCS Convoy</a>. It's already in your game, and it has synced AI traffic.</dd>
+    <dt>You want your own scripted server today</dt>
+    <dd><a href="/competitors#openroadmp">Open Road MP</a> is the closest to what I'm making, and it has traffic sync and
+      voice already. Its site was down when I last checked, so look at that first. I couldn't find whether it's open
+      source.</dd>
+    <dt>You want your own server, your own rules and code nobody can take away</dt>
+    <dd>opentruck, if you can live with the list above.{{#if site.clientUrl}} It's on the <a href="/downloads">downloads page</a>.{{/if}}</dd>
+  </dl>
+  <p class="aside">The <a href="/competitors">competitors page</a> compares them all side by side, with sources.</p>
+</section>
