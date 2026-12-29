@@ -1,0 +1,62 @@
+<h1>Privacy</h1>
+<p class="lead">You don't need an account and there are no ads. The mod does upload its log while you play, and you can turn that off.</p>
+<p>Last changed December 29, 2026.</p>
+
+<div class="prose">
+  <h2 id="logs">Log uploads</h2>
+  <p><strong>These are on by default during the beta.</strong> While you play, the mod sends its log to
+    client.opentruck.xyz, at most every five minutes. I use it to find crashes nobody reported.</p>
+  <p>To turn it off, press <kbd>F2</kbd>, open <b>Settings</b> and switch off <b>Upload logs</b>. You can also set
+    <code>upload_logs = 0</code> in <code>%LOCALAPPDATA%\opentruck\config.ini</code>.</p>
+  <p>An upload has:</p>
+  <ul>
+    <li>the mod's log from this session, and the game's own <code>game.log.txt</code></li>
+    <li><code>game.crash.txt</code>, if the game crashed in the last 24 hours</li>
+    <li>your build, your game version and a few of the mod's settings</li>
+    <li>your player name and your player key's ID</li>
+  </ul>
+  <p>The site also saves your IP address with it.</p>
+  <p>The mod's log includes chat you could see, private messages too. It also has the names of players near you, the
+    server's address, and some positions on the map.</p>
+  <p>Your Windows user name and PC name are taken out of the logs before they're sent (names of one or two letters are too short to
+    replace). The mod never sends your saves or the secret part of your player key.</p>
+  <p>Each upload replaces the one before it. It's deleted after 14 days without a new one.</p>
+
+  <h2 id="reports">Reports you send</h2>
+  <p><b>Report problem</b> and <b>Send logs</b> in the F2 menu send the same things, plus whatever you write. Reports
+    aren't deleted automatically, I keep them until I clear them out.</p>
+
+  <h2 id="servers">Game servers</h2>
+  <p>A server sees your IP address, player name, player key ID, truck and trailer, position, and chat. It passes your name, truck,
+    position and chat on to the other players. It doesn't give them your IP address.</p>
+  <p>The server's log has your name, your IP address and the chat, private messages included. A ban can save your name, IP
+    address and player key ID.</p>
+  <p>Anyone can run a server, and I can't see or delete what other owners keep. Their plugins can see your IP address too. The
+    connection isn't encrypted, so don't put anything private in chat.</p>
+
+  <h2 id="account">Site account</h2>
+  <p>You can make an account on client.opentruck.xyz by signing in with Steam or Discord. It's optional. The site keeps:</p>
+  <ul>
+    <li>your Steam or Discord ID, and your name there</li>
+    <li>whether your Steam account owns ATS or ETS2, and your hours in them</li>
+    <li>your player key ID, if you link it in the game</li>
+    <li>when you made the account and linked each of these</li>
+  </ul>
+  <p>It never gets your password, and it doesn't ask for your email. To see which games you own, it asks Steam for your game list
+    and only saves the answer for ATS and ETS2. You can unlink a sign in or a key, or delete the account on the
+    <a href="https://client.opentruck.xyz/account">account page</a>, and it's gone right away.</p>
+
+  <h2 id="updates">Updates and the server list</h2>
+  <p>The mod checks client.opentruck.xyz for new builds and for the server list, which shows your IP address to that site.
+    To stop the update checks, leave <code>update_url</code> empty in <code>config.ini</code>. That stops the log uploads as
+    well.</p>
+
+  <h2 id="website">This website</h2>
+  <p>opentruck.xyz has no cookies, no analytics and no JavaScript. Both sites write each request to a log, with
+    the time, IP address and page. client.opentruck.xyz only sets cookies when you sign in, with a tester key or an account. They keep
+    you signed in.</p>
+
+  <h2 id="delete">Getting your data deleted</h2>
+  <p>{{#if site.communityUrl}}Ask me on <a href="{{site.communityUrl}}" target="_blank" rel="noopener">Discord</a>{{else}}Ask
+    me{{/if}} and I'll delete your uploads. Send me your player name, or the report ID if you have one.</p>
+</div>

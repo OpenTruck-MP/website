@@ -76,6 +76,15 @@ While `upload_logs` is on, the mod sends its log to the opentruck site, at most 
 name, PC name and player key are taken out first. It's on by default during testing, and you can turn it off in
 F2, Settings.
 
+## Your player key
+
+Servers know you by a key the mod made on your PC, and your roles belong to it. To keep it on another PC, press
+**Export key** in F2, Settings. That saves a file to your Documents folder. On the other PC, put the path of that file into the
+same page and press **Import**. Don't give the file to anyone, they could play as you.
+
+If you have an account on [client.opentruck.xyz](https://client.opentruck.xyz/account), press **Link account** on the same page
+to add your key to it. Your browser opens and asks for the 4 digits the game shows.
+
 ## Settings file
 
 Everything is in `%LOCALAPPDATA%\opentruck\config.ini`. The ones you may want to change by hand:

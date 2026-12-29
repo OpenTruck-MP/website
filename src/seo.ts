@@ -107,6 +107,7 @@ export class Seo {
       ["/progress", PROGRESS_UPDATED],
       ["/blog", lastBlog],
       ["/about", PROGRESS_UPDATED],
+      ["/privacy", ""],
       ...(this.c.clientUrl ? [["/downloads", ""] as [string, string]] : []),
       ["/why", PROGRESS_UPDATED],
       ["/competitors", COMPETITORS_CHECKED],

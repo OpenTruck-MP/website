@@ -25,14 +25,18 @@ The server reads the file and empties it.
 |---|---|
 | `players` | Who's on, with ids, keys and positions |
 | `kick <id> [reason]` | Removes them. They can rejoin after 60 seconds |
-| `ban <id> [reason]` | Bans their address, name and key |
-| `ban ip <value>` | Also `ban name` and `ban key`, for someone who already left |
+| `ban <id> [time] [reason]` | Bans their key, and their address for a day |
+| `ban ip <value> [time] [reason]` | Also `ban name` and `ban key`, for someone who already left |
 | `bans` | The ban list with numbers |
 | `unban <number>` | Lifts a ban |
 | `say <text>` | A server message in everyone's chat |
 | `mute <id> [minutes]` | No chat for 10 minutes, or as long as you say. `0` is until you unmute |
 | `unmute <id>` | Lets them chat again |
 | `mutes` | Who's muted. Mutes are forgotten when the server restarts |
+
+The time is a number with `m`, `h`, `d` or `w`, like `ban 3 7d ramming`, or `perm`. Without one a ban is permanent, except
+`ban ip`, which ends after 7 days because addresses get shared and handed to other people. The player sees the reason and
+when the ban ends. A player without a key (only with `--auth optional`) is banned by address.
 
 Someone who deletes their player key gets a new one, so a determined player can get around a ban.
 
@@ -86,6 +90,9 @@ Roles belong to the player's key, so they survive a name change. A role has no p
 `prop_editor` looks for `admin` or `owner`, for example. Permissions you can set per role are
 [planned](/docs/planned#p-can).
 
+To run several servers with one list, put it on a website and let `tools/linux/roles_sync.sh` fetch it into
+`_roles_synced.txt`, from cron for example. Roles you set on the server itself win over that list.
+
 ## Files
 
 These are in the `layouts` folder next to the server:
@@ -93,6 +100,7 @@ These are in the `layouts` folder next to the server:
 | File | What's in it |
 |---|---|
 | `_roles.txt` | Roles and who has them |
+| `_roles_synced.txt` | Optional. Same format, for a role list another program writes. It's read again when it changes |
 | `_bans.txt` | Bans |
 | `_jobs.txt` | Jobs you posted with `job post` |
 | `_autosave.props` | Props that come back after a restart |

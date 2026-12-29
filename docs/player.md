@@ -48,8 +48,8 @@ A message on their screen. Today that takes a [client side](/docs/client-plugins
 ### `p:kick(reason)`
 They see the reason and can come back after 60 seconds.
 
-### `p:ban(reason)`
-Bans their address, name and key.
+### `p:ban(reason, hours)`
+Bans their key, and their address for a day. Without `hours` it's permanent.
 
 Kicks and bans have been tested on the server, but nobody has checked yet how the notice looks in the game.
 

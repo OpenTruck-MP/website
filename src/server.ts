@@ -101,6 +101,15 @@ app.get("/about", (_req, res) => {
   });
 });
 
+app.get("/privacy", (_req, res) => {
+  page(res, "privacy", {
+    title: "Privacy - opentruck",
+    description: "What the opentruck mod uploads, what game servers and this website can see, and how to turn log uploads off.",
+    path: "/privacy",
+    ld: seo.page("Privacy", "/privacy"),
+  });
+});
+
 app.get("/downloads", (_req, res, next) => {
   if (!config.clientUrl) return next();
   page(res, "downloads", {

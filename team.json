@@ -1,4 +1,5 @@
 {
+  "__comment__": "Don't edit this file, your changes will be overwritten. Edit roles.json in client-site, then run `bun run team` there.",
   "groups": [
     {
       "name": "Development",
@@ -13,8 +14,12 @@
       "name": "Testers",
       "about": "They run every build in the game and send the logs back when something breaks.",
       "members": [
-        { "name": "RavenTheBird" },
-        { "name": "SpaceBoiMC" }
+        {
+          "name": "RavenTheBird"
+        },
+        {
+          "name": "SpaceBoiMC"
+        }
       ]
     }
   ]

@@ -44,7 +44,7 @@ Add `posts/<slug>.md` with a `title`, `description`, `date` and `tags` at the to
 
 - `src/content.ts`: the progress list and the questions on the front page
 - `src/competitors.ts`: the comparison page
-- `team.json`: the team page (ask people before you add them)
+- `team.json`: the team page. Made from a private list with `bun run team` in `client-site`, so edits here get overwritten
 - `views/` and `public/`: the pages, the CSS and the images
 
 ## License
