@@ -43,6 +43,49 @@ A line only they see, up to 200 bytes.
 ### `p:toast(text)` *
 A message on their screen. Today that takes a [client side](/docs/client-plugins).
 
+## Money
+
+A balance your server keeps. All plugins share it, and it's still there after a restart. It has nothing to do with the money
+in their game or their save, so a bad plugin can't wreck somebody's profile.
+
+### `p.money`
+How much they have. Everybody starts at 0.
+
+### `p:addMoney(amount)`
+Gives them money, or takes it with a negative amount. Returns `true`, or `false` and why. If they don't have enough you get
+`false` and nothing changes.
+
+### `p:setMoney(amount)`
+Sets the balance.
+
+```luau
+local ot = require("@opentruck")
+
+local PRICE = 250
+
+ot.onCommand("horn", function(p)
+    if not p:addMoney(-PRICE) then
+        p:send(`That costs {PRICE} and you have {p.money}.`)
+        return
+    end
+    ot.say(`{p.name} paid {PRICE} to say HONK`)
+end, "- waste your money")
+
+ot.onCommand("money", function(p)
+    p:send(`You have {p.money}.`)
+end, "- your balance")
+```
+
+Players can't see their balance unless a plugin shows it, like `/money` here. Amounts are whole numbers. A player without a
+key has no money, which only happens with [`--auth optional`](/docs/server-options#option-auth).
+
+### `ot.money.get(p)`
+### `ot.money.add(p, amount)`
+### `ot.money.set(p, amount)`
+The same for somebody who's offline. Give them the player's `p.key` as text.
+
+An error in [`ot.db.transaction`](/docs/storage#ot-db-transaction) doesn't undo money, so change the money last.
+
 ## Remove them
 
 ### `p:kick(reason)`
@@ -86,9 +129,6 @@ Makes them drive-through, or solid again. Call [`ot.ghost.takeOver()`](/docs/wor
 
 ### `p:offerJob(job)` *
 A job only this player gets. [More](/docs/planned#jobs-for-one-player)
-
-### `p:addMoney(amount)` *
-Adds to their balance on your server. [More](/docs/planned#money)
 
 ### `p:sendMail(mail)` *
 Mail they can read later, even if they're offline now. [More](/docs/planned#mail)

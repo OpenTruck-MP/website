@@ -40,6 +40,17 @@ when the ban ends. A player without a key (only with `--auth optional`) is banne
 
 Someone who deletes their player key gets a new one, so a determined player can get around a ban.
 
+### Money
+
+Balances that plugins use. See [money for plugins](/docs/player#money).
+
+| Command | What it does |
+|---|---|
+| `money` | The 20 players with the most |
+| `money <id or key>` | What one player has |
+| `money add <id or key> <amount>` | Gives money. A negative amount takes it |
+| `money set <id or key> <amount>` | Sets it |
+
 ### Allowlist
 
 Start the server with `--allowlist on` and only the players you add can join.
@@ -125,6 +136,7 @@ These are in the `layouts` folder next to the server:
 | `_allowlist.txt` | Who can join with `--allowlist on`. It's read again when it changes |
 | `_jobs.txt` | Jobs you posted with `job post` |
 | `_autosave.props` | Props that come back after a restart |
+| `_money.sqlite` | Every player's money, once a plugin or you gave somebody some. Back it up while the server is off |
 | `plugin_data` | What plugins [saved](/docs/storage), a file for each plugin. Back it up while the server is off |
 
 Back up that folder and you have your whole server, apart from the plugins. Edit the files only while the server is off, except the two

@@ -1,7 +1,7 @@
 ---
 title: What's planned
 nav: What's planned
-description: opentruck features that are designed but not built yet. Web requests, money, zone effects, jobs for one player and more.
+description: opentruck features that are designed but not built yet. Web requests, zone effects, jobs for one player and more.
 ---
 
 Nothing on this page works yet. It's here so you know what's coming, and so you can say if a design is wrong before I
@@ -54,11 +54,6 @@ end)
 
 ### Job events *
 `ot.onJobStart` *, `ot.onJobDeliver` * and `ot.onJobCancel` *. Company rankings and shared pay need these.
-
-## Money *
-
-A balance per player, kept by your server: `p.money` *, `p:addMoney` * and `p:setMoney` *. The money in a player's save
-is left alone, because one bad plugin could wreck somebody's profile.
 
 ## Web requests *
 
