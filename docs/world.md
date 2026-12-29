@@ -104,5 +104,41 @@ The id of the plugin that has it, or empty.
 
 ## Zones
 
-### `ot.zones.create(zone)` *
-Areas with a speed cap, ghosting or your own meaning. [How they'll work](/docs/planned#zones).
+A zone is a circle on the map. The server watches it and tells your plugin who drives in and out. Only your plugin sees
+its zones, and they're gone when it unloads. Speed caps and other built-in effects are [planned](/docs/planned#zone-effects).
+
+### `ot.zones.create(zone)`
+Makes one. `id` is your own name for it, `r` is the radius in metres, and `data` is anything you want back in the events.
+Returns `false` and why if you already have a zone with that `id`. Up to 1000 per plugin.
+
+```luau
+local ot = require("@opentruck")
+
+ot.zones.create({
+    id = "port",
+    shape = { circle = { x = -114772, z = -8411, r = 300 } },
+    data = { title = "the Port of San Francisco" },
+})
+
+ot.onZoneEnter(function(p, zone)
+    p:send(`Welcome to {zone.data.title}`)
+end)
+```
+
+The circle counts at any height, so a road on a bridge above it is inside too. See
+[`ot.onZoneEnter`](/docs/server-api#ot-onzoneenter) and [`ot.onZoneExit`](/docs/server-api#ot-onzoneexit).
+
+### `ot.zones.update(id, changes)`
+Moves it, resizes it or changes its `data`. Give only what changes.
+
+### `ot.zones.remove(id)`
+Takes it away. Players inside don't get an exit event.
+
+### `ot.zones.get(id)`
+One of your zones, or `nil`.
+
+### `ot.zones.list()`
+All of them.
+
+### `ot.zones.players(id)`
+Who's in it right now.

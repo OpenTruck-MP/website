@@ -162,6 +162,14 @@ end)
 The third argument has `gap`, `closing`, `seconds`, `throttle`, `part`, `otherPart` and `ghosted`. Also only tried with
 scripted players.
 
+### `ot.onZoneEnter(handler)`
+A player drove into one of your [zones](/docs/world#zones), or was in it when you made it. You get the player and the
+zone. The server checks ten times a second, and driving straight through a small zone between two checks still counts.
+
+### `ot.onZoneExit(handler)`
+They left it, 2 metres past the edge so parking on the line doesn't set it off over and over. Leaving the server counts
+too, and `p.online` is false then.
+
 ## Your plugin
 
 ### `ot.onLoad(handler)`
@@ -194,9 +202,6 @@ The same, to everyone. Returns how many players it went to.
 Your client side sent something. Check all of it before you use it. [Why](/docs/client-plugins#dont-trust-the-client).
 
 ## Planned events
-
-### `ot.onZoneEnter(handler)` *
-A player drove into a [zone](/docs/planned#zones). `ot.onZoneExit` * is the other half.
 
 ### `ot.onJobDeliver(handler)` *
 A player delivered a job. See [job events](/docs/planned#job-events).

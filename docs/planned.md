@@ -1,7 +1,7 @@
 ---
 title: What's planned
 nav: What's planned
-description: opentruck features that are designed but not built yet. Web requests, storage, money, zones, jobs for one player and more.
+description: opentruck features that are designed but not built yet. Web requests, storage, money, zone effects, jobs for one player and more.
 ---
 
 Nothing on this page works yet. It's here so you know what's coming, and so you can say if a design is wrong before I
@@ -9,9 +9,10 @@ build it. Names and arguments can change. There are no dates.
 
 The order is about how soon I want each one.
 
-## Zones *
+## Zone effects *
 
-Areas on the map with a meaning: speed traps, safe areas, depots, toll roads.
+[Zones](/docs/world#zones) work now, but only your plugin notices them. Next they get effects of their own, like a speed
+cap or a safe area where everyone is a ghost.
 
 ```luau planned
 ot.zones.create({
@@ -19,14 +20,9 @@ ot.zones.create({
     shape = { circle = { x = 1234, z = -5678, r = 400 } },
     effects = { speed_cap = 60, ghost = true, label = "Downtown" },
 })
-
-ot.onZoneEnter(function(p, zone)
-    p:send(`Welcome to {zone.id}`)
-end)
 ```
 
-The effects run in the player's game, so they react right away. The enter and exit events come from the server, so a
-player can't fake them.
+They run in the player's game, so they react right away. Shapes other than a circle are planned too.
 
 ## Player actions *
 
