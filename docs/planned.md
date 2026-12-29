@@ -1,7 +1,7 @@
 ---
 title: What's planned
 nav: What's planned
-description: opentruck features that are designed but not built yet. Web requests, storage, money, zone effects, jobs for one player and more.
+description: opentruck features that are designed but not built yet. Web requests, money, zone effects, jobs for one player and more.
 ---
 
 Nothing on this page works yet. It's here so you know what's coming, and so you can say if a design is wrong before I
@@ -55,15 +55,10 @@ end)
 ### Job events *
 `ot.onJobStart` *, `ot.onJobDeliver` * and `ot.onJobCancel` *. Company rankings and shared pay need these.
 
-## Storage *
+## SQL for plugins *
 
-Data that's still there after a restart. `ot.store` * is for simple values, `ot.store.player` * is per player, and
-`ot.db` * is SQLite for bigger things.
-
-```luau planned
-local wallet = ot.store.player(p)
-wallet.set("visits", (wallet.get("visits") or 0) + 1)
-```
+[Storage](/docs/storage) works now and is enough for most plugins. `ot.db` * lets you use SQL on the same file, for bigger
+things like fines and leaderboards.
 
 ## Money *
 

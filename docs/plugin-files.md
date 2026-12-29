@@ -80,8 +80,12 @@ again. If you have a lot to work through, do a bit of it on each timer.
 
 Client limits are lower because the plugin shares a frame with the game.
 
+## Keeping data
+
+Everything in a plugin's variables is gone when it reloads or the server restarts. Use [storage](/docs/storage) for what has to
+stay.
+
 ## What you can't do yet
 
-- **Keep data.** Everything in a plugin's variables is gone when it reloads or the server restarts. [Storage](/docs/planned#storage) is planned. Until then, saved [props](/docs/props) are the only thing that stays.
 - **Reach the internet.** [Web requests](/docs/planned#web-requests) are planned, and off unless the host allows them.
 - **Talk to other plugins.** Also [planned](/docs/planned#plugins-calling-each-other).

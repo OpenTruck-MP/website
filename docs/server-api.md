@@ -106,8 +106,8 @@ end)
 Anyone can type any name, so this keeps out strangers but not somebody who knows a friend's name.
 
 ### `ot.onPlayerJoin(handler)`
-A player is in. Their `key` and `role` arrive about a second later, so wait a moment with
-[`ot.after`](#ot-after) if you need those.
+A player is in. Their `key` and `role` are there already, unless the server runs with `--auth optional`. Then they arrive
+about a second later, so wait a moment with [`ot.after`](#ot-after) if you need those.
 
 ### `ot.onPlayerLeave(handler)`
 Gives you the player and why: `"left"`, `"timeout"`, `"replaced"`, `"shutdown"`, `"kicked"` or `"banned"`.

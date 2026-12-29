@@ -13,7 +13,7 @@ they leave, `p.online` is `false`, and it never turns into somebody else who get
 |---|---|
 | `p.id` | Number for this session. It's used again after they leave |
 | `p.name` | The name they joined with |
-| `p.key` | Stays the same when they change their name, so use it to remember somebody. Can be empty if the server runs with `--auth optional` |
+| `p.key` | Stays the same when they change their name, so use it to remember somebody. Still there after they leave. Can be empty if the server runs with `--auth optional` |
 | `p.role` | Their [role](/docs/admin#roles), empty if they have none |
 | `p.roleColor` | The role's colour, like `0xFFB000` |
 | `p.ip` | Their address |

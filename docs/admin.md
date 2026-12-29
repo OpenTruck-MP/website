@@ -120,6 +120,7 @@ These are in the `layouts` folder next to the server:
 | `_allowlist.txt` | Who can join with `--allowlist on`. It's read again when it changes |
 | `_jobs.txt` | Jobs you posted with `job post` |
 | `_autosave.props` | Props that come back after a restart |
+| `plugin_data` | What plugins [saved](/docs/storage), a file for each plugin. Back it up while the server is off |
 
 Back up that folder and you have your whole server, apart from the plugins. Edit the files only while the server is off, except the two
 that are read again.

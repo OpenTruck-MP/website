@@ -102,7 +102,7 @@ The password for the admin page. Without it, the server makes one and puts it in
 Where plugins are. Default is `plugins` next to the server.
 
 ### `--layouts <folder>`
-Where the server keeps saved props, bans, mutes, roles, jobs and the allowlist. Default is `layouts` next to the server.
+Where the server keeps saved props, bans, mutes, roles, jobs, the allowlist and what plugins save. Default is `layouts` next to the server.
 
 ### `--verbose`
 More lines in the log.
