@@ -9,8 +9,8 @@ Get opentruck from the [downloads page](/downloads). If you get stuck, ask on th
 ## What you need
 
 - American Truck Simulator on Steam, on Windows.
-- Game version 1.61.3.18 or 1.61.3.1. On a version it doesn't know, the mod turns its game features off and leaves the
-  game alone. The [progress page](/progress) lists the versions being worked on.
+- Game version 1.62.3.2, 1.61.3.18 or 1.61.3.1. On a version it doesn't know, the mod turns its game features off and
+  leaves the game alone. The [progress page](/progress) lists the versions being worked on.
 
 Euro Truck Simulator 2 is ported, but nobody has run it in the game yet.
 

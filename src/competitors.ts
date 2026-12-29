@@ -26,10 +26,10 @@ export const columns: { name: string; down?: string }[] = [
   { name: "HaulMP" }, { name: "HauloraMP" },
 ];
 const rows: { q: string; cells: string[] }[] = [
-  { q: "American Truck Simulator", cells: ["y|Yes: 1.61.3.18 and 1.61.3.1; 1.62.2.2 is being tested", "y|Yes", "y|Yes, built into the game", "y|Yes, one client for both games", "?|Announced, not out yet", "y|Yes, ATS and ATS Arcade servers"] },
+  { q: "American Truck Simulator", cells: ["y|Yes: 1.62.3.2, 1.61.3.18 and 1.61.3.1", "y|Yes", "y|Yes, built into the game", "y|Yes, one client for both games", "?|Announced, not out yet", "y|Yes, ATS and ATS Arcade servers"] },
   { q: "Euro Truck Simulator 2", cells: ["?|Port written, not run in the game yet", "y|Yes", "y|Yes, built into the game", "y|Yes, one client for both games", "y|Yes", "y|Yes, two Europe servers and Arcade"] },
   { q: "Run your own server", cells: ["y|Yes, Windows or Linux, nobody has to approve it", "n|No, only TruckersMP's servers", "y|Yes, SCS's dedicated server (you don't even need to own the game)", "y|Yes, free server software for Windows and Linux", "?|", "?|Only its own servers are listed; nothing about hosting your own"] },
-  { q: "AI traffic", cells: ["?|Off on servers today; shared traffic (everyone sees the same cars) is being tested", "n|No AI vehicles on the roads", "y|Synced between players", "y|Synced: everyone sees the same cars", "?|", "?|"] },
+  { q: "AI traffic", cells: ["?|Off by default; shared traffic (everyone sees the same cars) is being tested", "n|No AI vehicles on the roads", "y|Synced between players", "y|Synced: everyone sees the same cars", "?|", "?|"] },
   { q: "Server scripting", cells: ["y|Luau plugins, sandboxed; servers can also send client plugins", "n|No, you can't run a TruckersMP server", "n|No, a config file only", "y|TypeScript scripts for jobs, events, races and menus", "?|", "?|"] },
   { q: "Voice or CB radio", cells: ["n|Not yet", "?|", "y|CB radio, quick chat and text chat", "y|Spatial voice chat and a 40-channel CB radio", "?|An in-game radio app (music); voice not stated", "?|"] },
   { q: "Open source", cells: ["y|GPL v3, client and server", "n|No", "n|No, part of the game", "?|", "?|", "?|"] },
@@ -163,6 +163,6 @@ export const ours: string[] = [
   "You run the server, on your own PC or a Linux box, and nobody has to approve it.",
   "The client and the server are GPL v3.",
   "Server owners script it in Luau, and a server can send players client plugins after they agree.",
-  "AI traffic is off on servers today; shared traffic, where every player sees the same cars, is being tested.",
+  "AI traffic is off by default; shared traffic, where every player sees the same cars, is being tested.",
   "It's the smallest of these: still in development, with two real PCs so far.",
 ];

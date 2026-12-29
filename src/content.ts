@@ -55,8 +55,9 @@ export const progress: Group[] = [
     rows: [
       { feature: "F2 overlay: server list, players, settings", state: "works", note: "in game", checked: "2026-10-14" },
       { feature: "Name tags above remote trucks, coloured by role", state: "works", note: "in game", checked: "2026-10-14" },
+      { feature: "ATS 1.62.3.2, the current Steam build", state: "works", note: "two PCs, trucks, trailers and traffic synced; remote horn not checked yet", checked: "2026-12-28" },
       { feature: "ATS 1.61.3.18 and 1.61.3.1", state: "works", note: "other builds: game features stay off", checked: "2026-10-16" },
-      { feature: "ATS 1.62.2.2, the current Steam build", state: "testing", note: "joins a server, syncs time and weather, spawns trucks; trailers and a second player not tried yet" },
+      { feature: "ATS 1.62.2.2", state: "testing", note: "joins a server, syncs time and weather, spawns trucks; trailers and a second player not tried yet" },
       { feature: "Euro Truck Simulator 2 (1.61.1.9)", state: "testing", note: "one build for both games; not run in ETS2 yet" },
       { feature: "Signed self-updates", state: "testing", note: "tested offline only" },
     ],
@@ -85,6 +86,6 @@ export const faq: { q: string; a: string; link?: { label: string; url: string } 
   { q: "Is this TruckersMP?", a: "No. It's a separate client and server, written from scratch, and it doesn't use TruckersMP's servers, accounts or files. SCS Software has nothing to do with it either." },
   { q: "Is this the old OTMP project?", a: "No. OpenTruck MultiPlayer (OTMP) was a separate open-source ETS2 mod from 2014 that is no longer developed. opentruck isn't connected to it and doesn't use its code, but respect to them for trying this back then.", link: { label: "OTMP on GitHub", url: "https://github.com/otmp" } },
   { q: "How many people can play on one server?", a: "So far I've only had two real PCs on a server, plus a few scripted players that drive in circles. I don't know yet how it holds up with ten real people. 30 or more is the goal, and right now that's a design, not code." },
-  { q: "Which version of ATS do I need?", a: "1.61.3.18 or 1.61.3.1 for now. Steam moved to 1.62.2.2 in December, and support for it is written and partly tested in the game but not out yet. The client reads game memory at fixed addresses, so every ATS update breaks it until I add the new build. On a build it doesn't recognise, it leaves the game alone." },
+  { q: "Which version of ATS do I need?", a: "1.62.3.2, which is what Steam has now. 1.61.3.18 and 1.61.3.1 work too. The client reads game memory at fixed addresses, so every ATS update breaks it until I add the new build. On a build it doesn't recognise, it leaves the game alone." },
   { q: "What about Euro Truck Simulator 2?", a: "It's ported but untested. ETS2 runs on the same engine, so one client and one server build cover both games, and a server only takes players from its own game. I haven't run it in ETS2 yet, so until I do it doesn't count as working." },
 ];
