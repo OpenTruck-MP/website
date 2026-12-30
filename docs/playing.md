@@ -46,6 +46,7 @@ Press `Y` to type, `Enter` to send and `Esc` to close it.
 |---|---|
 | `/msg <player> <text>` | Private message. `/w` and `/pm` work too |
 | `/list` | Who's online |
+| `/report <player> <what they did>` | Tells the people who run the server |
 | `/help` | Every command, including the ones this server added |
 
 You can send five lines in a row. After that it's one every 1.5 seconds.

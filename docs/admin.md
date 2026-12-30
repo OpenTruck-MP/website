@@ -33,12 +33,39 @@ The server reads the file and empties it.
 | `mute <id> [minutes]` | No chat for 10 minutes, or as long as you say. `0` is until you unmute |
 | `unmute <id>` | Lets them chat again. For someone who's offline, use the key or address `mutes` shows |
 | `mutes` | Who's muted. Mutes stay after a restart |
+| `modlog [text]` | The newest 20 kicks, bans, mutes and role changes, and who did them |
 
 The time is a number with `m`, `h`, `d` or `w`, like `ban 3 7d ramming`, or `perm`. Without one a ban is permanent, except
 `ban ip`, which ends after 7 days because addresses get shared and handed to other people. The player sees the reason and
 when the ban ends. A player without a key (only with `--auth optional`) is banned by address.
 
 Someone who deletes their player key gets a new one, so a determined player can get around a ban.
+
+### Reports
+
+Players send you a report with `/report <player> <what they did>`. They can do that for someone who left in the last half
+hour too.
+
+| Command | What it does |
+|---|---|
+| `reports` | The open ones. `reports all` has the closed ones too |
+| `report <number>` | One report, with where that player was and their last 10 chat messages |
+| `report close <number> [note]` | Marks it as done. The player who sent it is told, but doesn't see your note |
+
+The admin page lists them under **Moderation**. To let a role read and close them in the game, allow it `server.reports`:
+
+```sh
+role allow helper server.reports
+```
+
+Helpers then see new reports in chat, and can use `/reports` and `/reports close <number> [note]`.
+
+A player can send one report a minute and have five open. The server keeps the last 300.
+
+### Mod log
+
+Every kick, ban, mute, role change and allowlist change is written down with the time and who did it: the console, the admin
+page or a plugin. `modlog bob` finds what happened to bob, and the admin page has it under **Moderation**.
 
 ### Money
 
@@ -138,6 +165,25 @@ tell you the names.
 To run several servers with one list, put it on a website and let `tools/linux/roles_sync.sh` fetch it into
 `_roles_synced.txt`, from cron for example. Roles you set on the server itself win over that list.
 
+## Words you don't want in chat
+
+Make `_chat_filter.txt` in the `layouts` folder, with one word or phrase per line:
+
+```
+# stars in chat
+darn
+*heck*
+# not sent at all
+!worseword
+```
+
+- `darn` becomes `****`, but `darned` stays. Big and small letters are the same.
+- With a `*` at the start or end it also counts inside longer words, so `*heck*` catches `heckler`.
+- With a `!` in front the message isn't sent, and the player is told.
+
+It works for private messages too, but not for player names. The server log still has what they wrote. The server reads the
+file again a few seconds after you change it. To turn it off, empty the file.
+
 ## Models players can place
 
 Players who can place props can use any model in the game. To keep it to a few, make `_prop_models.txt` in the `layouts`
@@ -163,6 +209,9 @@ These are in the `layouts` folder next to the server:
 | `_roles_synced.txt` | Optional. Same format, for a role list another program writes. It's read again when it changes |
 | `_bans.txt` | Bans |
 | `_mutes.txt` | Mutes |
+| `_reports.txt` | Reports from players |
+| `_modlog.txt` | The whole mod log. New lines go at the end |
+| `_chat_filter.txt` | Optional. [Words you don't want in chat](#words-you-dont-want-in-chat). It's read again when it changes |
 | `_allowlist.txt` | Who can join with `--allowlist on`. It's read again when it changes |
 | `_jobs.txt` | Jobs you posted with `job post` |
 | `_autosave.props` | Props that come back after a restart |
@@ -171,5 +220,5 @@ These are in the `layouts` folder next to the server:
 | `plugin_settings` | Your [settings](/docs/bundled-plugins#change-how-one-works) for each plugin. They count after `plugin reload <id>` |
 | `plugin_data` | What plugins [saved](/docs/storage), a file for each plugin. Back it up while the server is off |
 
-Back up that folder and you have your whole server, apart from the plugins. Edit the files only while the server is off, except the three
+Back up that folder and you have your whole server, apart from the plugins. Edit the files only while the server is off, except the four
 that are read again.
