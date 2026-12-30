@@ -150,6 +150,20 @@ An allowlist doesn't take your server off the [public map](/docs/server-options#
 | `weather chance <0..1>` | How likely the next rolls are to be rain |
 | `hz <n>` | How often players send their position |
 
+### Rules
+
+Game settings that are the same for everyone. [Server options](/docs/server-options#rules) has the list and what each one does. The mod
+can't follow them yet, so for now this only prepares your server.
+
+| Command | What it does |
+|---|---|
+| `rules` | What each one is now |
+| `rule fatigue off` | Sets one until the server restarts. `on`, `off` or `player`, which lets players keep their own |
+| `rule speed-limit 90` | In km/h, `65mph` works too |
+| `rule traffic-density 5` | 0 to 10 |
+
+Put it in `server_config.toml` to keep it. A [plugin](/docs/world#rules) can change a rule too, and then the plugin's one counts.
+
 ### Server jobs
 
 | Command | What it does |

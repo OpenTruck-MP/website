@@ -123,6 +123,38 @@ Goes back to the normal rule, where paused players are ghosts.
 ### `ot.ghost.owner()`
 The id of the plugin that has it, or empty.
 
+## Rules
+
+Game settings that are the same for everyone, like in an event where nobody needs to refuel. The mod can't follow these yet, the
+server only sends them.
+
+### `ot.rules.set(rule, value)`
+Sets one for everyone, whatever the host chose. `nil` takes yours back, and so does unloading your plugin. Returns `false` if another
+plugin has set that rule.
+
+| Rule | Value |
+|---|---|
+| `fatigue`, `fines`, `fuel` | `true` or `false` |
+| `speedLimit` | 20 to 200 km/h, or `false` for no limiter |
+| `trafficDensity` | 0 to 10 |
+
+```luau
+local ot = require("@opentruck")
+
+ot.onCommand("race", function()
+    ot.rules.set("speedLimit", false)
+    ot.rules.set("fuel", false)
+end)
+
+ot.onCommand("raceover", function()
+    ot.rules.set("speedLimit", nil)
+    ot.rules.set("fuel", nil)
+end)
+```
+
+### `ot.rules.get(rule)`
+What it is now, from you, another plugin or the host. `nil` means every player has their own.
+
 ## Zones
 
 A zone is an area on the map. The server watches it and tells your plugin who drives in and out. Only your plugin sees

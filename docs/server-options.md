@@ -129,6 +129,29 @@ How likely each later roll is to be rain. Default 0.3.
 ### `--handover on|off`
 With `--traffic shared`, whether a car moves to a nearby player when its owner drives away. Default `on`.
 
+## Rules
+
+Game settings that are the same for everyone on your server. Leave one out, or set it to `player`, and players keep their own.
+
+**The mod can't follow these yet.** The server sends them, and the next versions of the mod will learn them one by one.
+
+### `--fatigue on|off`
+Whether drivers get tired and have to take breaks.
+
+### `--fines on|off`
+Whether the game gives fines.
+
+### `--fuel on|off`
+Whether driving uses fuel.
+
+### `--speed-limit <km/h>|off`
+The most a truck can drive, 20 to 200 km/h. `65mph` works too. `off` means nobody has a speed limiter.
+
+### `--traffic-density <0-10>`
+How much AI traffic there is, like the setting in the game. It needs [`--traffic`](#option-traffic) on.
+
+You can change all of them while the server runs, see [Rules](/docs/admin#rules).
+
 ## Admin and files
 
 ### `--config <file>|off`
