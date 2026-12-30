@@ -52,7 +52,11 @@ are lower case letters, digits, `_`, `-` and dots.
 | `p.paused` | Their game is paused |
 | `p.ghost` | They're a ghost because [a plugin](/docs/world#ghosts) said so |
 | `p.traffic` | `"local"` if they have their own AI cars, `"off"` if not |
-| `p.truck` `p.trailer` `p.cargo` `p.damage` * | What they drive and haul |
+| `p.truck` | The truck they drive, like `"peterbilt.389"`. Empty for about a second after they join |
+| `p.truckName` | The same to show to people, like `"Peterbilt 389"` |
+| `p.trailer` | The type of their trailer, like `"box"` or `"flatbed"`. Empty without one |
+| `p.cargo` | What's in the trailer, with the names from [the list](/docs/names). Empty if there's nothing in it |
+| `p.damage` * | How broken it is |
 
 ## Talk to them
 
