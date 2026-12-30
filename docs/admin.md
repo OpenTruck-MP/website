@@ -43,6 +43,27 @@ when the ban ends. A player without a key (only with `--auth optional`) is banne
 
 Someone who deletes their player key gets a new one, so a determined player can get around a ban.
 
+### Ban lists from other servers
+
+You can follow another server's ban list. Whoever is on it can't join yours:
+
+```sh
+banlist add https://example.com/ban_list.txt
+```
+
+| Command | What it does |
+|---|---|
+| `banlist` | The lists you follow and how many players are on each |
+| `banlist add <address>`, `banlist remove <address>` | Follow one, or stop |
+| `banlist ignore <player key>` | Lets someone in anyway. Players with a role on your server always get in |
+| `banlist update` | Reads the lists again now. That happens every 30 minutes by itself |
+| `banlist export` | Writes your own bans to `ban_list.txt` in the `layouts` folder |
+
+Only follow people you trust, because they decide who can't play on your server.
+
+To share yours, run `banlist export` and put the file on any website. It has player keys and your reasons in it, no names or
+addresses. Bans by name or address aren't exported. Run it again after new bans, the file doesn't update itself.
+
 ### Reports
 
 Players send you a report with `/report <player> <what they did>`. They can do that for someone who left in the last half
@@ -284,6 +305,7 @@ These are in the `layouts` folder next to the server:
 | `_roles.txt` | Roles, who has them and what they may do |
 | `_roles_synced.txt` | Optional. Same format, for a role list another program writes. It's read again when it changes |
 | `_bans.txt` | Bans |
+| `_shared_bans.txt` | The ban lists you follow, and who may play anyway |
 | `_mutes.txt` | Mutes |
 | `_reports.txt` | Reports from players |
 | `_modlog.txt` | The whole mod log. New lines go at the end |
