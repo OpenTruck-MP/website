@@ -105,6 +105,7 @@ show a message to whoever drives in or out.
 | `zone corner <name> undo` | Takes the last corner off |
 | `zone ghost <name> on\|off` | Players in it are ghosts |
 | `zone map <name> on\|off` | Shows it on the [public map](/map) |
+| `zone speed <name> <km/h>\|off` | Trucks can't go faster in it, 20 to 200. `30mph` works too |
 | `zone enter <name> <text>` | What they read when they drive in. Without a text they read nothing |
 | `zone leave <name> <text>` | The same for driving out |
 | `zone remove <name>` | Removes it |
@@ -125,17 +126,18 @@ You can also write them into `_zones.txt` in the `layouts` folder, one per line.
 after you change it:
 
 ```
-# name x z radius, then ghost, map and the texts if you want them
+# name x z radius, then ghost, map, speed <km/h> and the texts if you want them
 # with corners: name corners x z x z x z
 depot -106203 -61456 150 ghost map | Slow down, busy depot | Drive safe
 port -114772 -8411 300 | Welcome to the port
-yard corners 1000 2000 1200 2000 1200 2080 1000 2150 ghost
+yard corners 1000 2000 1200 2000 1200 2080 1000 2150 ghost speed 30
 ```
 
 New zones aren't on the public map, unless you turn on [`--zones-on-map`](/docs/server-options#option-zones-on-map). The map
 shows a zone's name, where it is and whether it's a ghost zone, but not the texts.
 
-Zones can't limit speed yet. Players don't need a new version of the mod for any of this.
+Speed limits, and zones on the maps in the game, need the next version of the mod. Everything else works with the current one. Where zones
+overlap the lowest limit counts, also when [`--speed-limit`](/docs/server-options#option-speed-limit) is higher.
 
 ### Money
 
