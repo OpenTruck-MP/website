@@ -21,6 +21,13 @@ UDP port. Default `42870`.
 ### `--name <text>`
 The name players see.
 
+### `--description <text>`
+One line about your server, like `"Convoys every evening at 20:00"`. Up to 120 characters. The server list in the game doesn't
+show it yet.
+
+### `--mode freeroam|convoy|company|roleplay`
+What kind of server it is, also for the server list. Leave it out if none of them fits.
+
 ### `--max <n>`
 Player limit, 1 to 255. Default 32.
 
