@@ -353,7 +353,16 @@ h3.sig code { background: none; padding: 0; font-size: 1em; font-weight: 700; ov
 .livemap-server { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; width: 100%; padding: 8px 10px; border: 0; border-top: 1px solid var(--rule); background: none; text-align: left; overflow-wrap: anywhere; }
 .livemap-server:hover, .livemap-server[aria-pressed="true"] { background: var(--head); }
 .livemap-server > span:first-child { flex: 1; font-weight: 600; }
-.livemap-server small { width: 100%; color: var(--muted); }
+.livemap-tags { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; margin-top: 4px; }
+.livemap-tag { padding: 0 6px; border: 1px solid; border-radius: 4px; font-size: .8rem; font-weight: 600; color: var(--muted); }
+.tag-official { background: var(--orange); border-color: var(--orange); color: var(--on-orange); }
+.tag-verified, .tag-convoy { color: var(--works); }
+.tag-freeroam { color: var(--map-zone); }
+.tag-company { color: var(--testing); }
+.tag-roleplay { color: var(--map-ghost); }
+.tag-password, .tag-allowlist, .tag-private { color: var(--bad); }
+.livemap .livemap-address { padding: 0 10px 8px; border: 0; background: none; color: var(--link); font-size: .9rem; text-align: left; overflow-wrap: anywhere; }
+.livemap-address:hover { text-decoration: underline; }
 .livemap-count { font-variant-numeric: tabular-nums; color: var(--muted); }
 .livemap-list ul { padding: 4px 0 8px 10px; }
 .livemap-list ul button { width: 100%; padding: 4px 10px; border: 0; background: none; text-align: left; overflow-wrap: anywhere; }

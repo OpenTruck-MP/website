@@ -74,6 +74,15 @@ allowlist are on it too. `minimal` only shows your server and how many players a
 whole server. Please use `minimal` over `off` if you can, it's how we see if people like opentruck. Players can hide themselves in their own settings. A server on
 `127.0.0.1` is only shown if you add `--public-map on`.
 
+### `--map-address <address>|off`
+
+Shows an address next to your server on the public map, like `play.example.com:42870`, so people know where to join. Anyone can
+see it and copy it. Default `off`, then the map shows no address. The server never fills it in for you, because it could be your
+home address. Leave the port out if it's 42870.
+
+The map also shows a few tags: your [`--mode`](#option-mode), whether there's a password or an allowlist, AI traffic and plugins
+that send something to the players.
+
 ### `--guest-hours <hours>`
 
 Someone who has driven less than this on your server is a guest: others drive through them, and they can't place props. It

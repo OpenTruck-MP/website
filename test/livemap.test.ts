@@ -41,6 +41,21 @@ test("broken players are dropped and names are cleaned", () => {
   const { players } = map.list("ats")[0];
   expect(players.map((p) => p.name)).toEqual(["ab" + "c".repeat(30)]);
 });
+test("tags and the address", () => {
+  const { map } = setup();
+  const sent = (n: number, over: object) => { expect(map.take(token(n), String(n), body(over))).toBe(200); };
+  sent(1, { name: "a", mode: "convoy", password: true, allowlist: false, traffic: true, plugins: 1, locked: true, address: "play.example.com:42870" });
+  sent(2, { name: "b", locked: true, mode: "<b>", address: "" });
+  sent(3, { name: "c", mode: "none" });
+  const [a, b, c] = ["a", "b", "c"].map((n) => map.list("ats").find((s) => s.name === n)!);
+  expect(a).toMatchObject({ tags: ["convoy", "password", "traffic"], address: "play.example.com:42870" });
+  expect(b).toMatchObject({ tags: ["private"], address: "" });
+  expect(c).toMatchObject({ tags: [], address: "" });
+  for (const [i, address] of ["http://x.com", "a b", "x.com:", "x.com:0", "<b>", "-x.com", "x".repeat(101), 5, null].entries()) {
+    sent(10 + i, { name: "bad", address });
+    expect(map.list("ats").filter((s) => s.name === "bad").map((s) => s.address)).toEqual(Array(i + 1).fill(""));
+  }
+});
 test("zones are kept, broken ones and older servers don't matter", () => {
   const { map } = setup();
   const zone = { name: "depot", x: -106203, z: -61456, r: 150, ghost: true };

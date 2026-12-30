@@ -145,6 +145,18 @@ function goTo(p) {
   const at = GAMES[game].place(p.x, p.z);
   map.flyTo({ center: [at.lon, at.lat], zoom: Math.max(map.getZoom(), 8) });
 }
+const TAGS = { official: "Official", verified: "Verified", freeroam: "Free roam", convoy: "Convoy", company: "Company", roleplay: "Roleplay", password: "Password", allowlist: "Allowlist", private: "Private", traffic: "AI traffic", plugins: "Plugins" };
+function copyButton(s) {
+  const button = el("button", s.address, "livemap-address");
+  button.type = "button";
+  button.title = "Copy the address";
+  button.dataset.key = `${s.id}:address`;
+  button.onclick = async () => {
+    try { await navigator.clipboard.writeText(s.address); button.textContent = "Copied"; } catch { return; }
+    setTimeout(() => { button.textContent = s.address; }, 1500);
+  };
+  return button;
+}
 function drawSide() {
   const online = servers.reduce((sum, s) => sum + s.online, 0);
   $("map-status").textContent = failed ? "Can't reach the site, trying again" : servers.length ? `${plural(online, "player")} on ${plural(servers.length, "server")}` : "No servers are on right now";
@@ -155,10 +167,15 @@ function drawSide() {
     button.dataset.key = s.id;
     button.setAttribute("aria-pressed", String(s.id === chosen));
     button.append(el("span", s.name), el("span", `${s.online}/${s.max}`, "livemap-count"));
-    const notes = [s.tag, s.locked ? "private" : ""].filter(Boolean).join(", ");
-    if (notes) button.append(el("small", notes));
+    const tags = [s.tag, ...(s.tags ?? [])].filter((t) => Object.hasOwn(TAGS, t));
+    if (tags.length) {
+      const row = el("span", "", "livemap-tags");
+      row.append(...tags.map((t) => el("span", TAGS[t], `livemap-tag tag-${t}`)));
+      button.append(row);
+    }
     button.onclick = () => { chosen = chosen === s.id ? "" : s.id; drawSide(); drawPlayers(); };
     li.append(button);
+    if (s.address) li.append(copyButton(s));
     if (s.id === chosen) {
       const list = el("ul");
       for (const p of s.players) {

@@ -6,11 +6,12 @@ import { readFileSync, statSync } from "node:fs";
 export const MAX_BODY = 128 * 1024;
 const MAX_SERVERS = 500, SERVERS_PER_IP = 10, MAX_PLAYERS = 255, MAX_ZONES = 200, MAX_CORNERS = 24;
 const MIN_GAP_MS = 1500, SERVER_MS = 75_000, PLAYERS_MS = 20_000;
-const GAMES = ["ats", "ets2"];
+const GAMES = ["ats", "ets2"], MODES = ["freeroam", "convoy", "company", "roleplay"];
+const ADDRESS = /^(?=.{1,106}$)[a-z0-9]([a-z0-9.-]{0,98}[a-z0-9])?(:[1-9][0-9]{0,4})?$/i;
 
 interface Player { id: number; name: string; x: number; z: number; heading: number; speed: number; trailer: boolean }
 interface Zone { name: string; x: number; z: number; r: number; ghost: boolean; corners?: number[] }
-interface Server { ip: string; at: number; name: string; game: string; online: number; max: number; locked: boolean; players: Player[]; zones: Zone[] }
+interface Server { ip: string; at: number; name: string; game: string; online: number; max: number; locked: boolean; tags: string[]; address: string; players: Player[]; zones: Zone[] }
 interface Marks { official: string[]; verified: string[]; blocked: string[] }
 
 const text = (v: unknown, max: number): string =>
@@ -71,7 +72,11 @@ export class LiveMap {
       }
       zones.push(zone);
     }
-    this.servers.set(id, { ip, at: now, game, max, online: Math.max(online, players.length), locked: sent.locked === true, name: text(sent.name, 64) || "Unnamed server", players, zones });
+    // Older servers only say "locked", which is a password or an allowlist.
+    const tags = [MODES.includes(String(sent.mode)) ? String(sent.mode) : "", ...["password", "allowlist", "traffic", "plugins"].filter((t) => sent[t] === true)].filter(Boolean);
+    if (sent.locked === true && !tags.includes("password") && !tags.includes("allowlist")) tags.push("private");
+    const address = typeof sent.address === "string" && ADDRESS.test(sent.address) ? sent.address : "";  // only if the owner set one
+    this.servers.set(id, { ip, at: now, game, max, online: Math.max(online, players.length), locked: sent.locked === true, name: text(sent.name, 64) || "Unnamed server", tags, address, players, zones });
     if (!old) console.log(`[map] new server ${id} "${this.servers.get(id)!.name}" from ${ip}`);
     return 200;
   }
@@ -82,7 +87,7 @@ export class LiveMap {
     return [...this.servers]
       .filter(([, s]) => s.game === game)
       .map(([id, s]) => ({
-        id, name: s.name, online: s.online, max: s.max, locked: s.locked,
+        id, name: s.name, online: s.online, max: s.max, locked: s.locked, tags: s.tags, address: s.address,
         tag: marks.official.includes(id) ? "official" : marks.verified.includes(id) ? "verified" : "",
         players: now - s.at < PLAYERS_MS ? s.players : [], zones: s.zones,
       }))
