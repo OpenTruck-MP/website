@@ -1,13 +1,27 @@
 ---
 title: Server options
 nav: Server options
-description: Every command line option of the opentruck server, with defaults.
+description: Every option of the opentruck server, with defaults, and the settings file.
 ---
 
-Add these to the line in `start_server.cmd`, or after the program name:
+Put your settings in `server_config.toml` next to the server. The server makes that file the first time you start it. Each line is an option from this page, without the two dashes:
+
+```toml
+bind = "0.0.0.0"
+name = "Night haul"
+max = 16
+allowlist = true
+prop-roles = ["owner", "helper"]
+```
+
+- Text needs quotes, numbers don't. `true` and `false` mean `on` and `off`.
+- The server reads the file when it starts, so restart it after a change.
+- If something in the file is wrong, the server doesn't start and tells you what it is.
+
+You can also write options after the program name. Those win over the file:
 
 ```sh
-opentruck_server.exe --bind 0.0.0.0 --name "Night haul" --max 16 --weather rain
+opentruck_server.exe --max 8 --weather rain
 ```
 
 ## Network
@@ -97,6 +111,9 @@ How likely each later roll is to be rain. Default 0.3.
 With `--traffic shared`, whether a car moves to a nearby player when its owner drives away. Default `on`.
 
 ## Admin and files
+
+### `--config <file>|off`
+Another settings file. Default is `server_config.toml` next to the server. This only works on the command line.
 
 ### `--http <ip:port>|off`
 Where the [admin page](/docs/admin#the-admin-page) listens. Default `127.0.0.1:42880`, so only the server's own PC can

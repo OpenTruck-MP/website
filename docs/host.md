@@ -14,6 +14,9 @@ The server is one program. It doesn't need the game installed, and nobody has to
 
 A window opens and logs who joins and leaves. `Ctrl+C` stops the server.
 
+The first start makes `server_config.toml`. Open it in Notepad to change the name and the other
+[options](/docs/server-options), then start the server again.
+
 ## On Linux
 
 The live test server runs on Ubuntu. There's no Linux download yet, so you build it from the source:
@@ -24,6 +27,8 @@ cd server
 bash tools/linux/server.sh build
 ./build/server/opentruck_server --bind 0.0.0.0 --name "My server"
 ```
+
+It makes `server_config.toml` next to it on the first start, for your [settings](/docs/server-options).
 
 You need `g++`, `cmake`, `curl` and `python3`. The script downloads the other libraries by itself.
 For plugins that [use the web](/docs/bundled-plugins#let-a-plugin-use-the-web), install `libcurl4-openssl-dev` before you build.
@@ -47,10 +52,10 @@ Players put the address in as `server` in their [config.ini](/docs/playing#setti
 
 | What happens | Check |
 |---|---|
-| Works on your PC, nobody else gets in | The server is on `127.0.0.1`. Start it with `--bind 0.0.0.0`, like `start_server.cmd` does |
+| Works on your PC, nobody else gets in | The server is on `127.0.0.1`. Put `bind = "0.0.0.0"` in `server_config.toml`, or start it with `--bind 0.0.0.0` |
 | Works at home, friends elsewhere can't | The port forward. It has to be UDP |
-| "Server full" | Raise `--max`. The default is 32 |
-| A player is refused right away | ATS and ETS2 players can't mix. An ETS2 server needs `--game ets2` |
+| "Server full" | Raise [`max`](/docs/server-options#option-max). The default is 32 |
+| A player is refused right away | ATS and ETS2 players can't mix. An ETS2 server needs `game = "ets2"` |
 
 ## How many players?
 
