@@ -111,6 +111,10 @@ _opentruck._udp.example.com     SRV service location:
 
 On Linux or a Mac, `dig +short SRV _opentruck._udp.example.com` prints `0 5 42871 play.example.com.`
 
+The server can check it too. Type `domain example.com` in its [console](/docs/admin#commands), and it says where players land
+and if the port is the one it runs on. It does that by itself at the start if your
+[`--map-address`](/docs/server-options#option-map-address) is a domain without a port.
+
 Then join with only the domain. The Console page under `F2` says what it found, like `example.com is play.example.com:42871 (SRV)`.
 
 ## When it doesn't work
@@ -140,7 +144,11 @@ _opentruck._udp.example.com.  300  IN  SRV   0 5 42870 play.example.com.
 _opentruck._udp.example.com.  300  IN  SRV  10 5 42870 backup.example.com.
 ```
 
-Moving to a new machine: set the TTL to 300 a day before, start the new server, then change the target.
+Give the backup the same `_server.key` as the first one. It's in the `layouts` folder. Players' games remember that key, and with
+another one they stop and ask if this is still your server.
+
+Moving to a new machine: set the TTL to 300 a day before, copy the whole `layouts` folder over, start the new server, then change
+the target. The folder has the server's key, your roles and your bans.
 
 ## How the client looks it up
 
