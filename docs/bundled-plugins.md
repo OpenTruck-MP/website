@@ -18,6 +18,7 @@ These come with the server, in its `plugins` folder. They're also the best examp
 | `break_reminder` | Warns you when you're tired or a break is due. `/rest` resets both | yes |
 | `ghost_alert` | Tells you when others can drive through you | yes |
 | `votes` | Players vote with `/vote`, `/yes` and `/no`: kick someone, rain or no rain, day or night | no |
+| `police` | `/radar` and `/fine` for the roles you pick | no |
 | `ghost_on_pause` | Ghosts paused players and anyone who just joined | no |
 | `traffic_auto` | The `--traffic auto` rule, written as a plugin | no |
 
@@ -57,6 +58,23 @@ topics = ["rain", "clear", "day", "night"]
 Run `plugin reload votes`, and players can type `/vote rain`. It passes when more than 60% of the votes are yes and at least three
 players said yes. On a small server, set `min_yes` lower. Everyone has one vote, [guests](/docs/server-options#option-guest-hours)
 have none, and players with a role can't be voted out.
+
+## Players as police
+
+Turn on the `police` plugin in its settings file, then make a role and allow it. In the admin page's console:
+
+```sh
+role define police #3b82f6
+role allow police police.duty
+role set 3 police
+plugin reload police
+```
+
+`3` is the player's id. They can now type `/radar` to see how fast the trucks near them are, and `/fine 5 500 speeding` to fine
+player 5. They have to be within 200 metres for that.
+
+Fines come out of the [balance on your server](/docs/player#money), not the money in the game. Everybody starts at 0 there, so you
+need a plugin that lets players earn some. How far, how high and how often is in the plugin's settings.
 
 ## Let a plugin use the web
 

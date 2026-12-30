@@ -170,6 +170,10 @@ zone. The server checks ten times a second, and driving straight through a small
 They left it, 2 metres past the edge so parking on the line doesn't set it off over and over. Leaving the server counts
 too, and `p.online` is false then.
 
+### `ot.onFine(handler)`
+A player was fined with [`p:fine`](/docs/player#p-fine), by your plugin or another one. You get the player and a
+table with `amount`, `paid`, `reason` and `by`, the id of the plugin. Fines from the game itself aren't in here yet.
+
 ## Your plugin
 
 ### `ot.onLoad(handler)`

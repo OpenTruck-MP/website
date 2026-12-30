@@ -34,7 +34,8 @@ Things a server plugin should be able to do to a player directly: `p:setGps` *, 
 How broken somebody's truck is, in `p.damage` *. What they drive and haul [works today](/docs/player#their-truck).
 
 ### Truck events *
-`ot.onDamage` *, `ot.onRefuel` *, `ot.onFine` * and `ot.onToll` *. For insurance, company costs or a driver score.
+`ot.onDamage` *, `ot.onRefuel` * and `ot.onToll` *, and fines from the game in [`ot.onFine`](/docs/server-api#ot-onfine). For insurance,
+company costs or a driver score.
 
 ## Jobs *
 

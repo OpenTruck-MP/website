@@ -106,6 +106,20 @@ end, "- your balance")
 Players can't see their balance unless a plugin shows it, like `/money` here. Amounts are whole numbers. A player without a
 key has no money, which only happens with [`--auth optional`](/docs/server-options#option-auth).
 
+### `p:fine(amount, reason)`
+Fines them. It takes the amount from their balance, or everything if they have less, and tells them the reason. Returns what
+they paid, or `nil` and why.
+
+```luau
+local ot = require("@opentruck")
+
+ot.onContact(function(p, other, contact)
+    if contact.closing > 10 and not contact.ghosted then
+        p:fine(500, `hit {other.name}`)
+    end
+end)
+```
+
 ### `ot.money.get(p)`
 ### `ot.money.add(p, amount)`
 ### `ot.money.set(p, amount)`
