@@ -116,9 +116,24 @@ The first line makes the role. The second gives it to the player with id 3, and 
 | `role set <id or key> <role>` | Gives it. Use `none` to take it away |
 | `role delete <name>` | Removes the role |
 
-Roles belong to the player's key, so they survive a name change. A role has no powers by itself. The bundled
-`prop_editor` looks for `admin` or `owner`, for example. Permissions you can set per role are
-[planned](/docs/planned#p-can).
+Roles belong to the player's key, so they survive a name change. A role has no powers by itself, except
+that some plugins look for `admin` or `owner`. The rest you allow yourself.
+
+### Permissions
+
+A plugin can ask if a player may do something, and you decide which roles may.
+
+| Command | What it does |
+|---|---|
+| `role allow <role> <permission>` | Lets everyone with that role do it |
+| `role disallow <role> <permission>` | Takes it away again |
+
+`role allow helper prop_editor.place` lets helpers place props with `prop_editor`, for example. The plugin's readme should
+tell you the names.
+
+- `jobs.*` allows everything that starts with `jobs.`, and `*` allows everything.
+- Use `member` as the role to allow something for every player.
+- `roles` shows what each role may do. Deleting a role also deletes its permissions.
 
 To run several servers with one list, put it on a website and let `tools/linux/roles_sync.sh` fetch it into
 `_roles_synced.txt`, from cron for example. Roles you set on the server itself win over that list.
@@ -129,7 +144,7 @@ These are in the `layouts` folder next to the server:
 
 | File | What's in it |
 |---|---|
-| `_roles.txt` | Roles and who has them |
+| `_roles.txt` | Roles, who has them and what they may do |
 | `_roles_synced.txt` | Optional. Same format, for a role list another program writes. It's read again when it changes |
 | `_bans.txt` | Bans |
 | `_mutes.txt` | Mutes |

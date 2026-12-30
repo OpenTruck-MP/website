@@ -91,9 +91,6 @@ chat commands.
 ### Plugin settings *
 A file per plugin that you can edit, so you don't have to change code and lose it in an update.
 
-### `p:can(permission)` *
-Permissions you give to roles, like `jobs.post`. Today each plugin checks role names in its own way.
-
 ### Time *
 `ot.time.get` * and `ot.time.set` * for plugins.
 

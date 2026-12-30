@@ -19,6 +19,25 @@ they leave, `p.online` is `false`, and it never turns into somebody else who get
 | `p.ip` | Their address |
 | `p.online` | Still here |
 
+### `p:can(permission)`
+Whether the server owner lets them do something. Pick a name that starts with your plugin's id, and tell people in your
+readme what it's called.
+
+```luau
+local ot = require("@opentruck")
+
+ot.onCommand("convoy", function(p, args)
+    if not p:can("convoy.start") then
+        p:send("You can't start a convoy.")
+        return
+    end
+    ot.say(`{p.name} starts a convoy: {args}`)
+end, "<where> - start a convoy")
+```
+
+Nobody can do it until the owner allows it with [`role allow`](/docs/admin#permissions), so say so in your readme. Names
+are lower case letters, digits, `_`, `-` and dots.
+
 ## Their truck
 
 | Field | What it is |
@@ -141,6 +160,3 @@ Repairs their truck.
 
 ### `p:teleport(x, z)` *
 Moves them somewhere else.
-
-### `p:can(permission)` *
-Whether their role allows something. [More](/docs/planned#p-can)

@@ -13,7 +13,7 @@ These come with the server, in its `plugins` folder. They're also the best examp
 | `job_board` | Keeps three contracts on offer near the players and swaps one every 20 minutes. `/depot` lists companies near you | yes |
 | `storm` | Ten minutes of rain at the top of every real hour | yes |
 | `map_roles` | Colours players on the map by role. `/maphide` hides staff | yes |
-| `prop_editor` | `/place <model>` puts objects in the world, with a preview. For the `admin` and `owner` roles | yes |
+| `prop_editor` | `/place <model>` puts objects in the world, with a preview. For the `admin` and `owner` roles, and whoever [may](/docs/admin#permissions) `prop_editor.place` | yes |
 | `camera_lock` | `/cam` locks or limits your own camera | yes |
 | `break_reminder` | Warns you when you're tired or a break is due. `/rest` resets both | yes |
 | `ghost_alert` | Tells you when others can drive through you | yes |
