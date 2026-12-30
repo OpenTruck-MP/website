@@ -74,6 +74,14 @@ allowlist are on it too. `minimal` only shows your server and how many players a
 whole server. Please use `minimal` over `off` if you can, it's how we see if people like opentruck. Players can hide themselves in their own settings. A server on
 `127.0.0.1` is only shown if you add `--public-map on`.
 
+### `--guest-hours <hours>`
+
+Someone who has driven less than this on your server is a guest: others drive through them, and they can't place props. It
+makes ramming people with a fresh key pointless. Default `0`, nobody is a guest. 3 is a good start.
+
+Only driving counts, so waiting in a parking lot doesn't help. A [role](/docs/admin#roles) ends it, and so does
+[`trust <id>`](/docs/admin#playtime). Players without a key are always guests. They all get a message that says so.
+
 ### `--zones-on-map on|off`
 
 With `on`, [zones](/docs/admin#zones) you make from now on are shown on the public map too. Default `off`. `zone map <name> on` and

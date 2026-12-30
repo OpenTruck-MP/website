@@ -125,6 +125,17 @@ Balances that plugins use. See [money for plugins](/docs/player#money).
 | `money add <id or key> <amount>` | Gives money. A negative amount takes it |
 | `money set <id or key> <amount>` | Sets it |
 
+### Playtime
+
+Your server counts how long everyone was on, and how much of that they drove.
+
+| Command | What it does |
+|---|---|
+| `playtime` | The 20 who drove the most |
+| `playtime <id>` | One player. Use the key for someone who's offline |
+| `trust <id>` | They're no guest any more, see [`--guest-hours`](/docs/server-options#option-guest-hours) |
+| `untrust <id>` | Takes that back |
+
 ### Allowlist
 
 Start the server with `--allowlist on` and only the players you add can join.
@@ -281,6 +292,7 @@ These are in the `layouts` folder next to the server:
 | `_zones.txt` | Your [zones](#zones). It's read again when it changes |
 | `_autosave.props` | Props that come back after a restart |
 | `_prop_models.txt` | Optional. The [models players can place](#models-players-can-place). It's read again when it changes |
+| `_playtime.sqlite` | How long every player was on and drove, with their key and name |
 | `_money.sqlite` | Every player's money, once a plugin or you gave somebody some. Back it up while the server is off |
 | `plugin_settings` | Your [settings](/docs/bundled-plugins#change-how-one-works) for each plugin. They count after `plugin reload <id>` |
 | `plugin_data` | What plugins [saved](/docs/storage), a file for each plugin. Back it up while the server is off |
