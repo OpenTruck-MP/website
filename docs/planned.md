@@ -11,14 +11,14 @@ The order is about how soon I want each one.
 
 ## Zone effects *
 
-[Zones](/docs/world#zones) and [ghost zones](/docs/world#ghost-zones) work now. Next is a speed cap, and a name the player sees
-when they drive in.
+[Ghost zones](/docs/world#ghost-zones) and [speed limits](/docs/world#speed-limits) are done. Next is a name the player sees when they
+drive in.
 
 ```luau planned
 ot.zones.create({
     id = "downtown",
     shape = { circle = { x = 1234, z = -5678, r = 400 } },
-    effects = { speed_cap = 60, label = "Downtown" },
+    effects = { label = "Downtown" },
 })
 ```
 

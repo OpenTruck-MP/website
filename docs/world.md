@@ -158,7 +158,7 @@ What it is now, from you, another plugin or the host. `nil` means every player h
 ## Zones
 
 A zone is an area on the map. The server watches it and tells your plugin who drives in and out. Only your plugin sees
-its zones, and they're gone when it unloads. A zone can make players ghosts, speed caps are [planned](/docs/planned#zone-effects).
+its zones, and they're gone when it unloads. A zone can make players [ghosts](#ghost-zones) or [limit their speed](#speed-limits).
 Server owners can make [zones without a plugin](/docs/admin#zones), but plugins don't see those.
 
 ### `ot.zones.create(zone)`
@@ -219,6 +219,21 @@ ot.zones.create({
 ot.onCommand("solid", function()
     ot.zones.update("depot", { effects = { ghost = false } })
 end)
+```
+
+### Speed limits
+With `effects = { speedLimit = 50 }` trucks can't go faster than that in the zone, in km/h, from 20 to 200. The game's own speed limiter
+does it, so a truck that comes in too fast slows down by itself. Where zones overlap, the lowest limit counts, and it can't go above
+the server's own [`speedLimit`](#ot-rules-set). Players need the next version of the mod for it.
+
+```luau
+local ot = require("@opentruck")
+
+ot.zones.create({
+    id = "downtown",
+    shape = { circle = { x = 1234, z = -5678, r = 400 } },
+    effects = { speedLimit = 50 },
+})
 ```
 
 ### `ot.zones.update(id, changes)`
