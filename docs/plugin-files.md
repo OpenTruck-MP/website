@@ -92,7 +92,8 @@ A file runs once, and everyone who requires it gets the same result. You can't l
 
 ## Limits
 
-Each plugin runs alone, in its own sandbox. It can't touch files, other plugins or the rest of the server.
+Each plugin runs alone, in its own sandbox. It can't touch files or the rest of the server, and it can only talk to other
+plugins by [calling them](/docs/server-api#other-plugins).
 
 | | Server side | Client side |
 |---|---|---|
@@ -116,4 +117,3 @@ stay.
 ## What you can't do yet
 
 - **Reach the internet.** [Web requests](/docs/planned#web-requests) are planned, and off unless the host allows them.
-- **Talk to other plugins.** Also [planned](/docs/planned#plugins-calling-each-other).

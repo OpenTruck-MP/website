@@ -203,6 +203,61 @@ Your `id`, `name` and `version` from `plugin.toml`.
 ### `ot.api`
 The API version the server runs.
 
+## Other plugins
+
+Plugins can't see each other's variables, but they can ask each other things. A plugin decides what the others may use.
+
+### `ot.plugins.provide(name, fn)`
+Lets other plugins call `fn`. The first argument it gets is the id of the plugin that calls.
+
+```luau levels/server/main.luau
+local ot = require("@opentruck")
+
+ot.plugins.provide("addPoints", function(from: string, p: ot.Player, points: number)
+    local mine = ot.store.player(p)
+    local total = (mine.get("points") or 0) + points
+    mine.set("points", total)
+    return total
+end)
+```
+
+### `ot.plugins.call(plugin, name, ...)`
+Calls it from another plugin. Returns `true` and what the function returned, or `false` and why: the plugin isn't running, it
+has no such function, or the function had an error.
+
+```luau
+local ot = require("@opentruck")
+
+ot.onCommand("honk", function(p)
+    local ok, total = ot.plugins.call("levels", "addPoints", p, 5)
+    p:send(if ok then `You have {total} points.` else `No points today: {total}`)
+end)
+```
+
+An error in there doesn't count against the plugin you called. The time it takes counts as yours. It can't call you back while
+you wait for it.
+
+### `ot.plugins.emit(event, ...)`
+Tells every plugin that listens. They get it a moment later. Returns `false` and why if it can't be sent, for example after
+200 in a row.
+
+### `ot.plugins.on(plugin, event, fn)`
+Runs `fn` when that plugin emits the event. It doesn't matter which one loads first, and it goes on after a reload.
+
+```luau
+local ot = require("@opentruck")
+
+ot.plugins.on("levels", "levelUp", function(p: ot.Player, level: number)
+    ot.say(`{p.name} is level {level} now!`)
+end)
+```
+
+### `ot.plugins.running(plugin)`
+Whether that plugin is loaded. Plugins load in alphabetical order, so in `ot.onLoad` the later ones aren't there yet.
+
+You can pass text, numbers, true/false, players and tables of those, up to 256 KB. The other plugin gets a copy, so changing it
+doesn't change yours.
+
 ## Messages to your client side
 
 These need a [client side](/docs/client-plugins) with the `net` permission.

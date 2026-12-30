@@ -88,9 +88,6 @@ chat commands.
 
 ## For server owners
 
-### Plugins calling each other *
-So a shop, fines and jobs can all use the same economy plugin.
-
 ## Later
 
 - Groups with their own chat, votes, and badges on name tags.
