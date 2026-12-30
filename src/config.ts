@@ -11,6 +11,7 @@ export interface Config {
   publicUrl: string;   // canonical origin, no trailing slash: every canonical, sitemap and JSON-LD URL is built from it
   postsDir: string;
   modelIconsDir: string;  // the pictures of /docs/models, not in the repo; missing = the page has none
+  mapServersFile: string;  // which servers on /map are official, verified or blocked; missing = none
   dev: boolean;        // re-read posts on every request, no static caching
   sourceUrl: string;   // public repository; empty = say "published with the first public release" instead of linking
   communityUrl: string;
@@ -25,6 +26,7 @@ export const config: Config = {
   publicUrl: env("PUBLIC_URL", "https://opentruck.xyz").replace(/\/+$/, ""),
   postsDir: resolve(SITE_DIR, env("POSTS_DIR", "posts")),
   modelIconsDir: resolve(SITE_DIR, env("MODEL_ICONS_DIR", "model-icons")),
+  mapServersFile: resolve(SITE_DIR, env("MAP_SERVERS_FILE", "map-servers.json")),
   dev: /^(1|true|yes)$/i.test(env("DEV", "0")),
   sourceUrl: env("SOURCE_URL", ""),
   communityUrl: env("COMMUNITY_URL", "https://discord.gg/DreXjtKJt3"),

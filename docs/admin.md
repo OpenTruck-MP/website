@@ -92,6 +92,8 @@ Start the server with `--allowlist on` and only the players you add can join.
 A player who isn't on it is told their key when they try to join, so they can send it to you. The list is
 `_allowlist.txt`, one `<key> <name>` per line, and you can edit it while the server runs.
 
+An allowlist doesn't take your server off the [public map](/docs/server-options#option-public-map). `--public-map off` does.
+
 ### World
 
 | Command | What it does |
@@ -213,6 +215,7 @@ These are in the `layouts` folder next to the server:
 | `_modlog.txt` | The whole mod log. New lines go at the end |
 | `_chat_filter.txt` | Optional. [Words you don't want in chat](#words-you-dont-want-in-chat). It's read again when it changes |
 | `_allowlist.txt` | Who can join with `--allowlist on`. It's read again when it changes |
+| `_map_token.txt` | Your server's secret ID for the public map. Without it the map sees a new server |
 | `_jobs.txt` | Jobs you posted with `job post` |
 | `_autosave.props` | Props that come back after a restart |
 | `_prop_models.txt` | Optional. The [models players can place](#models-players-can-place). It's read again when it changes |

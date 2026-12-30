@@ -44,6 +44,20 @@
       </div>
     </section>
     {{/if}}
+    {{#if road.servers}}
+    <section class="box">
+      <h2>On the road</h2>
+      <div>
+        <table>
+          <tbody>
+            <tr><td>Players right now</td><td>{{road.players}}</td></tr>
+            <tr><td>Servers</td><td>{{road.servers}}</td></tr>
+          </tbody>
+        </table>
+        <p><a href="/map">See them on the map</a></p>
+      </div>
+    </section>
+    {{/if}}
     <section class="box">
       <h2>Progress</h2>
       <div>

@@ -9,6 +9,7 @@ import { config, SITE_DIR } from "./config.ts";
 import { helpers } from "./helpers.ts";
 import { Docs } from "./docs.ts";
 import { highlight } from "./highlight.ts";
+import { LiveMap, MAX_BODY } from "./livemap.ts";
 import { Models } from "./models.ts";
 import { Names } from "./names.ts";
 import { Posts } from "./posts.ts";
@@ -22,6 +23,7 @@ const docs = await new Docs(join(SITE_DIR, "docs"), config.dev).load();
 const models = await new Models(join(SITE_DIR, "data", "models.tsv"), config.modelIconsDir).load();
 const names = await new Names(join(SITE_DIR, "data", "names.tsv")).load();
 const team = await new Team(join(SITE_DIR, "team.json"), config.dev).load();
+const livemap = new LiveMap(config.mapServersFile);
 const seo = new Seo(config);
 const app = express();
 
@@ -32,11 +34,11 @@ app.set("view engine", "hbs");
 app.set("views", join(SITE_DIR, "views"));
 if (config.dev) app.disable("view cache");
 // /static is cached for 7 days, so the stylesheet link carries a hash of the file: a deploy with new CSS gets a new URL.
-const cssVersion = createHash("sha256").update(readFileSync(join(SITE_DIR, "public", "style.css"))).digest("hex").slice(0, 10);
-app.locals.site = { cssVersion, url: config.publicUrl, sourceUrl: config.sourceUrl, communityUrl: config.communityUrl, clientUrl: config.clientUrl, author: config.author };
+const fileVersion = (name: string) => createHash("sha256").update(readFileSync(join(SITE_DIR, "public", name))).digest("hex").slice(0, 10);
+app.locals.site = { cssVersion: fileVersion("style.css"), mapVersion: fileVersion("map.js"), url: config.publicUrl, sourceUrl: config.sourceUrl, communityUrl: config.communityUrl, clientUrl: config.clientUrl, author: config.author };
 
 app.use((req, res, next) => {
-  // The pages ship no JavaScript at all; JSON-LD blocks are data, which CSP does not execute.
+  // The pages ship no JavaScript, except /map (it sets its own); JSON-LD blocks are data, which CSP does not execute.
   res.set({
     "Content-Security-Policy": "default-src 'self'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
     "X-Content-Type-Options": "nosniff",
@@ -44,7 +46,7 @@ app.use((req, res, next) => {
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
   });
   if (req.path !== "/health")
-    res.on("finish", () => console.log(`${new Date().toISOString()} ${req.ip} ${req.method} ${req.originalUrl} ${res.statusCode}`));
+    res.on("finish", () => (req.path === "/api/map" && res.statusCode < 400) || console.log(`${new Date().toISOString()} ${req.ip} ${req.method} ${req.originalUrl} ${res.statusCode}`));
   next();
 });
 
@@ -63,13 +65,14 @@ app.use("/static/models", express.static(config.modelIconsDir, { maxAge: config.
 // aren't copied into the repo; names stay stable across package updates.
 for (const fam of ["libre-franklin", "overpass-mono"])
   app.use(`/static/fonts/${fam}`, express.static(join(SITE_DIR, "node_modules", "@fontsource-variable", fam, "files"), { maxAge: config.dev ? 0 : "30d", immutable: !config.dev }));
+app.use("/static/maplibre", express.static(join(SITE_DIR, "node_modules", "maplibre-gl", "dist"), { maxAge: config.dev ? 0 : "1d" }));
 app.get("/favicon.ico", (_req, res) => res.redirect(301, "/static/img/favicon-32.png"));
 app.get("/health", (_req, res) => res.type("text/plain").send("ok\n"));
 // Short link to share (opentruck.xyz/discord). 302, not 301, so browsers don't cache it when the invite changes.
 app.get("/discord", (_req, res, next) => (config.communityUrl ? res.redirect(302, config.communityUrl) : next()));
 app.get("/download", (_req, res) => res.redirect(302, "/downloads"));
 
-interface Meta { title: string; description: string; path: string; nav?: string; ogType?: string; ld?: object; noindex?: boolean; wide?: boolean }
+interface Meta { title: string; description: string; path: string; nav?: string; ogType?: string; ld?: object; noindex?: boolean; wide?: boolean; map?: boolean }
 const page = (res: Response, view: string, meta: Meta, data: object = {}) =>
   res.render(view, { ...data, meta: { ...meta, canonical: seo.url(meta.path) }, [`nav_${meta.nav ?? ""}`]: true });
 
@@ -80,7 +83,7 @@ app.get("/", async (_req, res) => {
     description: "opentruck is an open-source multiplayer mod for American Truck Simulator. You run the server and script it in Luau. Shared AI traffic is being tested.",
     path: "/",
     ld: seo.home(),
-  }, { latest: all[0], earlier: all.slice(1, 6), faq, counts, progressUpdated: PROGRESS_UPDATED, worksNow: worksNow.slice(0, 8) });
+  }, { road: livemap.totals(), latest: all[0], earlier: all.slice(1, 6), faq, counts, progressUpdated: PROGRESS_UPDATED, worksNow: worksNow.slice(0, 8) });
 });
 
 app.get("/progress", (_req, res) => {
@@ -111,6 +114,27 @@ app.get("/privacy", (_req, res) => {
     ld: seo.page("Privacy", "/privacy"),
   });
 });
+
+app.get("/map", (_req, res) => {
+  res.set("Content-Security-Policy", "default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
+  page(res, "map", {
+    title: "Live map - opentruck",
+    description: "Every opentruck server on one map, with the players who are driving on it right now.",
+    path: "/map",
+    nav: "map",
+    wide: true,
+    map: true,
+    ld: seo.page("Live map", "/map"),
+  });
+});
+app.get("/api/map", (req, res) => {
+  res.set("Cache-Control", "public, max-age=2").json({ servers: livemap.list(req.query.game === "ets2" ? "ets2" : "ats") });
+});
+app.post("/api/map", express.text({ type: () => true, limit: MAX_BODY }), (req, res) => {
+  res.sendStatus(livemap.take(req.get("X-OT-Token"), req.ip ?? "", typeof req.body === "string" ? req.body : ""));
+});
+const onMapError: ErrorRequestHandler = (err, _req, res, next) => (err.status >= 400 && err.status < 500 ? res.sendStatus(err.status) : next(err));
+app.use("/api/map", onMapError);
 
 app.get("/downloads", (_req, res, next) => {
   if (!config.clientUrl) return next();

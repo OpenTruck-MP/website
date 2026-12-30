@@ -1,3 +1,4 @@
 node_modules/
 .env
 model-icons/
+map-servers.json

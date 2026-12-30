@@ -1,0 +1,83 @@
+import { expect, test } from "bun:test";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { LiveMap } from "../src/livemap.ts";
+
+const token = (n: number) => n.toString(16).padStart(32, "0");
+const player = { id: 1, name: "Bob", x: 10.4, z: -20, heading: 90, speed: 22.6, trailer: true };
+const body = (over: object = {}) => JSON.stringify({ name: "Night haul", game: "ats", online: 3, max: 32, locked: false, players: [player], ...over });
+const setup = () => {
+  const file = join(mkdtempSync(join(tmpdir(), "ot-map-")), "marks.json");
+  const clock = { now: 1e12 };
+  return { file, clock, map: new LiveMap(file, () => clock.now) };
+};
+
+test("a server and its players show up for its game only", () => {
+  const { map } = setup();
+  expect(map.take(token(1), "1.1.1.1", body())).toBe(200);
+  expect(map.list("ets2")).toEqual([]);
+  const [s] = map.list("ats");
+  expect(s).toMatchObject({ name: "Night haul", online: 3, max: 32, players: [{ name: "Bob", x: 10, z: -20, speed: 23 }] });
+  expect(JSON.stringify(s)).not.toContain("1.1.1.1");
+  expect(JSON.stringify(s)).not.toContain(token(1));
+});
+test("a private server is shown too", () => {
+  const { map } = setup();
+  map.take(token(1), "a", body({ locked: true }));
+  expect(map.list("ats")[0].locked).toBe(true);
+});
+test("bad requests are refused", () => {
+  const { map } = setup();
+  expect(map.take(undefined, "a", body())).toBe(401);
+  expect(map.take("xyz", "a", body())).toBe(401);
+  for (const bad of ["", "null", "[", "[]", body({ game: "x" }), body({ max: "9" }), body({ online: 1e9 }), body({ players: null }), body({ players: Array(256).fill(player) })])
+    expect(map.take(token(1), "a", bad)).toBe(400);
+  expect(map.list("ats")).toEqual([]);
+});
+test("broken players are dropped and names are cleaned", () => {
+  const { map } = setup();
+  map.take(token(1), "a", body({ players: [null, 5, { ...player, x: "1" }, { ...player, name: "\u202e\n" }, { ...player, name: "a\u202eb\u0000" + "c".repeat(50) }] }));
+  const { players } = map.list("ats")[0];
+  expect(players.map((p) => p.name)).toEqual(["ab" + "c".repeat(30)]);
+});
+test("limits: too often, too many from one address", () => {
+  const { map, clock } = setup();
+  map.take(token(1), "a", body());
+  expect(map.take(token(1), "a", body())).toBe(429);
+  clock.now += 5000;
+  expect(map.take(token(1), "a", body())).toBe(200);
+  for (let i = 2; i <= 10; i++) expect(map.take(token(i), "a", body())).toBe(200);
+  expect(map.take(token(11), "a", body())).toBe(429);
+  expect(map.take(token(11), "b", body())).toBe(200);
+});
+test("players, then the server, go when it stops sending", () => {
+  const { map, clock } = setup();
+  map.take(token(1), "a", body());
+  clock.now += 21_000;
+  expect(map.list("ats")[0].players).toEqual([]);
+  clock.now += 60_000;
+  expect(map.list("ats")).toEqual([]);
+  map.take(token(1), "a", body());
+  expect(map.take(token(1), "a", '{"stop":true}')).toBe(200);
+  expect(map.list("ats")).toEqual([]);
+});
+test("the totals count both games and players who aren't shown", () => {
+  const { map } = setup();
+  expect(map.totals()).toEqual({ players: 0, servers: 0 });
+  map.take(token(1), "a", body());
+  map.take(token(2), "a", body({ game: "ets2", online: 4, players: [] }));
+  expect(map.totals()).toEqual({ players: 7, servers: 2 });
+});
+test("official and blocked come from the file, without a restart", () => {
+  const { map, file, clock } = setup();
+  map.take(token(1), "a", body());
+  const { id } = map.list("ats")[0];
+  writeFileSync(file, JSON.stringify({ official: [id] }));
+  expect(map.list("ats")[0].tag).toBe("official");
+  Bun.sleepSync(20);
+  writeFileSync(file, JSON.stringify({ blocked: [id] }));
+  expect(map.list("ats")).toEqual([]);
+  clock.now += 5000;
+  expect(map.take(token(1), "a", body())).toBe(403);
+});

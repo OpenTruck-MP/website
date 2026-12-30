@@ -64,7 +64,15 @@ also lets in clients without a key.
 
 ### `--allowlist on|off`
 
-With `on`, only players on your [allowlist](/docs/admin#allowlist) get in. Default `off`. It needs `--auth required`.
+With `on`, only players on your [allowlist](/docs/admin#allowlist) get in. Default `off`. It needs `--auth required`. Your server is still
+on the [public map](#option-public-map) unless you turn that off too.
+
+### `--public-map on|minimal|off`
+
+With `on`, the default, [opentruck.xyz/map](/map) shows your server and where its players are. Servers with a password or an
+allowlist are on it too. `minimal` only shows your server and how many players are on, without names or positions. `off` hides the
+whole server. Please use `minimal` over `off` if you can, it's how we see if people like opentruck. Players can hide themselves in their own settings. A server on
+`127.0.0.1` is only shown if you add `--public-map on`.
 
 ### `--hz <n>`
 How often each player's game sends its position, 1 to 60 times a second. Default 20. Higher is smoother and uses more
@@ -126,7 +134,7 @@ The password for the admin page. Without it, the server makes one and puts it in
 Where plugins are. Default is `plugins` next to the server.
 
 ### `--layouts <folder>`
-Where the server keeps saved props, bans, mutes, roles, jobs, money, the allowlist, plugin settings and what plugins save. Default is `layouts` next to the server.
+Where the server keeps saved props, bans, mutes, roles, jobs, money, the allowlist, its ID for the public map, plugin settings and what plugins save. Default is `layouts` next to the server.
 
 ### `--verbose`
 More lines in the log.

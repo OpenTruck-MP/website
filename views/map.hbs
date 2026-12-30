@@ -1,0 +1,15 @@
+<h1>Live map</h1>
+<p>Every opentruck server and who's driving on it right now. Players can hide themselves in the game's F2 settings, see
+  <a href="/privacy#map">what's shown</a>.</p>
+<noscript><p>This page needs JavaScript. It's the only one here that does.</p></noscript>
+<div class="livemap" id="livemap" hidden>
+  <div class="livemap-side">
+    <div class="livemap-games" role="group" aria-label="Game">
+      <button type="button" data-game="ats" aria-pressed="true">ATS</button>
+      <button type="button" data-game="ets2" aria-pressed="false">ETS2</button>
+    </div>
+    <p class="livemap-status" id="map-status" role="status">Loading</p>
+    <ul class="livemap-list" id="map-servers"></ul>
+  </div>
+  <div class="livemap-map" id="map" aria-label="Map of the players"></div>
+</div>

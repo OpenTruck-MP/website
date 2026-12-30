@@ -2,7 +2,7 @@
 
 The code for [opentruck.xyz](https://opentruck.xyz): the front page, the docs and the dev log. The downloads site is separate and isn't in here.
 
-It runs on Bun with Express and Handlebars. The pages have no JavaScript.
+It runs on Bun with Express and Handlebars. The pages have no JavaScript, except the live map.
 
 ## Run it
 
@@ -39,6 +39,18 @@ bun run typecheck
 ## The name list
 
 `/docs/names` reads `data/names.tsv`: the cities, companies and cargo jobs can use, and which ones go together. It comes from the game's files, so it needs a new one when a map DLC comes out.
+
+## The live map
+
+`/map` shows the servers that send their players to `POST /api/map`, which every server does unless it runs with `--public-map off`. Nothing is saved.
+
+A server's ID is in this site's log when it first shows up. Put it in `map-servers.json` to give it a badge or to block it. It works right away:
+
+```json
+{ "official": ["0123456789ab"], "verified": [], "blocked": [] }
+```
+
+To try it, start a game server with `--public-map http://localhost:3680/api/map`. `bun run map-cities` updates the city names on it.
 
 ## Write a post
 
