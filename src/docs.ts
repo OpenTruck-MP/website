@@ -23,7 +23,7 @@ export interface DocGroup { title: string; planned: boolean; pages: DocPage[] }
 
 const GROUPS: { title: string; planned?: boolean; pages: string[] }[] = [
   { title: "Play", pages: ["playing"] },
-  { title: "Host", pages: ["host", "server-options", "admin", "bundled-plugins"] },
+  { title: "Host", pages: ["host", "domain", "server-options", "admin", "bundled-plugins"] },
   { title: "Write plugins", pages: ["first-plugin", "plugin-files", "client-plugins"] },
   { title: "API", pages: ["server-api", "player", "jobs", "world", "props", "storage", "client-api", "web-api"] },
   { title: "Planned", planned: true, pages: ["planned"] },

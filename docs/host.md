@@ -43,6 +43,8 @@ Players on your own network join with your PC's local address, like `192.168.1.2
 For everyone else, forward **UDP port 42870** on your router to the PC the server runs on, and give them your public
 address.
 
+To let them type just `example.com`, see [use your own domain](/docs/domain).
+
 Players put the address in as `server` in their [config.ini](/docs/playing#settings-file).
 
 > The game traffic isn't encrypted, and there's no server password. A plugin can check names and addresses with

@@ -30,7 +30,7 @@ opentruck_server.exe --max 8 --weather rain
 The address to listen on. The default is `127.0.0.1`, which only your own PC can reach. Use `0.0.0.0` for everyone.
 
 ### `--port <n>`
-UDP port. Default `42870`.
+UDP port. Default `42870`. With another one, players have to type it too, unless you [use your own domain](/docs/domain).
 
 ### `--name <text>`
 The name players see.
@@ -78,7 +78,7 @@ whole server. Please use `minimal` over `off` if you can, it's how we see if peo
 
 Shows an address next to your server on the public map, like `play.example.com:42870`, so people know where to join. Anyone can
 see it and copy it. Default `off`, then the map shows no address. The server never fills it in for you, because it could be your
-home address. Leave the port out if it's 42870.
+home address. Leave the port out if it's 42870, or if your [domain has an SRV record](/docs/domain).
 
 The map also shows a few tags: your [`--mode`](#option-mode), whether there's a password or an allowlist, AI traffic and plugins
 that send something to the players.
