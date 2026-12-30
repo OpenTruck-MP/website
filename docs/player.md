@@ -148,10 +148,12 @@ Both go back to normal when your plugin unloads.
 ### `p:setGhost(ghost)`
 Makes them drive-through, or solid again. Call [`ot.ghost.takeOver()`](/docs/world#ot-ghost-takeover) first.
 
-## Planned actions
+## Jobs
 
-### `p:offerJob(job)` *
-A job only this player gets. [More](/docs/planned#jobs-for-one-player)
+### `p:offerJob(job)`
+A job only this player gets. [How it works](/docs/jobs#p-offerjob)
+
+## Planned actions
 
 ### `p:sendMail(mail)` *
 Mail they can read later, even if they're offline now. [More](/docs/planned#mail)

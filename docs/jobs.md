@@ -44,11 +44,30 @@ the [name list](/docs/names), and the functions below give them to your plugin.
 The job goes away when your plugin unloads. If the source company has no offers, there's nothing to replace and the job
 won't appear. The picture of the cargo can also be wrong, because it's left over from the offer it replaced.
 
+### `p:offerJob(job)`
+The same, but only this player gets it. Returns its id, or `nil` and a reason. They can have 10 of these at a time, and lose
+them when they leave.
+
+```luau
+local ot = require("@opentruck")
+
+ot.onCommand("apples", function(p)
+    local id, err = p:offerJob({
+        srcCompany = "sf_port", srcCity = "san_francisc",
+        dstCompany = "port_la", dstCity = "los_angeles",
+        cargo = "apples",
+    })
+    p:send(if id then "There's a job for you at the Port of San Francisco" else `No job: {err}`)
+end, "- get a job of your own")
+```
+
 ### `ot.jobs.remove(id)`
-Takes a job away, including one an admin posted.
+Takes a job away, including one an admin posted. The offer stays in the market of players who already have it, but without
+the green tag.
 
 ### `ot.jobs.list()`
-Every job on the server. `owner` is the plugin that posted it, or empty for an admin.
+Every job on the server. `owner` is the plugin that posted it, or empty for an admin. `onlyFor` is the player it's for, or
+`nil` if everyone has it.
 
 ## Find companies
 
@@ -108,5 +127,5 @@ A map DLC company is only there for players who own that DLC. The server can't t
 
 ## Planned
 
-- `p:offerJob` * gives a job to [one player](/docs/planned#jobs-for-one-player).
+- `income` * sets [your own pay](/docs/planned#your-own-pay) for a job.
 - `ot.onJobStart` *, `ot.onJobDeliver` * and `ot.onJobCancel` * tell you [what happened to it](/docs/planned#job-events).

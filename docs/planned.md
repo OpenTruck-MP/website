@@ -38,8 +38,8 @@ How broken somebody's truck is, in `p.damage` *. What they drive and haul [works
 
 ## Jobs *
 
-### Jobs for one player *
-Today a job goes to everyone. With `p:offerJob` * only one player gets it, and `income` * sets the pay.
+### Your own pay *
+Today the game works out what a job pays. `income` * sets it yourself.
 
 ```luau planned
 ot.onCommand("apples", function(p)
