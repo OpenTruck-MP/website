@@ -21,7 +21,7 @@ const lambert = ({ lat1, lat2, lat0, lon0, fx, fz }) => {
 const ats = lambert({ lat1: 33, lat2: 45, lat0: 39, lon0: -96, fx: 0.000176689948, fz: -0.00017706234 });
 const europe = lambert({ lat1: 37, lat2: 65, lat0: 50, lon0: 15, fx: 0.0001729241463, fz: -0.000171570875 });
 const GAMES = {
-  ats: { place: ats, center: [-108, 39.5], zoom: 4 },
+  ats: { place: ats, center: [-104.5, 39], zoom: 4 },
   ets2: {
     place(x, z) {
       const sx = Math.floor(x / 4000), sz = Math.floor(z / 4000);
