@@ -12,7 +12,7 @@ The order is about how soon I want each one.
 ## Zone effects *
 
 [Zones](/docs/world#zones) work now, but only your plugin notices them. Next they get effects of their own, like a speed
-cap or a safe area where everyone is a ghost.
+cap or a safe area where everyone is a ghost. Server owners can [make ghost zones](/docs/admin#zones) today.
 
 ```luau planned
 ot.zones.create({

@@ -67,6 +67,40 @@ A player can send one report a minute and have five open. The server keeps the l
 Every kick, ban, mute, role change and allowlist change is written down with the time and who did it: the console, the admin
 page or a plugin. `modlog bob` finds what happened to bob, and the admin page has it under **Moderation**.
 
+### Zones
+
+A zone is a circle on the map. In a ghost zone players drive through each other, which helps at a busy depot. A zone can also
+show a message to whoever drives in or out.
+
+| Command | What it does |
+|---|---|
+| `zones` | All of them, and how many players are in each |
+| `zone add <name> <radius> <id>` | Makes one around that player. The radius is in metres |
+| `zone add <name> <radius> <x> <z>` | Makes one at a position |
+| `zone ghost <name> on\|off` | Players in it are ghosts |
+| `zone enter <name> <text>` | What they read when they drive in. Without a text they read nothing |
+| `zone leave <name> <text>` | The same for driving out |
+| `zone remove <name>` | Removes it |
+
+The admin page shows them on its map and under **World**. To let a role make them in the game, allow it `server.zones`:
+
+```sh
+role allow helper server.zones
+```
+
+Park where you want one and type `/zone add depot 150`. The other commands work with a `/` in front too.
+
+You can also write them into `_zones.txt` in the `layouts` folder, one per line. The server reads it again a few seconds
+after you change it:
+
+```
+# name x z radius, then ghost and the texts if you want them
+depot -106203 -61456 150 ghost | Slow down, busy depot | Drive safe
+port -114772 -8411 300 | Welcome to the port
+```
+
+Zones can't limit speed yet. Players don't need a new version of the mod for any of this.
+
 ### Money
 
 Balances that plugins use. See [money for plugins](/docs/player#money).
@@ -217,11 +251,12 @@ These are in the `layouts` folder next to the server:
 | `_allowlist.txt` | Who can join with `--allowlist on`. It's read again when it changes |
 | `_map_token.txt` | Your server's secret ID for the public map. Without it the map sees a new server |
 | `_jobs.txt` | Jobs you posted with `job post` |
+| `_zones.txt` | Your [zones](#zones). It's read again when it changes |
 | `_autosave.props` | Props that come back after a restart |
 | `_prop_models.txt` | Optional. The [models players can place](#models-players-can-place). It's read again when it changes |
 | `_money.sqlite` | Every player's money, once a plugin or you gave somebody some. Back it up while the server is off |
 | `plugin_settings` | Your [settings](/docs/bundled-plugins#change-how-one-works) for each plugin. They count after `plugin reload <id>` |
 | `plugin_data` | What plugins [saved](/docs/storage), a file for each plugin. Back it up while the server is off |
 
-Back up that folder and you have your whole server, apart from the plugins. Edit the files only while the server is off, except the four
+Back up that folder and you have your whole server, apart from the plugins. Edit the files only while the server is off, except the ones
 that are read again.

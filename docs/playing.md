@@ -65,7 +65,7 @@ lists every permission.
 ## Good to know
 
 - **Paused players are ghosts.** Pause the game and everyone drives through you until you're back and clear of other
-  trucks.
+  trucks. Some servers have places where everyone is a ghost.
 - **The roads may be empty of AI cars.** Each game makes up its own traffic, so it's off on a server unless the owner turns
   it on. Shared traffic, where everyone sees the same cars, is being tested.
 - **The server sets the clock and the weather.** Your save keeps its own day counter.

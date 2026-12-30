@@ -98,7 +98,8 @@ Other players drive through a ghost, and it drives through them. Someone who sto
 another truck stays one until they're apart.
 
 ### `ot.ghost.takeOver()`
-From now on you decide who's a ghost. Paused players are no longer ghosts by themselves. Use
+From now on you decide who's a ghost. Paused players are no longer ghosts by themselves. Players in one of the host's
+[ghost zones](/docs/admin#zones) still are. Use
 [`p:setGhost`](/docs/player#p-setghost).
 
 ```luau
@@ -128,6 +129,7 @@ The id of the plugin that has it, or empty.
 
 A zone is a circle on the map. The server watches it and tells your plugin who drives in and out. Only your plugin sees
 its zones, and they're gone when it unloads. Speed caps and other built-in effects are [planned](/docs/planned#zone-effects).
+Server owners can make [zones without a plugin](/docs/admin#zones), but plugins don't see those.
 
 ### `ot.zones.create(zone)`
 Makes one. `id` is your own name for it, `r` is the radius in metres, and `data` is anything you want back in the events.
