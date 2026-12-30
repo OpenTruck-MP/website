@@ -79,7 +79,6 @@ chat commands.
 - Groups with their own chat, votes, and badges on name tags.
 - The game's road events, the same for everyone.
 - Voice chat.
-- A web API for Discord bots and trackers, in any language.
 - A TypeScript template that compiles to Luau.
 
 Missing something? Ask for it on the [Discord](https://discord.gg/DreXjtKJt3).

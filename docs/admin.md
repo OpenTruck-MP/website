@@ -14,6 +14,8 @@ server. The page has a map, the player list, chat, and a console that takes ever
 It listens on the server's own PC only. If you open it up with `--http 0.0.0.0:42880`, keep it inside your network. It's
 plain HTTP, so the token isn't encrypted on the way.
 
+Discord bots and other programs use the [web API](/docs/web-api), with tokens of their own.
+
 ## Commands
 
 Type them in the admin page's console. You can also write them into `server_cmd.txt` next to the server, one per line.
@@ -293,6 +295,7 @@ These are in the `layouts` folder next to the server:
 | `_autosave.props` | Props that come back after a restart |
 | `_prop_models.txt` | Optional. The [models players can place](#models-players-can-place). It's read again when it changes |
 | `_playtime.sqlite` | How long every player was on and drove, with their key and name |
+| `_api_tokens.txt` | Tokens for the [web API](/docs/web-api). Keep it to yourself |
 | `_money.sqlite` | Every player's money, once a plugin or you gave somebody some. Back it up while the server is off |
 | `plugin_settings` | Your [settings](/docs/bundled-plugins#change-how-one-works) for each plugin. They count after `plugin reload <id>` |
 | `plugin_data` | What plugins [saved](/docs/storage), a file for each plugin. Back it up while the server is off |
