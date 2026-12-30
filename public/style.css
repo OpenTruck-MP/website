@@ -34,6 +34,7 @@
   --planned: #5d676e;
   --bad: #c22f2f;
   --maybe: #b07d00;
+  --map-area: #dde4e8; --map-ferry: #7fa3bd; --map-edge: #8b979f; --map-road: #b3bec5; --map-highway: #f0b36f;
   --t-comment: #5f666c; --t-string: #1b6b3f; --t-number: #8a4b00; --t-keyword: #8b2f6b; --t-api: #0b5a8a;
   --sans: "Libre Franklin", "Segoe UI", system-ui, sans-serif;
   --mono: "Overpass Mono", ui-monospace, Consolas, monospace;
@@ -56,6 +57,7 @@
     --planned: #adb8bf;
     --bad: #ff9088;
     --maybe: #f2c46a;
+    --map-area: #28313680; --map-ferry: #4f7690; --map-edge: #12171a; --map-road: #5b6870; --map-highway: #a8713a;
     --t-comment: #a3adb3; --t-string: #8fd3a5; --t-number: #f0bd7a; --t-keyword: #e6a3cc; --t-api: #8fc9ee;
     --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3 9.5l4 4 8-9' fill='none' stroke='%2374d69d' stroke-width='2.6'/%3E%3C/svg%3E");
     color-scheme: dark;

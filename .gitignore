@@ -1,5 +1,6 @@
 node_modules/
 .env
 model-icons/
+map-tiles/
 map-servers.json
 stats.sqlite*

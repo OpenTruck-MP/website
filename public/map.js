@@ -1,6 +1,8 @@
 // /map: the players of every server on a map (views/map.hbs). Data from /api/map every 5 s.
 import * as maplibregl from "/static/maplibre/maplibre-gl.mjs";
 
+const { PMTiles, Protocol } = globalThis.pmtiles ?? {};  // the classic script before this one
+
 const REFRESH_MS = 5000;
 const rad = Math.PI / 180;
 
@@ -28,7 +30,7 @@ const GAMES = {
       if (sx <= -8 && sz <= -2 && sz >= -14 && !(sx === -8 && sz === -2)) { x = (x - 15550) * 0.75; z = (z - 2750) * 0.75; }
       return europe(x, z);
     },
-    center: [11, 50], zoom: 3.6,
+    center: [11, 50], zoom: 4,
   },
 };
 
@@ -42,7 +44,7 @@ const point = (lon, lat, properties) => ({ type: "Feature", geometry: { type: "P
 let game = location.hash === "#ets2" ? "ets2" : "ats";
 let chosen = "";  // a server id, "" = all of them
 let servers = [], failed = false, asked = 0;
-let map = null, ready = false;  // the list works without the map: it takes a moment, and some browsers can't draw it
+let map = null, ready = false, tiles = null;  // the list works without the map: it takes a moment, and some browsers can't draw it
 
 $("livemap").hidden = false;
 const cities = fetch("/static/map-cities.json").then((r) => r.json()).catch(() => ({}));
@@ -57,7 +59,58 @@ function arrow() {  // a truck's dot: an arrow pointing the way it drives
 }
 const COLORS = [["land", "background-color", "--code-bg"], ["cities", "text-color", "--muted"], ["cities", "text-halo-color", "--code-bg"],
   ["city-dots", "circle-color", "--muted"], ["players", "text-color", "--text"], ["players", "text-halo-color", "--bg"]];
-const paint = () => COLORS.forEach(([layer, key, name]) => map.setPaintProperty(layer, key, css(name)));
+const paint = () => {
+  for (const [layer, key, name] of COLORS) map.setPaintProperty(layer, key, css(name));
+  for (const g of Object.keys(roads)) for (const [name, color] of Object.entries(ROAD_COLORS)) if (map.getLayer(`${g}-${name}`)) map.setPaintProperty(`${g}-${name}`, name === "areas" ? "fill-color" : "line-color", css(color));
+};
+
+// The roads, made from the game's files by scripts/make-map.sh. A site without them still has the cities and players.
+const ROAD_COLORS = { areas: "--map-area", ferries: "--map-ferry", edges: "--map-edge", small: "--map-road", big: "--map-highway" };
+const is = (key, value) => ["==", ["get", key], value];
+const width = (...stops) => ["interpolate", ["exponential", 1.6], ["zoom"], ...stops];
+const icons = {};  // per game: the picture with all the logos and where each one is on it
+function addIcon(id) {  // the map asks for a logo the first time it needs it
+  const [g, name] = id.split(":"), at = icons[g]?.spots[name];
+  if (!at || map.hasImage(id)) return;
+  const c = document.createElement("canvas"), ctx = c.getContext("2d");
+  c.width = at.width; c.height = at.height;
+  ctx.drawImage(icons[g].sheet, at.x, at.y, at.width, at.height, 0, 0, at.width, at.height);
+  map.addImage(id, ctx.getImageData(0, 0, at.width, at.height), { pixelRatio: at.pixelRatio });
+}
+const roads = {};  // per game: a promise, true when its layers are on the map
+function addRoads(g) {
+  return (roads[g] ??= (async () => {
+    if (!PMTiles) return false;
+    const file = new PMTiles(`${location.origin}/static/map-tiles/${g}.pmtiles`);
+    const { minZoom, maxZoom } = await file.getHeader();
+    tiles.add(file);
+    map.addSource(g, { type: "vector", tiles: [`pmtiles://${file.source.getKey()}/{z}/{x}/{y}`], minzoom: minZoom, maxzoom: maxZoom });
+    const layer = (name, type, filter, paint, layout = {}) =>
+      map.addLayer({ id: `${g}-${name}`, type, source: g, "source-layer": g, filter: ["all", ["!=", ["get", "hidden"], true], ["!=", ["get", "secret"], true], ...filter], paint, layout: { visibility: "none", ...layout } }, "city-dots");
+    const line = { "line-cap": "round", "line-join": "round" }, road = [is("type", "road"), ["in", ["get", "roadType"], ["literal", ["freeway", "divided", "local", "unknown"]]]];
+    const big = is("roadType", "freeway");  // "divided" is also every wide bit of road in a town
+    layer("areas", "fill", [["in", ["get", "type"], ["literal", ["mapArea", "prefab"]]]], { "fill-opacity": ["interpolate", ["linear"], ["zoom"], 7, 0, 8.5, 1] });
+    layer("ferries", "line", [["in", ["get", "type"], ["literal", ["ferry", "train"]]]], { "line-width": 1.2, "line-dasharray": [4, 3] });
+    layer("edges", "line", road, { "line-width": width(8, 2.6, 12, 11, 14, 28), "line-opacity": ["interpolate", ["linear"], ["zoom"], 7.5, 0, 8.5, 1] }, line);
+    layer("small", "line", [...road, ["!", big]], { "line-width": width(4, 0.7, 8, 1.6, 12, 8, 14, 22) }, line);
+    layer("big", "line", [...road, big], { "line-width": width(4, 1.3, 8, 2.2, 12, 9, 14, 24) }, line);
+    paint();
+    // The companies' logos. addImage and not a sprite: a missing file must not break the rest.
+    const [spots, sheet] = await Promise.all([fetch(`/static/map-tiles/${g}-icons.json`), fetch(`/static/map-tiles/${g}-icons.png`)]);
+    if (!spots.ok || !sheet.ok) return true;
+    icons[g] = { spots: await spots.json(), sheet: await createImageBitmap(await sheet.blob()) };
+    map.addLayer({
+      id: `${g}-companies`, type: "symbol", source: g, "source-layer": g, minzoom: 7, filter: ["all", is("type", "poi"), is("poiType", "company")],
+      layout: { visibility: g === game ? "visible" : "none", "icon-image": ["concat", `${g}:`, ["get", "sprite"]], "icon-size": ["interpolate", ["linear"], ["zoom"], 7, 0.9, 11, 1.6], "icon-padding": 4 },
+    }, "city-dots");
+    return true;
+  })().catch((err) => { console.warn(`no roads for ${g}`, err); return false; }));
+}
+async function drawRoads() {
+  if (!ready) return;
+  await addRoads(game);
+  for (const g of Object.keys(roads)) for (const name of [...Object.keys(ROAD_COLORS), "companies"]) if (map.getLayer(`${g}-${name}`)) map.setLayoutProperty(`${g}-${name}`, "visibility", g === game ? "visible" : "none");
+}
 
 async function drawCities() {
   const now = game, list = (await cities)[now] ?? [];
@@ -134,12 +187,15 @@ function pick(next) {
   map?.jumpTo({ center: GAMES[game].center, zoom: GAMES[game].zoom });
   drawPlayers();
   drawCities();
+  drawRoads();
   refresh();
 }
 
 function startMap() {
+  if (Protocol) maplibregl.addProtocol("pmtiles", (tiles = new Protocol()).tile);
   map = new maplibregl.Map({
-    container: "map", center: GAMES[game].center, zoom: GAMES[game].zoom, maxZoom: 12, dragRotate: false, pitchWithRotate: false,
+    container: "map", center: GAMES[game].center, zoom: GAMES[game].zoom, minZoom: 4, maxZoom: 14,  // the roads start at 4
+    dragRotate: false, pitchWithRotate: false,
     style: { version: 8, sources: {}, layers: [{ id: "land", type: "background", paint: { "background-color": css("--code-bg") } }] },
     attributionControl: false,
   });
@@ -148,6 +204,7 @@ function startMap() {
   map.on("load", addLayers);
 }
 function addLayers() {
+  map.setMissingStyleImageResolver(addIcon);
   map.addImage("truck", arrow(), { pixelRatio: 2 });
   map.addSource("cities", { type: "geojson", data: points([]) });
   map.addSource("players", { type: "geojson", data: points([]) });
@@ -171,6 +228,7 @@ function addLayers() {
   map.on("mouseenter", "players", () => (map.getCanvas().style.cursor = "pointer"));
   map.on("mouseleave", "players", () => (map.getCanvas().style.cursor = ""));
   ready = true;
+  drawRoads();
   drawCities();
   drawPlayers();
 }

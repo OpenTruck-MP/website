@@ -50,7 +50,18 @@ A server's ID is in this site's log when it first shows up. Put it in `map-serve
 { "official": ["0123456789ab"], "verified": [], "blocked": [] }
 ```
 
-To try it, start a game server with `--public-map http://localhost:3680/api/map`. `bun run map-cities` updates the city names on it.
+To try it, start a game server with `--public-map http://localhost:3680/api/map`.
+
+The roads and company logos aren't in this repo because they come from the game's files. `scripts/make-map.sh` makes them on Linux or in WSL, from a game you own:
+
+```
+scripts/make-map.sh setup
+scripts/make-map.sh ats "<American Truck Simulator folder>" map-tiles
+scripts/make-map.sh ets2 "<Euro Truck Simulator 2 folder>" map-tiles
+bun run map-cities
+```
+
+It runs [truckermudgeon/maps](https://github.com/truckermudgeon/maps) and only reads the game folder. Run it again after a map DLC or a game update, and copy `map-tiles/` to the server by hand. Without that folder the map has just the cities and players. The last command updates the city names, those are in the repo.
 
 ## Player count and jobs
 

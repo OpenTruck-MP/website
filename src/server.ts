@@ -68,6 +68,9 @@ app.use("/static/models", express.static(config.modelIconsDir, { maxAge: config.
 for (const fam of ["libre-franklin", "overpass-mono"])
   app.use(`/static/fonts/${fam}`, express.static(join(SITE_DIR, "node_modules", "@fontsource-variable", fam, "files"), { maxAge: config.dev ? 0 : "30d", immutable: !config.dev }));
 app.use("/static/maplibre", express.static(join(SITE_DIR, "node_modules", "maplibre-gl", "dist"), { maxAge: config.dev ? 0 : "1d" }));
+app.use("/static/pmtiles", express.static(join(SITE_DIR, "node_modules", "pmtiles", "dist"), { maxAge: config.dev ? 0 : "1d" }));
+// The browser reads small pieces of these files, so an old piece must never be mixed with a new file: it asks every time.
+app.use("/static/map-tiles", express.static(config.mapTilesDir, { cacheControl: false, setHeaders: (res) => res.set("Cache-Control", "no-cache") }));
 app.get("/favicon.ico", (_req, res) => res.redirect(301, "/static/img/favicon-32.png"));
 app.get("/health", (_req, res) => res.type("text/plain").send("ok\n"));
 // Short link to share (opentruck.xyz/discord). 302, not 301, so browsers don't cache it when the invite changes.

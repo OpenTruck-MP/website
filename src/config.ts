@@ -12,6 +12,7 @@ export interface Config {
   postsDir: string;
   modelIconsDir: string;  // the pictures of /docs/models, not in the repo; missing = the page has none
   mapServersFile: string;  // which servers on /map are official, verified or blocked; missing = none
+  mapTilesDir: string;  // the roads under /map (scripts/make-map.sh), not in the repo; missing = cities and players only
   statsFile: string;   // the finished jobs on the front page; made when missing
   dev: boolean;        // re-read posts on every request, no static caching
   sourceUrl: string;   // public repository; empty = say "published with the first public release" instead of linking
@@ -28,6 +29,7 @@ export const config: Config = {
   postsDir: resolve(SITE_DIR, env("POSTS_DIR", "posts")),
   modelIconsDir: resolve(SITE_DIR, env("MODEL_ICONS_DIR", "model-icons")),
   mapServersFile: resolve(SITE_DIR, env("MAP_SERVERS_FILE", "map-servers.json")),
+  mapTilesDir: resolve(SITE_DIR, env("MAP_TILES_DIR", "map-tiles")),
   statsFile: resolve(SITE_DIR, env("STATS_FILE", "stats.sqlite")),
   dev: /^(1|true|yes)$/i.test(env("DEV", "0")),
   sourceUrl: env("SOURCE_URL", ""),
