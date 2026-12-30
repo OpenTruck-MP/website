@@ -122,8 +122,10 @@ async function drawCities() {
 function drawZones() {
   const { place } = GAMES[game];
   map.getSource("zones").setData(points(servers.filter((s) => !chosen || s.id === chosen).flatMap((s) => (s.zones ?? []).map((z) => {
-    const ring = Array.from({ length: 49 }, (_, i) => {
-      const a = ((i % 48) / 24) * Math.PI, at = place(z.x + z.r * Math.sin(a), z.z + z.r * Math.cos(a));
+    const n = z.corners ? z.corners.length / 2 : 48;
+    const ring = Array.from({ length: n + 1 }, (_, i) => {
+      const k = i % n, a = (k / 24) * Math.PI;
+      const at = z.corners ? place(z.corners[2 * k], z.corners[2 * k + 1]) : place(z.x + z.r * Math.sin(a), z.z + z.r * Math.cos(a));
       return [at.lon, at.lat];
     });
     return { type: "Feature", geometry: { type: "Polygon", coordinates: [ring] }, properties: { name: z.name, ghost: z.ghost } };

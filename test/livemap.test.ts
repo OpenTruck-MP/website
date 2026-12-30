@@ -51,6 +51,13 @@ test("zones are kept, broken ones and older servers don't matter", () => {
   expect(map.list("ats").map((s) => s.zones.length).sort()).toEqual([2, 200]);
   for (const [i, zones] of [undefined, null, "x", {}].entries()) expect(map.take(token(3 + i), "b", body({ zones }))).toBe(200);
 });
+test("zones with corners", () => {
+  const { map } = setup();
+  const lot = { name: "lot", x: 50, z: -30, r: 58, ghost: false, corners: [0, 0, 100, 0, 100, -60] };
+  const bad = ["x", [], [0, 0, 1, 1], [0, 0, 100, 0, 100], [0, 0, 100, 0, 100, "5"], [0, 0, 100, 0, 100, 1e9], Array(50).fill(1)];
+  expect(map.take(token(1), "a", body({ zones: [...bad.map((corners) => ({ ...lot, corners })), lot] }))).toBe(200);
+  expect(map.list("ats")[0].zones).toEqual([lot]);
+});
 test("limits: too often, too many from one address", () => {
   const { map, clock } = setup();
   map.take(token(1), "a", body());

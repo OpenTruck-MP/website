@@ -4,12 +4,12 @@ import { createHash } from "node:crypto";
 import { readFileSync, statSync } from "node:fs";
 
 export const MAX_BODY = 128 * 1024;
-const MAX_SERVERS = 500, SERVERS_PER_IP = 10, MAX_PLAYERS = 255, MAX_ZONES = 200;
+const MAX_SERVERS = 500, SERVERS_PER_IP = 10, MAX_PLAYERS = 255, MAX_ZONES = 200, MAX_CORNERS = 24;
 const MIN_GAP_MS = 1500, SERVER_MS = 75_000, PLAYERS_MS = 20_000;
 const GAMES = ["ats", "ets2"];
 
 interface Player { id: number; name: string; x: number; z: number; heading: number; speed: number; trailer: boolean }
-interface Zone { name: string; x: number; z: number; r: number; ghost: boolean }
+interface Zone { name: string; x: number; z: number; r: number; ghost: boolean; corners?: number[] }
 interface Server { ip: string; at: number; name: string; game: string; online: number; max: number; locked: boolean; players: Player[]; zones: Zone[] }
 interface Marks { official: string[]; verified: string[]; blocked: string[] }
 
@@ -62,7 +62,14 @@ export class LiveMap {
     for (const z of Array.isArray(sent.zones) ? sent.zones.slice(0, MAX_ZONES) : []) {
       const at = [number(z?.x, -1e6, 1e6), number(z?.z, -1e6, 1e6), number(z?.r, 10, 100_000)];
       if (at.includes(null) || typeof z.name !== "string" || !/^[a-z0-9_-]{1,24}$/.test(z.name)) continue;
-      zones.push({ name: z.name, x: Math.round(at[0]!), z: Math.round(at[1]!), r: Math.round(at[2]!), ghost: z.ghost === true });
+      const zone: Zone = { name: z.name, x: Math.round(at[0]!), z: Math.round(at[1]!), r: Math.round(at[2]!), ghost: z.ghost === true };
+      if (z.corners !== undefined) {  // x, z, x, z, ... r goes around all of them
+        if (!Array.isArray(z.corners) || z.corners.length < 6 || z.corners.length > 2 * MAX_CORNERS || z.corners.length % 2) continue;
+        const corners = z.corners.map((c: unknown) => number(c, -1e6, 1e6));
+        if (corners.includes(null)) continue;
+        zone.corners = corners.map(Math.round);
+      }
+      zones.push(zone);
     }
     this.servers.set(id, { ip, at: now, game, max, online: Math.max(online, players.length), locked: sent.locked === true, name: text(sent.name, 64) || "Unnamed server", players, zones });
     if (!old) console.log(`[map] new server ${id} "${this.servers.get(id)!.name}" from ${ip}`);

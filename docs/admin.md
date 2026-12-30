@@ -69,7 +69,7 @@ page or a plugin. `modlog bob` finds what happened to bob, and the admin page ha
 
 ### Zones
 
-A zone is a circle on the map. In a ghost zone players drive through each other, which helps at a busy depot. A zone can also
+A zone is an area on the map, a circle or a shape with corners. In a ghost zone players drive through each other, which helps at a busy depot. A zone can also
 show a message to whoever drives in or out.
 
 | Command | What it does |
@@ -77,6 +77,9 @@ show a message to whoever drives in or out.
 | `zones` | All of them, and how many players are in each |
 | `zone add <name> <radius> <id>` | Makes one around that player. The radius is in metres |
 | `zone add <name> <radius> <x> <z>` | Makes one at a position |
+| `zone corner <name> <id>` | Puts a corner where that player is. Three corners make a zone |
+| `zone corner <name> <x> <z>` | Puts a corner at a position |
+| `zone corner <name> undo` | Takes the last corner off |
 | `zone ghost <name> on\|off` | Players in it are ghosts |
 | `zone map <name> on\|off` | Shows it on the [public map](/map) |
 | `zone enter <name> <text>` | What they read when they drive in. Without a text they read nothing |
@@ -91,17 +94,23 @@ role allow helper server.zones
 
 Park where you want one and type `/zone add depot 150`. The other commands work with a `/` in front too.
 
+If a circle doesn't fit, drive around the area and type `/zone corner yard` at every corner. Go around it in order, because the
+corners are connected in the order you make them. The zone starts working at the third one, and it can have up to 24. You
+have to type at least three before the server restarts, it doesn't save one or two.
+
 You can also write them into `_zones.txt` in the `layouts` folder, one per line. The server reads it again a few seconds
 after you change it:
 
 ```
 # name x z radius, then ghost, map and the texts if you want them
+# with corners: name corners x z x z x z
 depot -106203 -61456 150 ghost map | Slow down, busy depot | Drive safe
 port -114772 -8411 300 | Welcome to the port
+yard corners 1000 2000 1200 2000 1200 2080 1000 2150 ghost
 ```
 
 New zones aren't on the public map, unless you turn on [`--zones-on-map`](/docs/server-options#option-zones-on-map). The map
-shows a zone's name, circle and whether it's a ghost zone, but not the texts.
+shows a zone's name, where it is and whether it's a ghost zone, but not the texts.
 
 Zones can't limit speed yet. Players don't need a new version of the mod for any of this.
 
