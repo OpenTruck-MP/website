@@ -57,10 +57,12 @@ function arrow() {  // a truck's dot: an arrow pointing the way it drives
   g.fill(); g.stroke();
   return g.getImageData(0, 0, size, size);
 }
+const ZONE_COLOR = () => ["case", ["get", "ghost"], css("--map-ghost"), css("--map-zone")];
 const COLORS = [["land", "background-color", "--code-bg"], ["cities", "text-color", "--muted"], ["cities", "text-halo-color", "--code-bg"],
-  ["city-dots", "circle-color", "--muted"], ["players", "text-color", "--text"], ["players", "text-halo-color", "--bg"]];
+  ["city-dots", "circle-color", "--muted"], ["zone-names", "text-halo-color", "--code-bg"], ["players", "text-color", "--text"], ["players", "text-halo-color", "--bg"]];
 const paint = () => {
   for (const [layer, key, name] of COLORS) map.setPaintProperty(layer, key, css(name));
+  for (const [layer, key] of [["zones", "fill-color"], ["zone-edges", "line-color"], ["zone-names", "text-color"]]) map.setPaintProperty(layer, key, ZONE_COLOR());
   for (const g of Object.keys(roads)) for (const [name, color] of Object.entries(ROAD_COLORS)) if (map.getLayer(`${g}-${name}`)) map.setPaintProperty(`${g}-${name}`, name === "areas" ? "fill-color" : "line-color", css(color));
 };
 
@@ -117,8 +119,19 @@ async function drawCities() {
   if (!ready || now !== game) return;
   map.getSource("cities").setData(points(list.map(([name, x, z]) => { const p = GAMES[now].place(x, z); return point(p.lon, p.lat, { name }); })));
 }
+function drawZones() {
+  const { place } = GAMES[game];
+  map.getSource("zones").setData(points(servers.filter((s) => !chosen || s.id === chosen).flatMap((s) => (s.zones ?? []).map((z) => {
+    const ring = Array.from({ length: 49 }, (_, i) => {
+      const a = ((i % 48) / 24) * Math.PI, at = place(z.x + z.r * Math.sin(a), z.z + z.r * Math.cos(a));
+      return [at.lon, at.lat];
+    });
+    return { type: "Feature", geometry: { type: "Polygon", coordinates: [ring] }, properties: { name: z.name, ghost: z.ghost } };
+  }))));
+}
 function drawPlayers() {
   if (!ready) return;
+  drawZones();
   const { place } = GAMES[game];
   map.getSource("players").setData(points(servers.filter((s) => !chosen || s.id === chosen).flatMap((s) => s.players.map((p) => {
     const at = place(p.x, p.z);
@@ -208,8 +221,12 @@ function addLayers() {
   map.addImage("truck", arrow(), { pixelRatio: 2 });
   map.addSource("cities", { type: "geojson", data: points([]) });
   map.addSource("players", { type: "geojson", data: points([]) });
+  map.addSource("zones", { type: "geojson", data: points([]) });
   map.addLayer({ id: "city-dots", type: "circle", source: "cities", paint: { "circle-radius": 2.5 } });
   map.addLayer({ id: "cities", type: "symbol", source: "cities", layout: { "text-field": ["get", "name"], "text-size": 12, "text-anchor": "top", "text-offset": [0, 0.4] }, paint: { "text-halo-width": 1.5 } });
+  map.addLayer({ id: "zones", type: "fill", source: "zones", paint: { "fill-opacity": 0.18 } }, "city-dots");
+  map.addLayer({ id: "zone-edges", type: "line", source: "zones", paint: { "line-width": 1.8 } }, "city-dots");
+  map.addLayer({ id: "zone-names", type: "symbol", source: "zones", minzoom: 7, layout: { "text-field": ["get", "name"], "text-size": 12 }, paint: { "text-halo-width": 1.5 } });
   map.addLayer({
     id: "players", type: "symbol", source: "players",
     layout: {

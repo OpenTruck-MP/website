@@ -41,6 +41,16 @@ test("broken players are dropped and names are cleaned", () => {
   const { players } = map.list("ats")[0];
   expect(players.map((p) => p.name)).toEqual(["ab" + "c".repeat(30)]);
 });
+test("zones are kept, broken ones and older servers don't matter", () => {
+  const { map } = setup();
+  const zone = { name: "depot", x: -106203, z: -61456, r: 150, ghost: true };
+  const bad = [null, 5, { ...zone, name: "<b>" }, { ...zone, name: "a".repeat(25) }, { ...zone, r: 5 }, { ...zone, r: 1e6 }, { ...zone, x: "1" }];
+  expect(map.take(token(1), "a", body({ zones: [...bad, { ...zone, message: "secret" }, { ...zone, name: "yard", ghost: 1 }] }))).toBe(200);
+  expect(map.list("ats")[0].zones).toEqual([zone, { ...zone, name: "yard", ghost: false }]);
+  expect(map.take(token(2), "a", body({ zones: Array(300).fill(zone) }))).toBe(200);
+  expect(map.list("ats").map((s) => s.zones.length).sort()).toEqual([2, 200]);
+  for (const [i, zones] of [undefined, null, "x", {}].entries()) expect(map.take(token(3 + i), "b", body({ zones }))).toBe(200);
+});
 test("limits: too often, too many from one address", () => {
   const { map, clock } = setup();
   map.take(token(1), "a", body());
