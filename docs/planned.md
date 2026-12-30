@@ -88,9 +88,6 @@ chat commands.
 
 ## For server owners
 
-### Plugin settings *
-A file per plugin that you can edit, so you don't have to change code and lose it in an update.
-
 ### Time *
 `ot.time.get` * and `ot.time.set` * for plugins.
 

@@ -152,6 +152,7 @@ These are in the `layouts` folder next to the server:
 | `_jobs.txt` | Jobs you posted with `job post` |
 | `_autosave.props` | Props that come back after a restart |
 | `_money.sqlite` | Every player's money, once a plugin or you gave somebody some. Back it up while the server is off |
+| `plugin_settings` | Your [settings](/docs/bundled-plugins#change-how-one-works) for each plugin. They count after `plugin reload <id>` |
 | `plugin_data` | What plugins [saved](/docs/storage), a file for each plugin. Back it up while the server is off |
 
 Back up that folder and you have your whole server, apart from the plugins. Edit the files only while the server is off, except the two

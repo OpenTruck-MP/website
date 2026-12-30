@@ -22,25 +22,28 @@ These come with the server, in its `plugins` folder. They're also the best examp
 
 ## Turn one on or off
 
-Open the plugin's `plugin.toml`, set `enabled`, then run `plugin reload <id>`:
+Every plugin has a file in `layouts/plugin_settings` next to your server, like `storm.toml`. The server makes it the first
+time it sees the plugin. Take the `#` away in front of `enabled`, then run `plugin reload storm`:
 
 ```toml
 enabled = false
 ```
 
-You can also delete the folder.
+For one that starts off, write `enabled = true`. An update of the server doesn't touch these files.
 
 ## Change how one works
 
-The settings are at the top of its `server/main.luau`. In `job_board`:
+Its settings are in the same file, with a `#` in front of each. For `job_board`, five jobs instead of three:
 
-```luau server/main.luau
-local SLOTS = 3
-local ROTATE_MINUTES = 20
+```toml layouts/plugin_settings/job_board.toml
+# How many jobs are on offer at once
+slots = 5
 ```
 
-Edit, save, `plugin reload job_board`. An update of the server zip would overwrite your change, so keep a copy. Proper
-[config files](/docs/planned#plugin-settings) are planned.
+Save it and run `plugin reload job_board`. Settings you leave alone keep the plugin's own value, also when an update changes
+it. If the file has a mistake, the plugin doesn't start and the log says which line it is.
+
+`settings.toml` in the plugin's own folder has the full list. Don't edit that one, an update overwrites it.
 
 ## Place objects with prop_editor
 
