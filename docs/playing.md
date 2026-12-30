@@ -77,6 +77,17 @@ While `upload_logs` is on, the mod sends its log to the opentruck site, at most 
 name, PC name and player key are taken out first. It's on by default during testing, and you can turn it off in
 F2, Settings.
 
+You're also on the [live map](/map) while you play, and the site counts players and finished jobs. **Live map and stats** in F2,
+Settings has three choices:
+
+| Choice | What it does |
+|---|---|
+| On | Shows your name and truck on the map and counts you. This is the default |
+| Minimal | Only counts you and your finished jobs |
+| Off | Sends nothing |
+
+The [privacy page](/privacy) has the details.
+
 ## Your player key
 
 Servers know you by a key the mod made on your PC, and your roles belong to it. To keep it on another PC, press
@@ -97,6 +108,7 @@ Everything is in `%LOCALAPPDATA%\opentruck\config.ini`. The ones you may want to
 | `name` | The name above your truck |
 | `autoconnect` | `1` joins as soon as your profile loads |
 | `upload_logs` | `0` stops the log uploads |
+| `public_map` | `on`, `minimal` or `off`, see [What it sends](#what-it-sends) |
 
 ## Remove it
 

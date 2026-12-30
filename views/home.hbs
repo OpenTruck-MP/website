@@ -44,7 +44,7 @@
       </div>
     </section>
     {{/if}}
-    {{#if road.servers}}
+    {{#if road.show}}
     <section class="box">
       <h2>On the road</h2>
       <div>
@@ -52,9 +52,11 @@
           <tbody>
             <tr><td>Players right now</td><td>{{road.players}}</td></tr>
             <tr><td>Servers</td><td>{{road.servers}}</td></tr>
+            <tr><td>Jobs completed</td><td>{{road.jobs}}</td></tr>
+            <tr><td>Miles on those jobs</td><td>{{road.miles}}</td></tr>
           </tbody>
         </table>
-        <p><a href="/map">See them on the map</a></p>
+        <p><a href="/map">See the live map</a></p>
       </div>
     </section>
     {{/if}}

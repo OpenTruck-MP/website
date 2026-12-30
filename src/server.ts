@@ -14,6 +14,7 @@ import { Models } from "./models.ts";
 import { Names } from "./names.ts";
 import { Posts } from "./posts.ts";
 import { Seo } from "./seo.ts";
+import { MAX_STATS_BODY, Stats } from "./stats.ts";
 import { Team } from "./team.ts";
 import { counts, faq, progress, PROGRESS_UPDATED, worksNow } from "./content.ts";
 import { columns, COMPETITORS_CHECKED, matrix, ours, projects } from "./competitors.ts";
@@ -24,6 +25,7 @@ const models = await new Models(join(SITE_DIR, "data", "models.tsv"), config.mod
 const names = await new Names(join(SITE_DIR, "data", "names.tsv")).load();
 const team = await new Team(join(SITE_DIR, "team.json"), config.dev).load();
 const livemap = new LiveMap(config.mapServersFile);
+const stats = new Stats(config.statsFile);
 const seo = new Seo(config);
 const app = express();
 
@@ -46,7 +48,7 @@ app.use((req, res, next) => {
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
   });
   if (req.path !== "/health")
-    res.on("finish", () => (req.path === "/api/map" && res.statusCode < 400) || console.log(`${new Date().toISOString()} ${req.ip} ${req.method} ${req.originalUrl} ${res.statusCode}`));
+    res.on("finish", () => ((req.path === "/api/map" || req.path === "/api/stats") && res.statusCode < 400) || console.log(`${new Date().toISOString()} ${req.ip} ${req.method} ${req.originalUrl} ${res.statusCode}`));
   next();
 });
 
@@ -83,7 +85,7 @@ app.get("/", async (_req, res) => {
     description: "opentruck is an open-source multiplayer mod for American Truck Simulator. You run the server and script it in Luau. Shared AI traffic is being tested.",
     path: "/",
     ld: seo.home(),
-  }, { road: livemap.totals(), latest: all[0], earlier: all.slice(1, 6), faq, counts, progressUpdated: PROGRESS_UPDATED, worksNow: worksNow.slice(0, 8) });
+  }, { road: onTheRoad(), latest: all[0], earlier: all.slice(1, 6), faq, counts, progressUpdated: PROGRESS_UPDATED, worksNow: worksNow.slice(0, 8) });
 });
 
 app.get("/progress", (_req, res) => {
@@ -134,7 +136,18 @@ app.post("/api/map", express.text({ type: () => true, limit: MAX_BODY }), (req, 
   res.sendStatus(livemap.take(req.get("X-OT-Token"), req.ip ?? "", typeof req.body === "string" ? req.body : ""));
 });
 const onMapError: ErrorRequestHandler = (err, _req, res, next) => (err.status >= 400 && err.status < 500 ? res.sendStatus(err.status) : next(err));
-app.use("/api/map", onMapError);
+app.post("/api/stats", express.text({ type: () => true, limit: MAX_STATS_BODY }), (req, res) => {
+  res.sendStatus(stats.take(req.ip ?? "", typeof req.body === "string" ? req.body : ""));
+});
+app.use(["/api/map", "/api/stats"], onMapError);
+
+// The servers count everyone, the games themselves reach us from servers that aren't on the map. Added up, most people would be in
+// there twice, so it's the bigger one.
+const onTheRoad = () => {
+  const map = livemap.totals(), sent = stats.totals(), n = (v: number) => v.toLocaleString("en-US");
+  const players = Math.max(map.players, sent.players);
+  return { show: players > 0 || sent.jobs > 0, players: n(players), jobs: n(sent.jobs), miles: n(Math.round(sent.km * 0.621371)), servers: n(map.servers) };
+};
 
 app.get("/downloads", (_req, res, next) => {
   if (!config.clientUrl) return next();

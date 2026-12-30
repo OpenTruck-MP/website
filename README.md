@@ -52,6 +52,10 @@ A server's ID is in this site's log when it first shows up. Put it in `map-serve
 
 To try it, start a game server with `--public-map http://localhost:3680/api/map`. `bun run map-cities` updates the city names on it.
 
+## Player count and jobs
+
+The mod sends `POST /api/stats` once a minute while someone is on a server, and when they finish a job. The front page shows the totals. Finished jobs are in `stats.sqlite` (`STATS_FILE`), so back that up.
+
 ## Write a post
 
 Add `posts/<slug>.md` with a `title`, `description`, `date` and `tags` at the top, like the ones already there. `draft: true` hides it. The file name is the address, so don't rename a post once it's up.

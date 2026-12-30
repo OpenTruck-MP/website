@@ -39,10 +39,24 @@
   <p><strong>You're on <a href="/map">opentruck.xyz/map</a> by default</strong> while you play on a server that shows its players
     there. Anyone can see your player name, where you are, which way and how fast you drive, whether you have a trailer, and which
     server you're on. It updates every five seconds.</p>
-  <p>To hide, press <kbd>F2</kbd>, open <b>Settings</b> and switch off <b>Show me on the public map</b>. You then only count as one more
-    player on that server. Please leave it on if you're okay with it! It's how we know if people like opentruck.</p>
+  <p>To hide, press <kbd>F2</kbd>, open <b>Settings</b> and pick <b>Minimal</b> or <b>Off</b> under <b>Live map and stats</b>. The server
+    still counts you as one more player, without your name.</p>
   <p>Servers send this themselves, the ones with a password or an allowlist too, and an owner can hide the
     names and positions or turn it off for the whole server. They don't send your IP address, player key or chat. The site only has the latest position and forgets it within about a minute.</p>
+
+  <h2 id="stats">Player count and jobs</h2>
+  <p>While you're on a server, the mod also tells opentruck.xyz once a minute that somebody is playing, and when you finish a job.
+    That's where the numbers on the front page come from. It sends:</p>
+  <ul>
+    <li>a random number that's new each time you start the game</li>
+    <li>which game it is, ATS or ETS2</li>
+    <li>how far a finished job was</li>
+  </ul>
+  <p>It doesn't send your name, your key, where you are or which server you're on. This site keeps the number of jobs and the distance
+    for each month. The rest, with your IP address so nobody can send thousands of fake players, is only in memory and gone within
+    about an hour.</p>
+  <p><b>Minimal</b> still sends this, <b>Off</b> sends nothing. Please keep it on Minimal at least if you're okay with it! It's how we know
+    if people like opentruck.</p>
 
   <h2 id="account">Site account</h2>
   <p>You can make an account on client.opentruck.xyz by signing in with Steam or Discord. It's optional. The site keeps:</p>
