@@ -49,6 +49,24 @@ Press `Y` to type, `Enter` to send and `Esc` to close it.
 | `/report <player> <what they did>` | Tells the people who run the server |
 | `/help` | Every command, including the ones this server added |
 
+### Groups
+
+Driving with friends? Make a group, and you get a chat that only you can read.
+
+| Command | What it does |
+|---|---|
+| `/group invite <player>` | Asks someone into your group. If you don't have one, this starts it |
+| `/group join` | Accepts the newest invite. They last two minutes |
+| `/g <text>` | Writes to your group |
+| `/group` | Who's in it |
+| `/group kick <player>` | Takes someone out, only for the leader |
+| `/group leave` | Leaves |
+
+If your game crashes, your place is kept for ten minutes. A group ends when only one player is left. The people who run the server
+can read group chat and private messages.
+
+### How fast you can write
+
 You can send five lines in a row. After that it's one every 1.5 seconds.
 
 ## When a server wants to run plugins

@@ -52,6 +52,7 @@ are lower case letters, digits, `_`, `-` and dots.
 | `p.paused` | Their game is paused |
 | `p.ghost` | They're a ghost because [a plugin](/docs/world#ghosts) said so, they're in a [ghost zone](/docs/world#ghost-zones), or they're a guest |
 | `p.guest` | They're new here, see [`--guest-hours`](/docs/server-options#option-guest-hours) |
+| `p.group` | The number of their [group](/docs/playing#groups), 0 if they have none. Everyone in a group has the same one, until the server restarts |
 | `p.hoursDriven` | How many hours they've driven on this server, all visits together. Standing still doesn't count |
 | `p.hoursOnline` | How many hours they were on this server |
 | `p.traffic` | `"local"` if they have their own AI cars, `"off"` if not |

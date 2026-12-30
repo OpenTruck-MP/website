@@ -37,7 +37,7 @@ the internet.
 | Request | Right | What you get or send |
 |---|---|---|
 | `GET server` | `read` | Name, game, how many are on, time of day and whether it rains |
-| `GET players` | `read` | Everyone who's on: id, name, player key, role, position, speed in m/s, truck, trailer and cargo |
+| `GET players` | `read` | Everyone who's on: id, name, player key, role, position, speed in m/s, truck, trailer, cargo and `group` (`0` = none) |
 | `GET jobs` | `read` | The [server jobs](/docs/jobs) |
 | `GET events` | `read` or `chat` | What happened, see [below](#events) |
 | `POST say` | `chat` | `text`, and `name` if somebody says it. Players see `Bob: hello` |
@@ -64,7 +64,7 @@ only get `last`.
 | `chat` | `id`, `name`, `text` |
 | `say` | `text`, a message from the server |
 
-Every event has `seq`, its number, and `time`, in seconds since 1970. Private messages are never in here. The server keeps the
+Every event has `seq`, its number, and `time`, in seconds since 1970. Private messages and group chat are never in here. The server keeps the
 newest 500, and starts at 1 again after a restart. If your number is higher than that, you get all of them.
 
 This one sends joins and chat to a Discord channel. It needs Node 18 or newer (or Bun), and a webhook from your channel's settings:
