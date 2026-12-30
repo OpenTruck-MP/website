@@ -163,6 +163,16 @@ app.get("/downloads", (_req, res, next) => {
   });
 });
 
+const SPEED_SAMPLE = highlight(`local ot = require("@opentruck")
+
+ot.every(30, function()
+    for _, p in ot.players() do
+        if p.speed * 3.6 > 110 then
+            p:send(\`Slow down, {p.name}!\`)
+        end
+    end
+end)`);
+
 app.get("/why", (_req, res) => {
   page(res, "why", {
     title: "Why opentruck? Your own ATS multiplayer server, your rules",
@@ -170,7 +180,7 @@ app.get("/why", (_req, res) => {
     path: "/why",
     nav: "why",
     ld: seo.page("Why opentruck", "/why", "WebPage", { dateModified: PROGRESS_UPDATED }),
-  });
+  }, { sample: SPEED_SAMPLE });
 });
 
 app.get("/competitors", (_req, res) => {
