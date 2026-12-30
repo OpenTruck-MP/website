@@ -2,7 +2,7 @@
 // Keep them true: "works" means seen working in the game (docs/README status table). `checked` (the date of that test)
 // isn't shown; it only orders the home page list.
 
-export const PROGRESS_UPDATED = "2026-12-25";
+export const PROGRESS_UPDATED = "2026-12-29";
 
 export type State = "works" | "testing" | "planned";
 export interface Row { feature: string; state: State; note: string; checked?: string }
