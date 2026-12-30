@@ -78,6 +78,7 @@ show a message to whoever drives in or out.
 | `zone add <name> <radius> <id>` | Makes one around that player. The radius is in metres |
 | `zone add <name> <radius> <x> <z>` | Makes one at a position |
 | `zone ghost <name> on\|off` | Players in it are ghosts |
+| `zone map <name> on\|off` | Shows it on the [public map](/map) |
 | `zone enter <name> <text>` | What they read when they drive in. Without a text they read nothing |
 | `zone leave <name> <text>` | The same for driving out |
 | `zone remove <name>` | Removes it |
@@ -94,10 +95,13 @@ You can also write them into `_zones.txt` in the `layouts` folder, one per line.
 after you change it:
 
 ```
-# name x z radius, then ghost and the texts if you want them
-depot -106203 -61456 150 ghost | Slow down, busy depot | Drive safe
+# name x z radius, then ghost, map and the texts if you want them
+depot -106203 -61456 150 ghost map | Slow down, busy depot | Drive safe
 port -114772 -8411 300 | Welcome to the port
 ```
+
+New zones aren't on the public map, unless you turn on [`--zones-on-map`](/docs/server-options#option-zones-on-map). The map
+shows a zone's name, circle and whether it's a ghost zone, but not the texts.
 
 Zones can't limit speed yet. Players don't need a new version of the mod for any of this.
 

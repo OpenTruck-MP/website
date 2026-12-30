@@ -74,6 +74,11 @@ allowlist are on it too. `minimal` only shows your server and how many players a
 whole server. Please use `minimal` over `off` if you can, it's how we see if people like opentruck. Players can hide themselves in their own settings. A server on
 `127.0.0.1` is only shown if you add `--public-map on`.
 
+### `--zones-on-map on|off`
+
+With `on`, [zones](/docs/admin#zones) you make from now on are shown on the public map too. Default `off`. `zone map <name> on` and
+`off` change one zone, whatever this is set to. With `--public-map minimal` or `off` no zone is shown.
+
 ### `--hz <n>`
 How often each player's game sends its position, 1 to 60 times a second. Default 20. Higher is smoother and uses more
 bandwidth.
