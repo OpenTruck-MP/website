@@ -76,7 +76,7 @@ chat commands.
 
 ## Later
 
-- Votes, and badges on name tags.
+- Badges on name tags.
 - The game's road events, the same for everyone.
 - Voice chat.
 - A TypeScript template that compiles to Luau.

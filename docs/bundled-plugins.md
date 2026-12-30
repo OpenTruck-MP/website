@@ -17,6 +17,7 @@ These come with the server, in its `plugins` folder. They're also the best examp
 | `camera_lock` | `/cam` locks or limits your own camera | yes |
 | `break_reminder` | Warns you when you're tired or a break is due. `/rest` resets both | yes |
 | `ghost_alert` | Tells you when others can drive through you | yes |
+| `votes` | Players vote with `/vote`, `/yes` and `/no`: kick someone, rain or no rain, day or night | no |
 | `ghost_on_pause` | Ghosts paused players and anyone who just joined | no |
 | `traffic_auto` | The `--traffic auto` rule, written as a plugin | no |
 
@@ -42,6 +43,20 @@ slots = 5
 
 Save it and run `plugin reload job_board`. Settings you leave alone keep the plugin's own value, also when an update changes
 it. If the file has a mistake, the plugin doesn't start and the log says which line it is.
+
+## Let players vote
+
+The `votes` plugin is off at first, because players can kick each other with it. To turn it on and only allow votes about the
+weather and the time:
+
+```toml layouts/plugin_settings/votes.toml
+enabled = true
+topics = ["rain", "clear", "day", "night"]
+```
+
+Run `plugin reload votes`, and players can type `/vote rain`. It passes when more than 60% of the votes are yes and at least three
+players said yes. On a small server, set `min_yes` lower. Everyone has one vote, [guests](/docs/server-options#option-guest-hours)
+have none, and players with a role can't be voted out.
 
 ## Let a plugin use the web
 
