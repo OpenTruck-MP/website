@@ -90,6 +90,12 @@ upload. `--traffic shared`, plugins and files sent to players come on top.
 Players need very little. On a full server of 32 at the default rate, each one downloads about 0.9 Mbit/s and uploads
 less than 0.1.
 
+### `--slow-parked on|off`
+
+With `on`, the default, a truck that has stood still for 10 seconds is passed on to the others about every 2 seconds. When it
+moves, steers or switches a light, they get everything again right away. The upload figures above don't count this, so
+a server with parked trucks needs less.
+
 ## Time and weather
 
 ### `--time <HH:MM>`
