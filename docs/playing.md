@@ -92,7 +92,8 @@ lists every permission.
 ## What it sends
 
 While `upload_logs` is on, the mod sends its log to the opentruck site, at most every five minutes. Your Windows user
-name, PC name and player key are taken out first. It's on by default during testing, and you can turn it off in
+name and PC name are taken out first. Your player name, your player key's ID, chat you could see and some positions on the map
+are in it. The [privacy page](/privacy) has the whole list. It's on by default during testing, and you can turn it off in
 F2, Settings.
 
 You're also on the [live map](/map) while you play, and the site counts players and finished jobs. **Live map and stats** in F2,
