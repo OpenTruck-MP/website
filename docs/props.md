@@ -59,6 +59,39 @@ All of them, players' props too. `owner` is the plugin it belongs to. After a re
 
 A server holds 256 props, and a player's game shows 64 at a time.
 
+### `ot.props.allowed(model)`
+Whether players may place that model on this server, see [the model list](/docs/admin#models-players-can-place). Your own
+props aren't checked, so use this when a player picks the model.
+
+## Props from players
+
+Players the host [allows](/docs/server-options) can place props without a plugin. Yours can have a say in it.
+
+### `ot.onPropPlace(handler)`
+A player places a prop, or moves one of theirs. You get the player and the prop, with `model`, `x`, `y`, `z`, `heading`,
+`light` and `solid`. `id` is there when they move one, and `attachedTo` and `part` when it's on a truck.
+
+| Return | What happens |
+|---|---|
+| Nothing | It's placed |
+| `false` | It isn't |
+| Text | It isn't, and the player reads the text in chat |
+| A table | It's placed with these fields changed, the same ones as in `ot.props.update` |
+
+```luau
+local ot = require("@opentruck")
+
+ot.onPropPlace(function(p, prop)
+    if p.speed > 5 then
+        return "Stop your truck first."
+    end
+    return { solid = false }
+end)
+```
+
+If your handler has an error, the prop isn't placed. Props from plugins and layouts don't come through here, and that includes
+the ones from `prop_editor`.
+
 ## On a truck
 
 Give `attach` to make a prop ride along. Offsets are in metres from the middle of the part.

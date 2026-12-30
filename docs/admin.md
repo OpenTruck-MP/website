@@ -138,6 +138,21 @@ tell you the names.
 To run several servers with one list, put it on a website and let `tools/linux/roles_sync.sh` fetch it into
 `_roles_synced.txt`, from cron for example. Roles you set on the server itself win over that list.
 
+## Models players can place
+
+Players who can place props can use any model in the game. To keep it to a few, make `_prop_models.txt` in the `layouts`
+folder, with one model per line:
+
+```
+# barriers
+/model/barrier/road/*
+```
+
+A `*` at the end allows everything that starts like that. The paths are in the [model list](/docs/models). The server
+reads the file again a few seconds after you change it. To allow every model again, make it one line with `/*`.
+
+It counts for `prop_editor` too. Props that are already there stay, and other plugins and layouts can use any model.
+
 ## Files
 
 These are in the `layouts` folder next to the server:
@@ -151,9 +166,10 @@ These are in the `layouts` folder next to the server:
 | `_allowlist.txt` | Who can join with `--allowlist on`. It's read again when it changes |
 | `_jobs.txt` | Jobs you posted with `job post` |
 | `_autosave.props` | Props that come back after a restart |
+| `_prop_models.txt` | Optional. The [models players can place](#models-players-can-place). It's read again when it changes |
 | `_money.sqlite` | Every player's money, once a plugin or you gave somebody some. Back it up while the server is off |
 | `plugin_settings` | Your [settings](/docs/bundled-plugins#change-how-one-works) for each plugin. They count after `plugin reload <id>` |
 | `plugin_data` | What plugins [saved](/docs/storage), a file for each plugin. Back it up while the server is off |
 
-Back up that folder and you have your whole server, apart from the plugins. Edit the files only while the server is off, except the two
+Back up that folder and you have your whole server, apart from the plugins. Edit the files only while the server is off, except the three
 that are read again.
