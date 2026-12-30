@@ -88,9 +88,6 @@ chat commands.
 
 ## For server owners
 
-### Time *
-`ot.time.get` * and `ot.time.set` * for plugins.
-
 ### Plugins calling each other *
 So a shop, fines and jobs can all use the same economy plugin.
 

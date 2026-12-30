@@ -178,6 +178,22 @@ After your file has run.
 ### `ot.onUnload(handler)`
 Before the plugin is unloaded or reloaded, and when the server stops. It doesn't run if the plugin was stopped for errors.
 
+### `ot.onShutdown(handler)`
+The server is stopping, and everyone is still online. `ot.onUnload` comes after it. Neither of them runs if the server
+crashes or gets killed, so don't wait until then to save something important.
+
+```luau
+local ot = require("@opentruck")
+
+ot.onShutdown(function()
+    ot.say("The server is restarting, see you in a minute!")
+end)
+```
+
+### `ot.onPluginShutdown(handler)`
+A plugin is about to unload or reload. You get `self` and `id`: `self` is `true` if it's your own plugin, and `id` is the
+one that goes. A plugin that's stopped for errors doesn't hear about itself.
+
 ### `ot.onTick(handler)`
 Ten times a second, with the seconds since the last one. A timer is usually enough.
 

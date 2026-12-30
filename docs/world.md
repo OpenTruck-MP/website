@@ -1,7 +1,7 @@
 ---
-title: Weather, traffic and ghosts
-nav: Weather, traffic, ghosts
-description: Change the weather for everyone, decide who gets AI traffic, and decide who can be driven through.
+title: Weather, time, traffic and ghosts
+nav: Weather, time, traffic, ghosts
+description: Change the weather and the time for everyone, decide who gets AI traffic, and decide who can be driven through.
 ---
 
 ## Weather
@@ -30,8 +30,30 @@ end)
 
 ## Time
 
-### `ot.time.set(time)` *
-Plugins can't change the clock yet. An admin can, with the [`time` command](/docs/admin#world).
+Everyone on the server has the same time of day.
+
+### `ot.time.get()`
+`{ hour, minute, seconds, rate }`. `seconds` counts from midnight, and `rate` is how many game seconds go by in a real one.
+It's `nil` until somebody set the time or the first player joined.
+
+### `ot.time.set(hour, minute)`
+Changes it for everyone now. `ot.time.set(6, 30)` is half past six in the morning.
+
+### `ot.time.setRate(rate)`
+How fast time goes, until the server restarts. 20 is the game's own speed on open roads, and 100 is the most.
+
+```luau
+local ot = require("@opentruck")
+
+-- short nights: from 22:00 to 5:00 time goes five times as fast
+ot.every(5, function()
+    local now = ot.time.get()
+    if now then
+        local night = now.hour >= 22 or now.hour < 5
+        ot.time.setRate(if night then 100 else 20)
+    end
+end)
+```
 
 ## Taking over
 
