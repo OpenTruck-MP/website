@@ -1,7 +1,7 @@
 ---
 title: What's planned
 nav: What's planned
-description: opentruck features that are designed but not built yet. Web requests, zone effects, jobs for one player and more.
+description: opentruck features that are designed but not built yet. Zone effects, player actions, jobs for one player and more.
 ---
 
 Nothing on this page works yet. It's here so you know what's coming, and so you can say if a design is wrong before I
@@ -55,27 +55,13 @@ end)
 ### Job events *
 `ot.onJobStart` *, `ot.onJobDeliver` * and `ot.onJobCancel` *. Company rankings and shared pay need these.
 
-## Web requests *
+## Web requests for client plugins *
 
-For Discord messages and company trackers. Off unless you turn it on.
+Server plugins [can use the web](/docs/server-api#web-requests) already. In the client part, every player decides.
 
-```toml plugin.toml
-http = true
-allowed_hosts = ["discord.com", "*.example.com"]
-```
-
-```luau planned
-ot.http.post("https://discord.com/api/webhooks/...", {
-    json = { content = "The convoy starts in 10 minutes!" },
-})
-```
-
-- **The host decides for the server side.** Asking in `plugin.toml` isn't enough. The host turns it on per plugin.
-- **The player decides for the client side.** They see the sites when they join, and that those sites will see their IP.
-- **Only sites on the list work.** `"*"` allows any site, and the console will nag you about it until you list the real
-  ones.
+- They see the sites when they join, and that those sites will see their IP.
 - **`http_required = true`** * means a player who says no can't join. Without it they can still play.
-- **Home networks are off limits.** A client plugin can never reach the player's router or other PCs.
+- A client plugin can never reach the player's router or other PCs at home.
 
 ## Mail *
 

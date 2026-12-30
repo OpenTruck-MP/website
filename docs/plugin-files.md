@@ -37,7 +37,8 @@ permissions = ["ui", "net"]
 | `main` | Another file to start from |
 | `enabled` | `false` skips the plugin, unless the server owner turns it on |
 | `permissions` | What the client side may use |
-| `allowed_hosts` * | Websites it may reach |
+| `http` | `true` asks the server owner for [web requests](/docs/server-api#web-requests) |
+| `allowed_hosts` | Websites it may reach, like `["discord.com", "*.example.com"]` |
 | `http_required` * | Players have to allow web access to join |
 
 Text, numbers, true/false and lists work. A line it can't read is an error, so a typo won't be skipped without telling
@@ -116,4 +117,4 @@ stay.
 
 ## What you can't do yet
 
-- **Reach the internet.** [Web requests](/docs/planned#web-requests) are planned, and off unless the host allows them.
+- **Reach the internet on its own.** [Web requests](/docs/server-api#web-requests) are off until the host allows them.

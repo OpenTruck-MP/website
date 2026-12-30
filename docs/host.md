@@ -26,6 +26,7 @@ bash tools/linux/server.sh build
 ```
 
 You need `g++`, `cmake`, `curl` and `python3`. The script downloads the other libraries by itself.
+For plugins that [use the web](/docs/bundled-plugins#let-a-plugin-use-the-web), install `libcurl4-openssl-dev` before you build.
 
 The example plugins are in the [plugins repo](https://github.com/OpenTruck-MP/plugins). Copy the ones you want into
 `build/server/plugins`.

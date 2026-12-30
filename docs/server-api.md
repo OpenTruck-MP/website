@@ -258,6 +258,75 @@ Whether that plugin is loaded. Plugins load in alphabetical order, so in `ot.onL
 You can pass text, numbers, true/false, players and tables of those, up to 256 KB. The other plugin gets a copy, so changing it
 doesn't change yours.
 
+## Web requests
+
+For Discord messages, company trackers and the like. Ask for it in `plugin.toml` and list the sites:
+
+```toml plugin.toml
+http = true
+allowed_hosts = ["discord.com", "*.example.com"]
+```
+
+It stays off until the server owner [turns it on](/docs/bundled-plugins#let-a-plugin-use-the-web). Only `https://` works.
+`*.example.com` is every site under it, but not `example.com` itself. `"*"` allows any site, and the server's log keeps
+warning about that, so list the real ones.
+
+### `ot.http.post(url, options, done)`
+Sends something. `done` is optional. Without it, a failure only goes to the log.
+
+```luau
+local ot = require("@opentruck")
+
+local WEBHOOK: string = ot.settings.webhook
+
+ot.onPlayerJoin(function(p)
+    ot.http.post(WEBHOOK, {
+        json = { content = `{p.name} is on the road`, allowed_mentions = { parse = {} } },
+    })
+end)
+```
+
+Anyone with a webhook address can post there, so keep it in your [settings](/docs/plugin-files#settings) and out of your code.
+The empty `parse` stops a player named `@everyone` from pinging your whole Discord.
+
+| Option | What it is |
+|---|---|
+| `json` | A table to send as JSON |
+| `body` | Text to send instead |
+| `headers` | Like `{ Authorization = "..." }` |
+| `timeout` | 1 to 30 seconds. Default 10 |
+
+### `ot.http.get(url, done, options)`
+Asks for something. `done` gets the reply, or `nil` and why there is none. A page that doesn't exist is a reply too, so check `ok`.
+
+```luau
+local ot = require("@opentruck")
+
+ot.onCommand("record", function(p)
+    local sent, why = ot.http.get("https://api.example.com/record", function(reply, err)
+        if reply and reply.ok and reply.json then
+            p:send(`The record is {reply.json.miles} miles`)
+        else
+            p:send(`No idea: {err or reply and reply.status}`)
+        end
+    end)
+    if not sent then
+        p:send(`Can't ask: {why}`)
+    end
+end)
+```
+
+`reply` has `status`, `ok`, `body`, `json`, `headers` and `url`. `json` is there when the site says it's JSON.
+
+### `ot.http.request(method, url, options, done)`
+The same with `"PUT"`, `"PATCH"`, `"DELETE"` or `"HEAD"`.
+
+### `ot.http.enabled()`
+Whether the owner turned it on.
+
+All of them return `false` and why if the request can't be sent. A plugin gets 60 a minute, and up to 1 MB each way. The
+server doesn't wait for the answer, so nobody notices a slow site. Requests from `ot.onShutdown` still go out.
+
 ## Messages to your client side
 
 These need a [client side](/docs/client-plugins) with the `net` permission.

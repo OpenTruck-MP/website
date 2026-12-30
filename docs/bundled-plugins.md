@@ -43,6 +43,24 @@ slots = 5
 Save it and run `plugin reload job_board`. Settings you leave alone keep the plugin's own value, also when an update changes
 it. If the file has a mistake, the plugin doesn't start and the log says which line it is.
 
+## Let a plugin use the web
+
+A plugin can ask to use websites, for example to post in your Discord. It can't until you say so. The log names the sites it
+wants when it loads. To allow it, add this to its file and reload it:
+
+```toml
+http = true
+```
+
+It can only reach the sites it listed. If it needs one of yours, or something on your own network, add that:
+
+```toml
+http = true
+http_hosts = ["tracker.example.com", "192.168.1.20:8080"]
+```
+
+Be careful with a plugin that asks for `*`. That's any website, and the log keeps warning you about it.
+
 `settings.toml` in the plugin's own folder has the full list. Don't edit that one, an update overwrites it.
 
 ## Place objects with prop_editor

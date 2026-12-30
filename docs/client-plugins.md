@@ -28,7 +28,7 @@ permissions = ["ui", "net"]
 | `fatigue` | [Sleep and breaks](/docs/client-api#sleep-and-breaks) | change your sleep and mandatory break timers |
 | `storage` * | Data on the player's PC | keep a little data on your PC |
 | `nametags` * | Badges on name tags | change name tags |
-| `http` * | [Web requests](/docs/planned#web-requests) | which websites it uses, and that they see your IP |
+| `http` * | [Web requests](/docs/planned#web-requests-for-client-plugins) | which websites it uses, and that they see your IP |
 
 Ask for as little as you can. Today a player accepts all of a server's plugins or leaves.
 
