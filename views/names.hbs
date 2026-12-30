@@ -1,0 +1,44 @@
+<div class="docs docs-wide">
+  <nav class="docs-nav" aria-label="Docs">{{> docsnav}}</nav>
+  <details class="docs-menu"><summary>API: Names for jobs</summary><nav aria-label="Docs menu">{{> docsnav}}</nav></details>
+  <article class="docs-body prose">
+    {{#unless front}}<p class="models-up"><a href="/docs/names">All names</a>{{#if item}}, <a href="{{list.path}}">{{list.title}}</a>{{/if}}</p>{{/unless}}
+    <h1>{{heading}}</h1>
+    {{#if front}}
+    <p>The short names of the game's cities, companies and cargo, for <a href="/docs/admin#server-jobs"><code>job post</code></a> and
+      <a href="/docs/jobs"><code>ot.jobs.post</code></a>. Open a company to see where it is and what it sends and takes.</p>
+    {{/if}}
+    {{#unless item}}
+    <form class="models-search" action="/docs/names" method="get" role="search">
+      <label for="q">Search all names</label>
+      <input id="q" name="q" type="search" value="{{query}}" maxlength="80" placeholder="san francisco" autocomplete="off">
+      <button>Search</button>
+    </form>
+    {{/unless}}
+    {{#if front}}
+    <ul>{{#each lists}}<li><a href="{{path}}">{{title}}</a> ({{items.length}})</li>{{/each}}</ul>
+    <h2>Making a job</h2>
+    <ol>
+      <li>Pick a cargo. Its page lists the companies that send it and the ones that take it.</li>
+      <li>Pick one of each. A company's page lists the cities it's in.</li>
+      <li>Put them together: <code>job post sf_port san_francisc port_la los_angeles beverages</code></li>
+    </ol>
+    <p>A city or cargo from a DLC only works for players who own it, and the list says which ones those are. Cities, companies
+      and cargo from mods aren't here, and neither is Euro Truck Simulator 2.</p>
+    {{else if item}}
+    {{#with item}}
+    <p>Short name: <code>{{id}}</code>{{#if state}}<br>State: {{state}}{{/if}}{{#if dlc}}<br>Needs the {{dlc}} DLC{{/if}}</p>
+    {{#if companies}}<h2>Companies here</h2>{{> namestable items=companies}}{{/if}}
+    {{#if cities}}<h2>Cities</h2>{{> namestable items=cities}}{{/if}}
+    {{#if sends}}<h2>Sends</h2>{{> namestable items=sends}}{{/if}}
+    {{#if accepts}}<h2>Takes</h2>{{> namestable items=accepts}}{{/if}}
+    {{#if from}}<h2>Sent by</h2>{{> namestable items=from}}{{/if}}
+    {{#if to}}<h2>Taken by</h2>{{> namestable items=to}}{{/if}}
+    {{/with}}
+    {{else if list}}
+    {{> namestable items=list.items}}
+    {{else}}
+    {{#each found}}<h2>{{title}}</h2>{{> namestable items=items}}{{else}}<p>Nothing found. Try fewer words, or part of one.</p>{{/each}}
+    {{/if}}
+  </article>
+</div>

@@ -38,8 +38,8 @@ Puts a job in everyone's market. Returns its id, or `nil` and a reason.
 | `urgency` | 0, 1 or 2. Default 2 |
 | `income` * | Your own pay for it |
 
-Names are the game's short ones, at most 12 characters, so San Francisco is `san_francisc`. The functions below give you
-the right ones.
+Names are the game's short ones, at most 12 characters, so San Francisco is `san_francisc`. They're all in
+the [name list](/docs/names), and the functions below give them to your plugin.
 
 The job goes away when your plugin unloads. If the source company has no offers, there's nothing to replace and the job
 won't appear. The picture of the cargo can also be wrong, because it's left over from the offer it replaced.

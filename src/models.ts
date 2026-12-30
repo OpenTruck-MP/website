@@ -23,12 +23,17 @@ export interface ModelPage { models: Model[]; total: number; page: number; pages
 
 export const PER_PAGE = 100;
 
-const STATES: Record<string, string> = {
+export const STATES: Record<string, string> = {
   ar: "Arkansas", az: "Arizona", ca: "California", co: "Colorado", ia: "Iowa", id: "Idaho", il: "Illinois", ks: "Kansas", la: "Louisiana",
   mo: "Missouri", mt: "Montana", ne: "Nebraska", nm: "New Mexico", nv: "Nevada", ok: "Oklahoma", or: "Oregon", sd: "South Dakota",
   tx: "Texas", ut: "Utah", wa: "Washington", wy: "Wyoming",
 };
-const DLC: Record<string, string> = { ...STATES, arizona: "Arizona", nevada: "Nevada", oversize: "Special Transport" };
+const DLC: Record<string, string> = { ...STATES, arizona: "Arizona", nevada: "Nevada", oversize: "Special Transport",
+  heavy_cargo: "Heavy Cargo Pack", farm_machinery: "Farm Machinery", forest_harvesting: "Forest Harvesting", jcb: "JCB", bobcat: "Bobcat",
+  krone_agriculture: "Krone Agriculture", volvo_construction: "Volvo Construction", kenworth_t680: "Kenworth T680", peterbilt_579: "Peterbilt 579",
+  westernstar_49x: "Western Star 49X" };
+// "dlc_tx" -> "Texas", "" -> ""
+export const dlcName = (dlc: string): string => { const own = dlc.replace(/^dlc_/, ""); return DLC[own] ?? own.replaceAll("_", " "); };
 
 // The first match wins, so the narrow ones come first inside a section and the catch-alls sit at the end.
 const SECTIONS: [string, [string, string, RegExp][]][] = [
@@ -98,7 +103,7 @@ export class Models {
       const model: Model = {
         path, pathHtml: escapeHtml(path).replace(/([/_])(?=.)/g, "$1<wbr>"), name: name || own.replaceAll("_", " "),
         size: icon === "1" ? `${metres(w)} x ${metres(h)} x ${metres(l)} m` : "",
-        dlc: dlc ? DLC[dlc] ?? dlc.replaceAll("_", " ") : "",
+        dlc: dlcName(dlc ?? ""),
         solid: solid === "1",
         icon: pictures && icon === "1" ? `${address}.webp` : "",
         spin: pictures && icon === "1" ? `${address}.spin.webp` : "",

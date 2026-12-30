@@ -101,7 +101,7 @@ export class Seo {
     }, { "@id": this.url("/#org"), member: members });
   }
 
-  sitemap(posts: Post[], lastBlog: string, docs: DocPage[], models: string[]): string {
+  sitemap(posts: Post[], lastBlog: string, docs: DocPage[], lists: string[]): string {
     const rows: [string, string][] = [
       ["/", [lastBlog, PROGRESS_UPDATED].sort().at(-1)!],
       ["/progress", PROGRESS_UPDATED],
@@ -114,7 +114,7 @@ export class Seo {
       ["/team", PROGRESS_UPDATED],
       ["/docs", ""],
       ["/docs/all", ""],
-      ...["/docs/models", ...models].map((p): [string, string] => [p, ""]),
+      ...["/docs/models", "/docs/names", ...lists].map((p): [string, string] => [p, ""]),
       ...docs.map((d): [string, string] => [d.path, ""]),
       ...posts.map((p): [string, string] => [`/blog/${p.slug}`, p.updated ?? p.date]),
     ];
@@ -158,6 +158,7 @@ export class Seo {
       "",
       `- [Everything in the API](${this.url("/docs/all")}): every function and event, with links`,
       `- [Models](${this.url("/docs/models")}): paths, sizes and pictures of the game's models, for props`,
+      `- [Names for jobs](${this.url("/docs/names")}): short names of the game's cities, companies and cargo`,
       ...docs.map((d) => `- [${d.title}](${this.url(d.path)}): ${d.description}`),
       "",
       "## Dev log posts",

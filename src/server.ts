@@ -10,6 +10,7 @@ import { helpers } from "./helpers.ts";
 import { Docs } from "./docs.ts";
 import { highlight } from "./highlight.ts";
 import { Models } from "./models.ts";
+import { Names } from "./names.ts";
 import { Posts } from "./posts.ts";
 import { Seo } from "./seo.ts";
 import { Team } from "./team.ts";
@@ -19,6 +20,7 @@ import { columns, COMPETITORS_CHECKED, matrix, ours, projects } from "./competit
 const posts = await new Posts(config.postsDir, config.dev).load();
 const docs = await new Docs(join(SITE_DIR, "docs"), config.dev).load();
 const models = await new Models(join(SITE_DIR, "data", "models.tsv"), config.modelIconsDir).load();
+const names = await new Names(join(SITE_DIR, "data", "names.tsv")).load();
 const team = await new Team(join(SITE_DIR, "team.json"), config.dev).load();
 const seo = new Seo(config);
 const app = express();
@@ -203,6 +205,31 @@ app.get("/docs/models{/:group}", async (req, res, next) => {
   });
 });
 
+// /docs/names: the three lists, or what ?q= finds. /docs/names/<list>, and /docs/names/<list>/<short name> for one of them.
+app.get("/docs/names{/:kind}{/:id}", async (req, res, next) => {
+  const { groups } = await docs.all();
+  const list = req.params.kind ? names.list(req.params.kind) : undefined;
+  const item = list && req.params.id ? names.item(list.kind, req.params.id) : undefined;
+  if ((req.params.kind && !list) || (req.params.id && !item)) return next();
+  const query = !list && typeof req.query.q === "string" ? req.query.q.trim().slice(0, 80) : "";
+  const front = !list && !query;
+  const path = item?.path ?? list?.path ?? "/docs/names";
+  const heading = item?.name ?? list?.title ?? (query ? `Names with "${query}"` : "Names for jobs");
+  page(res, "names", {
+    title: item ? `${item.name} (${item.id}): ATS ${list!.title.toLowerCase()} - opentruck docs`
+      : list ? `American Truck Simulator ${list.title.toLowerCase()} and their short names - opentruck docs`
+      : "American Truck Simulator city, company and cargo names - opentruck docs",
+    description: item ? `${item.name} is ${item.id} in American Truck Simulator's files. What it goes with in a job.`
+      : list ? `The short names of ${list.items.length} ${list.title.toLowerCase()} in American Truck Simulator, for jobs on an opentruck server.`
+      : "The short names of every city, company and cargo in American Truck Simulator, and which ones go together in a job.",
+    path,
+    nav: "docs",
+    wide: true,
+    noindex: Boolean(item || query),
+    ld: seo.doc(heading, path),
+  }, { groups, current: "names", front, list, item, query, heading, lists: names.lists, found: query ? names.find(query) : [] });
+});
+
 app.get("/docs/:slug", async (req, res, next) => {
   const { groups } = await docs.all();
   const found = docs.get(req.params.slug);
@@ -258,7 +285,7 @@ app.get("/blog/:slug", async (req, res, next) => {
   }, { ...found, author: post.author ?? config.author.name });
 });
 
-app.get("/sitemap.xml", async (_req, res) => res.type("application/xml").send(seo.sitemap(await posts.list(), posts.lastModified(), (await docs.all()).pages, models.groups.map((g) => g.path))));
+app.get("/sitemap.xml", async (_req, res) => res.type("application/xml").send(seo.sitemap(await posts.list(), posts.lastModified(), (await docs.all()).pages, [...models.groups, ...names.lists].map((g) => g.path))));
 app.get("/robots.txt", (_req, res) => res.type("text/plain").send(seo.robots()));
 app.get("/llms.txt", async (_req, res) => res.type("text/plain; charset=utf-8").send(seo.llms(await posts.list(), (await docs.all()).pages)));
 

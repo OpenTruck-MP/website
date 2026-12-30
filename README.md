@@ -36,6 +36,10 @@ bun run typecheck
 
 `/docs/models` reads `data/models.tsv`, one line per model. The pictures aren't in the repo because there are about 700 MB of them. Without them the page works, but every model says "No picture". Set `MODEL_ICONS_DIR` if yours are somewhere else than `model-icons/`.
 
+## The name list
+
+`/docs/names` reads `data/names.tsv`: the cities, companies and cargo jobs can use, and which ones go together. It comes from the game's files, so it needs a new one when a map DLC comes out.
+
 ## Write a post
 
 Add `posts/<slug>.md` with a `title`, `description`, `date` and `tags` at the top, like the ones already there. `draft: true` hides it. The file name is the address, so don't rename a post once it's up.

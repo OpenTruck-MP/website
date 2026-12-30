@@ -83,7 +83,7 @@ A player who isn't on it is told their key when they try to join, so they can se
 | `job remove <id>` | Takes one away. `all` removes every job |
 
 The names are the game's own short ones: `job post sf_port san_francisc port_la los_angeles beverages`. They stop at 12
-characters, which is why San Francisco is cut off.
+characters, which is why San Francisco is cut off. They're all in the [name list](/docs/names), with who sends and takes what.
 
 ### Plugins
 

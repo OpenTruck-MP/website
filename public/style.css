@@ -320,6 +320,8 @@ h3.sig code { background: none; padding: 0; font-size: 1em; font-weight: 700; ov
 .models > li { display: flex; gap: 16px; margin: 0; padding: 12px 0; border-top: 1px solid var(--rule); }
 .models > li > div { min-width: 0; line-height: 1.45; }
 .models b { display: block; }
+.docs-body .names { max-width: 640px; table-layout: fixed; }
+.names code { user-select: all; }
 .models-solid { flex-basis: 100%; }
 .models code { overflow-wrap: anywhere; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 .models div > code { user-select: all; }

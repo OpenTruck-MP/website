@@ -1,0 +1,4 @@
+<div class="table-scroll"><table class="names">
+  <thead><tr><th>Name</th><th>Short name</th></tr></thead>
+  <tbody>{{#each items}}<tr><td><a href="{{path}}">{{name}}</a>{{#if (or state dlc)}}<span class="note">{{state}}{{#if dlc}}{{#if state}}, {{/if}}needs the {{dlc}} DLC{{/if}}</span>{{/if}}</td><td><code>{{id}}</code></td></tr>{{/each}}</tbody>
+</table></div>
