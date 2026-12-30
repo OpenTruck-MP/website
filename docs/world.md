@@ -98,16 +98,14 @@ Other players drive through a ghost, and it drives through them. Someone who sto
 another truck stays one until they're apart.
 
 ### `ot.ghost.takeOver()`
-From now on you decide who's a ghost. Paused players are no longer ghosts by themselves. Players in one of the host's
-[ghost zones](/docs/admin#zones) still are. Use
-[`p:setGhost`](/docs/player#p-setghost).
+From now on you decide who's a ghost. Paused players are no longer ghosts by themselves. Players in a ghost zone still
+are, [the host's](/docs/admin#zones) or [a plugin's](#ghost-zones). Use [`p:setGhost`](/docs/player#p-setghost).
 
 ```luau
 local ot = require("@opentruck")
 
 -- everyone is a ghost within 300 m of the Port of San Francisco
 local PORT = { x = -114772, z = -8411 }
-
 
 if ot.ghost.takeOver() then
     ot.onPositions(function(players)
@@ -127,12 +125,12 @@ The id of the plugin that has it, or empty.
 
 ## Zones
 
-A zone is a circle on the map. The server watches it and tells your plugin who drives in and out. Only your plugin sees
-its zones, and they're gone when it unloads. Speed caps and other built-in effects are [planned](/docs/planned#zone-effects).
+A zone is an area on the map. The server watches it and tells your plugin who drives in and out. Only your plugin sees
+its zones, and they're gone when it unloads. A zone can make players ghosts, speed caps are [planned](/docs/planned#zone-effects).
 Server owners can make [zones without a plugin](/docs/admin#zones), but plugins don't see those.
 
 ### `ot.zones.create(zone)`
-Makes one. `id` is your own name for it, `r` is the radius in metres, and `data` is anything you want back in the events.
+Makes one. `id` is your own name for it, `shape` is where it is, and `data` is anything you want back in the events.
 Returns `false` and why if you already have a zone with that `id`. Up to 1000 per plugin.
 
 ```luau
@@ -149,11 +147,50 @@ ot.onZoneEnter(function(p, zone)
 end)
 ```
 
-The circle counts at any height, so a road on a bridge above it is inside too. See
+A zone counts at any height, so a road on a bridge above it is inside too. See
 [`ot.onZoneEnter`](/docs/server-api#ot-onzoneenter) and [`ot.onZoneExit`](/docs/server-api#ot-onzoneexit).
 
+### Shapes
+`circle` has a middle and `r`, the radius in metres. `polygon` is a list of 3 to 100 corners, in the order you'd walk around
+the area. Use it for a yard or a stretch of road that a circle doesn't fit.
+
+```luau
+local ot = require("@opentruck")
+
+ot.zones.create({
+    id = "yard",
+    shape = {
+        polygon = {
+            { x = 1000, z = 2000 },
+            { x = 1200, z = 2000 },
+            { x = 1200, z = 2080 },
+            { x = 1000, z = 2150 },
+        },
+    },
+})
+```
+
+### Ghost zones
+With `effects = { ghost = true }` everyone in the zone is a [ghost](#ghosts), so nobody gets rammed at a busy depot. You
+don't need `ot.ghost.takeOver()` for it. If a player is in two zones, one ghost zone is enough. `p.ghost` in an
+`ot.onZoneEnter` handler can still be the old value, it changes about a tenth of a second later.
+
+```luau
+local ot = require("@opentruck")
+
+ot.zones.create({
+    id = "depot",
+    shape = { circle = { x = -114772, z = -8411, r = 150 } },
+    effects = { ghost = true },
+})
+
+ot.onCommand("solid", function()
+    ot.zones.update("depot", { effects = { ghost = false } })
+end)
+```
+
 ### `ot.zones.update(id, changes)`
-Moves it, resizes it or changes its `data`. Give only what changes.
+Moves it, resizes it or changes its `effects` or `data`. Give only what changes.
 
 ### `ot.zones.remove(id)`
 Takes it away. Players inside don't get an exit event.
