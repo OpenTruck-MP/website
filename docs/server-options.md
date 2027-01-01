@@ -146,6 +146,10 @@ How likely each later roll is to be rain. Default 0.3.
 ### `--handover on|off`
 With `--traffic shared`, whether a car moves to a nearby player when its owner drives away. Default `on`.
 
+### `--handover-pause on|off`
+With `--traffic shared`, whether a player's cars move to players within 300 m when they pause the game. When it's `off`, those cars stop
+for everyone. Default `on`. Does nothing with `--handover off`.
+
 ## Rules
 
 Game settings that are the same for everyone on your server. Leave one out, or set it to `player`, and players keep their own.
