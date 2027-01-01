@@ -108,6 +108,7 @@ show a message to whoever drives in or out.
 | `zone speed <name> <km/h>\|off` | Trucks can't go faster in it, 20 to 200. `30mph` works too |
 | `zone enter <name> <text>` | What they read when they drive in. Without a text they read nothing |
 | `zone leave <name> <text>` | The same for driving out |
+| `zone label <name> <text>` | Shows this at the top of their screen when they drive in, up to 48 letters |
 | `zone remove <name>` | Removes it |
 
 The admin page shows them on its map and under **World**. To let a role make them in the game, allow it `server.zones`:
@@ -128,15 +129,17 @@ after you change it:
 ```
 # name x z radius, then ghost, map, speed <km/h> and the texts if you want them
 # with corners: name corners x z x z x z
+# the texts are driving in, driving out and the label. Leave one empty to skip it
 depot -106203 -61456 150 ghost map | Slow down, busy depot | Drive safe
 port -114772 -8411 300 | Welcome to the port
 yard corners 1000 2000 1200 2000 1200 2080 1000 2150 ghost speed 30
+dallas 2500 -900 1200 speed 60 | | | Dallas City
 ```
 
 New zones aren't on the public map, unless you turn on [`--zones-on-map`](/docs/server-options#option-zones-on-map). The map
 shows a zone's name, where it is and whether it's a ghost zone, but not the texts.
 
-Speed limits, and zones on the maps in the game, need the next version of the mod. Everything else works with the current one. Where zones
+Speed limits, labels, and zones on the maps in the game, need the next version of the mod. Everything else works with the current one. Where zones
 overlap the lowest limit counts, also when [`--speed-limit`](/docs/server-options#option-speed-limit) is higher.
 
 ### Money

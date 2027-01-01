@@ -236,6 +236,11 @@ ot.zones.create({
 })
 ```
 
+### Labels
+With `effects = { label = "Dallas City" }` players see the name at the top of their screen when they drive in. The zone's speed limit is
+shown next to it, and "no collisions" if it's a ghost zone. A label can have up to 48 letters, fewer if some of them have accents.
+In more than one zone they see the label of the smallest one. Players need the next version of the mod for it.
+
 ### `ot.zones.update(id, changes)`
 Moves it, resizes it or changes its `effects` or `data`. Give only what changes.
 
